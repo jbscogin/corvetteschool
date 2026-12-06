@@ -135,6 +135,25 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .recap .y{color:#6fe39a}.recap .n{color:#ff8a8a}
 .pvpill{position:fixed;top:86px;left:10px;z-index:60;font:400 13px/1 Bungee,sans-serif;padding:9px 14px;border-radius:999px;border:3px solid var(--ink);background:#f6b21b;color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
 .pv h3{margin:18px 0 8px}.pvg{display:flex;flex-wrap:wrap;gap:10px}.pvb{font-size:14px;min-height:46px;padding:0 16px;box-shadow:3px 3px 0 var(--ink)}
+/* drive mode */
+.modepg h1{margin-bottom:6px}.modepg .lede{margin-bottom:14px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;justify-items:center}
+.mdwrap{cursor:pointer;width:min(210px,56vw)}.mdial{display:block;width:100%;height:auto;filter:drop-shadow(5px 5px 0 #000a)}
+.mknob{transform-origin:110px 104px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.mglow{filter:drop-shadow(0 0 5px currentColor)}
+.mopts{display:grid;gap:10px;width:100%;max-width:560px}
+.mopt{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline;text-align:left;padding:12px 16px 12px 22px;border:4px solid var(--ink);border-radius:14px;background:#2a2023;color:#f2e9e4;cursor:pointer;box-shadow:5px 5px 0 var(--ink);position:relative;overflow:hidden;font:inherit}
+.mopt::before{content:'';position:absolute;left:0;top:0;bottom:0;width:9px;background:var(--mc)}
+.mopt b{font:400 24px/1 Bungee,sans-serif;color:var(--mc)}.mopt em{font:400 13px/1 Bungee,sans-serif;font-style:normal;color:#b5a9a6;letter-spacing:.08em;text-transform:uppercase}
+.mopt span{grid-column:1/-1;font-size:16px;line-height:1.3;margin-top:4px}
+.mopt.on{background:#fffdf6;color:var(--ink);transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}.mopt.on em{color:var(--ink)}
+.mopt.on b{text-shadow:2px 2px 0 var(--ink)}
+.mchip{color:var(--mc)}
+@media(max-width:700px){.modepg .lede{font-size:15.5px;margin-bottom:10px}.mopt{padding:9px 12px 9px 20px}.mopt b{font-size:20px}.mopt span{font-size:14.5px;margin-top:2px}.mopts{gap:9px}.mgrid{gap:10px}}
+@media(max-width:700px) and (max-height:700px){.modepg .lede{display:none}.mdwrap{width:min(170px,46vw)}.modepg h1{font-size:26px}}
+@media(max-width:700px) and (max-height:660px){.mdwrap{width:150px}.mopt span{font-size:13.5px}.mopt b{font-size:18px}.mopts{gap:8px}}
+@media(min-width:701px){.mgrid{grid-template-columns:auto minmax(0,540px);justify-content:center;align-items:center;column-gap:clamp(24px,4vw,56px)}.mdwrap{width:clamp(220px,40vh,330px)}}
+
 /* tow ticket / road trip card */
 .tix{display:grid;grid-template-columns:minmax(0,1fr) 140px;background:#fffdf6;color:var(--ink);border:4px solid var(--ink);border-radius:10px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);margin:18px 0 22px;max-width:680px;animation:rise .6s .4s backwards}
 .tix.tow{background:#fff7c9}
@@ -619,6 +638,13 @@ const LV={
     cert:{c1:'#7a0d1d',c2:'#c8102e',title:'DIPLOMA OF CORVETTE MASTERY',l1:'climbed from the Parking Lot to Le Mans and passed the final exam with {s} out of {n}',l2:'and is hereby a true Corvette person, entitled to the wave, the parking spot at the far end, and every story.',seal:['CHECKERED','FLAG'],sign:'Zora Arkus-Duntov',sig:{f:'Pinyon Script',sz:64,w:420,ink:'#1d2f6b',rot:-.02,dy:-4,fl:'swoosh'},role:'FATHER OF THE CORVETTE',leg:['IN HONOR OF','ZORA ARKUS-DUNTOV','Le Mans class winner, 1954 and 1955']}}
 };
 const ORDER=['pl','cs','cc','bg','lm'];
+const MODES={tour:{name:'Tour',lvl:'Easy',col:'#3f9a5a',ang:-50,blurb:'A Sunday drive. Friendly questions, mostly the basics.'},
+  sport:{name:'Sport',lvl:'Regular',col:'#f6b21b',ang:0,blurb:'The classic climb. A mix of easy and tricky.'},
+  track:{name:'Track',lvl:'Expert',col:'#c8102e',ang:50,blurb:'For the walking spec sheet. Mostly hard questions.'}};
+const MIX={tour:{pl:{e:4,m:1},cs:{e:3,m:2},cc:{e:3,m:2},bg:{e:3,m:2},lm:{e:6,m:4,h:2}},
+  sport:{pl:{e:3,m:2},cs:{e:1,m:2,h:2},cc:{e:1,m:2,h:2},bg:{e:1,m:2,h:2},lm:{e:4,m:4,h:4}},
+  track:{pl:{m:2,h:3},cs:{m:1,h:4},cc:{m:1,h:4},bg:{m:1,h:4},lm:{e:2,m:4,h:6}}};
+const modeKey=()=>MODES[S.mode]?S.mode:(MODES[store.get('cs-mode','')]?store.get('cs-mode',''):'sport');
 const ERA={pl:'c7',cs:'c2',cc:'c3',bg:'c1',lm:'c8'};
 const DOWN={lm:'bg',bg:'cc',cc:'cs',cs:'pl'}, UP={pl:'cs',cs:'cc',cc:'bg',bg:'lm'};
 const NAMES={e:'Easy',m:'Medium',h:'Hard'};
@@ -925,13 +951,17 @@ function ticket(from,to,up){
 
 /* ---------- QUIZ ENGINE ---------- */
 function build(lv){
-  const L=LV[lv];let seen=store.get('cs-seen',[]);const out={};
-  for(const d in L.mix){
-    const pool=L.bank.filter(q=>q.d===d);let fresh=pool.filter(q=>!seen.includes(q.id));
-    if(fresh.length<L.mix[d]){seen=seen.filter(id=>!pool.some(q=>q.id===id));fresh=pool}
-    out[d]=shuf(fresh).slice(0,L.mix[d]);
+  const L=LV[lv],mix=MIX[modeKey()][lv]||L.mix;let seen=store.get('cs-seen',[]);const out={},used=new Set();
+  const near={e:['e','m','h'],m:['m','e','h'],h:['h','m','e']};
+  for(const d in mix){
+    let got=[];
+    for(const dd of near[d]){if(got.length>=mix[d])break;
+      const pool=L.bank.filter(q=>q.d===dd&&!used.has(q.id));let fresh=pool.filter(q=>!seen.includes(q.id));
+      if(fresh.length<mix[d]-got.length){seen=seen.filter(id=>!pool.some(q=>q.id===id));fresh=pool}
+      got=got.concat(shuf(fresh).slice(0,mix[d]-got.length))}
+    got.forEach(q=>used.add(q.id));out[d]=got;
   }
-  const quiz=[],max=Math.max(...Object.values(L.mix));
+  const quiz=[],max=Math.max(...Object.values(mix));
   for(let i=0;i<max;i++)for(const d in out)if(out[d][i])quiz.push(out[d][i]);
   store.set('cs-seen',seen.concat(quiz.map(q=>q.id)));
   return quiz.map(q=>{
@@ -955,7 +985,7 @@ const BACK={
     lm:'Back at Le Mans for another run at the checkered flag. The crowd remembers you. Get 9 of 12 to graduate from Corvette School.'}};
 function introFor(lv,up){const pv=S.trip&&S.trip.v;if(up&&pv)return pv==='back'?BACK.up[lv]:LV[lv].intro;const seen=store.get('cs-visited',{})[lv];if(!up)return BACK.down[lv]||LV[lv].intro;if(seen&&BACK.up[lv])return BACK.up[lv];return LV[lv].intro}
 function startQuiz(lv){S.lv=lv;store.set('cs-lv',lv);const v=store.get('cs-visited',{});v[lv]=1;store.set('cs-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false;go('quiz')}
-const VIEWS=()=>({signin,keys,welcome,home,quiz,result,trip,drag,preview});
+const VIEWS=()=>({signin,keys,welcome,home,quiz,result,trip,drag,preview,mode});
 function render(){clearTimeout(keysT);const v=S.view,b=document.body.classList;b.toggle('quizzing',v==='quiz');b.toggle('story',['keys','signin','welcome'].includes(v));b.toggle('dragging',v==='drag');b.toggle('home-v',v==='home');hb.hidden=!['quiz','result','trip','drag'].includes(v);b.toggle('nav',!hb.hidden);(VIEWS()[v]||home)();b.toggle('docked-page',!!app.querySelector('.dock.cta'));pvPill();saveState()}
 function saveState(){if(window.CSPV)return;if(['signin','keys','welcome'].includes(S.view))return;const{saved,...rest}=S;store.set('cs-state',{...rest,view:S.view==='drag'?'result':S.view,busy:false})}
 function resetProgress(all){['cs-state','cs-lv','cs-visited','cs-seen'].concat(all?['cs-name']:[]).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
@@ -1003,7 +1033,7 @@ function keys(){
       <p class="k5">Congratulations. You just bought your first Corvette.</p>
       <button class="btn pulse k6" id="kgo">Grab the keys</button>
     </div></div>`;
-  const done=()=>{clearTimeout(keysT);go('home')};
+  const done=()=>{clearTimeout(keysT);if(!MODES[store.get('cs-mode','')]){S.modeFrom='setup';go('mode')}else go('home')};
   const el=document.getElementById('kr');
   document.getElementById('kgo').onclick=e=>{e.stopPropagation();sfx.rev();done()};
   if(RM)return;
@@ -1037,12 +1067,13 @@ function home(){
       <li><b>Report to</b><span>${esc(LV.pl.venue)}</span></li>
     </ul></div></div>
     <ol class="ladder" aria-label="Your climb">${rungs}</ol>
-    ${S.name?`<p class="note">Playing as <b>${esc(S.name)}</b>. <button class="linkish" id="chg">Not you? Change name</button>${cont?` · <button class="linkish" id="go">Start over in the Parking Lot</button>`:''}</p>`:''}
+    ${S.name?`<p class="note">Playing as <b>${esc(S.name)}</b> in <b class="mchip" style="--mc:${MODES[modeKey()].col}">${MODES[modeKey()].name} mode</b> <button class="linkish" id="mch">Change mode</button> · <button class="linkish" id="chg">Not you? Change name</button>${cont?` · <button class="linkish" id="go">Start over in the Parking Lot</button>`:''}</p>`:''}
     <p class="reset"><button class="linkish" id="rst">Clear my progress</button></p>
     ${cta(cont?`<button class="btn pulse" id="cont">Back to ${esc(LV[cont].the)}</button>`:`<button class="btn pulse" id="go">Pull into the Parking Lot</button>`)}</div>`;
   const g=document.getElementById('go');if(g)g.onclick=()=>{sfx.rev();S.tows=0;startQuiz('pl')};
   const c=document.getElementById('cont');if(c)c.onclick=()=>{sfx.rev();startQuiz(cont)};
   const ch=document.getElementById('chg');if(ch)ch.onclick=()=>{sfx.click();go('signin')};
+  const mch=document.getElementById('mch');if(mch)mch.onclick=()=>{sfx.click();S.modeFrom='home';go('mode')};
   const rs=document.getElementById('rst');if(rs)rs.onclick=()=>{if(rs.dataset.arm){resetProgress(true);render();return}rs.dataset.arm=1;rs.textContent='Tap again to erase your name and all progress';setTimeout(()=>{if(document.body.contains(rs)){delete rs.dataset.arm;rs.textContent='Clear my progress'}},5000)};
 }
 
@@ -1212,7 +1243,7 @@ function cert(cv,L,name,s,N){
   x.fillStyle='#5d4f4c';[(t=>t.charAt(0).toUpperCase()+t.slice(1))(fill(C.l1)),C.l2].forEach((t,i)=>{let f=32;x.font=`500 ${f}px Archivo, sans-serif`;while(x.measureText(t).width>W-220&&f>21){f-=1;x.font=`500 ${f}px Archivo, sans-serif`}x.fillText(t,W/2,645+i*48)});
   const extra=C.l3||(L===LV.lm&&S.tows?`Graduated after ${S.tows} ride${S.tows>1?'s':''} on the tow truck. Character building.`:'');
   if(extra){x.font='italic 600 28px Archivo, sans-serif';x.fillStyle=C.c2;x.fillText(extra,W/2,752)}
-  const date=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const date=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+` · ${MODES[modeKey()].name} mode`;
   const lx=420,rx=W-420;
   if(C.leg){x.fillStyle='#8a7d78';x.font='600 17px Bungee, sans-serif';x.fillText(C.leg[0],lx,858);
     let nf=30;x.font=`400 ${nf}px Bungee, sans-serif`;while(x.measureText(C.leg[1]).width>470&&nf>18){nf-=1;x.font=`400 ${nf}px Bungee, sans-serif`}x.fillStyle=C.c1;x.fillText(C.leg[1],lx,898);
@@ -1315,6 +1346,33 @@ function goHome(){
   sfx.click();leave();
 }
 
+
+/* ---------- DRIVE MODE (difficulty) ---------- */
+function modeDial(k){const P=(a,r)=>[110+r*Math.sin(a*Math.PI/180),104-r*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1));
+  const marks=Object.entries(MODES).map(([id,m])=>{const [lx,ly]=P(m.ang,84),[dx,dy]=P(m.ang,64);const on=id===k;
+    return `<circle cx="${dx}" cy="${dy}" r="${on?6:4.5}" fill="${on?m.col:'#5a4d4f'}" ${on?`class="mglow"`:''}/><text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-family="Bungee, sans-serif" font-size="15" fill="${on?m.col:'#8a7d78'}">${m.name.toUpperCase()}</text>`}).join('');
+  const knurl=Array.from({length:36},(_,i)=>{const [a,b]=P(i*10,50),[c,d]=P(i*10,44);return `M${a} ${b}L${c} ${d}`}).join('');
+  return `<svg class="mdial" viewBox="0 0 220 190" aria-hidden="true"><defs><radialGradient id="kg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#6c6f76"/><stop offset=".6" stop-color="#2b2d33"/><stop offset="1" stop-color="#141519"/></radialGradient><linearGradient id="cpl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f282b"/><stop offset="1" stop-color="#141011"/></linearGradient><pattern id="cf" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="#fff" opacity=".035"/></pattern></defs>
+  <rect x="4" y="4" width="212" height="182" rx="20" fill="url(#cpl)" stroke="#120c0e" stroke-width="4"/><rect x="4" y="4" width="212" height="182" rx="20" fill="url(#cf)"/>
+  <rect x="13" y="13" width="194" height="164" rx="13" fill="none" stroke="${MODES[k].col}" stroke-width="2" stroke-dasharray="6 5" opacity=".9"/>
+  ${[[24,24],[196,24],[24,166],[196,166]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#57504f" stroke="#120c0e" stroke-width="1.5"/>`).join('')}
+  <circle cx="110" cy="104" r="58" fill="#0d0a0b" stroke="#3a2f31" stroke-width="3"/>${marks}
+  <g class="mknob" style="transform:rotate(${MODES[k].ang}deg)"><circle cx="110" cy="104" r="50" fill="url(#kg)" stroke="#120c0e" stroke-width="3"/><path d="${knurl}" stroke="#8b8f97" stroke-width="2" opacity=".55"/><circle cx="110" cy="104" r="38" fill="#24262b" stroke="#3d4047" stroke-width="2"/><path d="M110 70 V88" stroke="${MODES[k].col}" stroke-width="6" stroke-linecap="round"/></g>
+  <circle cx="110" cy="104" r="9" fill="#3d4047"/><text x="110" y="174" text-anchor="middle" font-family="Bungee, sans-serif" font-size="9" letter-spacing="2" fill="#8a7d78">DRIVE MODE</text></svg>`}
+function mode(){
+  const from=S.modeFrom||'home';let k=modeKey();hdr.textContent='Drive mode';
+  const opts=()=>Object.entries(MODES).map(([id,m])=>`<button class="mopt${id===k?' on':''}" role="radio" aria-checked="${id===k}" data-m="${id}" style="--mc:${m.col}"><b>${m.name}</b><em>${m.lvl}</em><span>${m.blurb}</span></button>`).join('');
+  app.innerHTML=`<div class="wrap docked modepg"><h1>Pick your drive mode.</h1><p class="lede">Just like the dial on the console. You can switch any time from the home screen.</p>
+    <div class="mgrid"><div class="mdwrap" id="md">${modeDial(k)}</div><div class="mopts" role="radiogroup" aria-label="Drive mode" id="mo">${opts()}</div></div>
+    ${cta(`<button class="btn pulse" id="mlock">Lock in ${MODES[k].name}</button>`)}</div>`;
+  const set=id=>{if(id===k)return;k=id;const kn=app.querySelector('.mknob');document.getElementById('md').innerHTML=modeDial(k);
+    const nk=app.querySelector('.mknob');if(kn&&nk){nk.style.transition='none';nk.style.transform=kn.style.transform;nk.getBoundingClientRect();nk.style.transition='';nk.style.transform=`rotate(${MODES[k].ang}deg)`}
+    document.getElementById('mo').innerHTML=opts();bind();document.getElementById('mlock').textContent=`Lock in ${MODES[k].name}`;
+    ({tour:sfx.blip,sport:sfx.rev,track:sfx.shift})[k]()};
+  const bind=()=>app.querySelectorAll('.mopt').forEach(b=>b.onclick=()=>set(b.dataset.m));bind();
+  document.getElementById('md').onclick=()=>{const ks=Object.keys(MODES);set(ks[(ks.indexOf(k)+1)%ks.length])};
+  document.getElementById('mlock').onclick=()=>{S.mode=k;store.set('cs-mode',k);sfx.click();S.modeFrom=null;go('home')};
+}
 /* ---------- TEMPORARY PREVIEW PAGE (for testing; open with ?preview or tap the logo 5 times) ---------- */
 let PV0=null;
 function pvEnter(){if(!window.CSPV){PV0=JSON.parse(JSON.stringify(S));window.CSPV=true}S.saved=null;if(!S.name)S.name='Bob Henderson';go('preview')}
@@ -1326,7 +1384,7 @@ function preview(){
   const btn=(id,t)=>`<button class="btn ghost pvb" data-pv="${id}">${t}</button>`,sec=(h,b)=>`<h3>${h}</h3><div class="pvg">${b}</div>`;
   const NM=k=>LV[k].name;
   app.innerHTML=`<div class="wrap pv"><h2>Preview every screen</h2><p class="lede">Temporary test page. Nothing here changes your real progress. Tap a screen to see it, then use “Preview list” at the top to come back.</p>
-  ${sec('Story',btn('signin','Sign the title')+btn('keys','Keys + license plate')+btn('home','How to play / ladder'))}
+  ${sec('Story',btn('signin','Sign the title')+btn('keys','Keys + license plate')+btn('home','How to play / ladder')+btn('mode','Drive mode picker'))}
   ${sec('Promoted: first time',['cs','cc','bg','lm'].map(k=>btn('up1-'+k,'To '+NM(k))).join(''))}
   ${sec('Promoted: coming back',['cs','cc','bg','lm'].map(k=>btn('up2-'+k,'Back to '+NM(k))).join(''))}
   ${sec('Towed down',['pl','cs','cc','bg'].map(k=>btn('dn-'+k,'To '+NM(k))).join(''))}
@@ -1338,7 +1396,7 @@ function preview(){
 }
 function pvGo(id){
   const [a,k]=id.split('-');
-  if(['signin','keys','home'].includes(id))return go(id);
+  if(['signin','keys','home','mode'].includes(id))return go(id);
   if(id==='drag'){S.lv='pl';S.drag={n:0,good:0,log:[]};return go('drag')}
   if(a==='up1'||a==='up2'){S.lv=DOWN[k];S.trip={to:k,up:true,v:a==='up1'?'first':'back'};return go('trip')}
   if(a==='dn'){S.lv=UP[k];S.trip={to:k,up:false};return go('trip')}
