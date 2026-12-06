@@ -133,6 +133,8 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .recap li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:15px}
 .recap span{font-weight:800}
 .recap .y{color:#6fe39a}.recap .n{color:#ff8a8a}
+.pvpill{position:fixed;top:86px;left:10px;z-index:60;font:400 13px/1 Bungee,sans-serif;padding:9px 14px;border-radius:999px;border:3px solid var(--ink);background:#f6b21b;color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.pv h3{margin:18px 0 8px}.pvg{display:flex;flex-wrap:wrap;gap:10px}.pvb{font-size:14px;min-height:46px;padding:0 16px;box-shadow:3px 3px 0 var(--ink)}
 /* tow ticket / road trip card */
 .tix{display:grid;grid-template-columns:minmax(0,1fr) 140px;background:#fffdf6;color:var(--ink);border:4px solid var(--ink);border-radius:10px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);margin:18px 0 22px;max-width:680px;animation:rise .6s .4s backwards}
 .tix.tow{background:#fff7c9}
@@ -469,7 +471,8 @@ body.story footer,body.quizzing footer{display:none}
  .res:has(.tix):not(.win) .tix{grid-column:2;grid-row:1/span 6;margin-top:6px}
  .res:has(.tix):not(.win) .wrap>*:not(.tix){grid-column:1}
  .res details{margin-top:12px}
- .trip .scene{height:clamp(190px,calc(100dvh - 400px),420px)}
+ .trip .scene{height:clamp(190px,calc(100dvh - 368px),420px)}
+ .plate b{font-size:clamp(30px,8vh,72px)}
  .lane{min-height:clamp(160px,calc(100dvh - 450px),260px)}
 }
 @media(min-width:701px) and (max-height:1000px){
@@ -624,7 +627,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const rng=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){if(window.CSPV)return;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const total=lv=>Object.values(LV[lv].mix).reduce((a,b)=>a+b,0);
 const first=()=>(S.name||'').split(' ')[0];
 let S={view:store.get('cs-name','')?'keys':'signin',lv:'pl',quiz:[],i:0,ans:[],sel:[],locked:false,name:store.get('cs-name',''),drag:null,tows:0,trip:null};
@@ -888,24 +891,24 @@ function sTrip(up,cls,era='c7'){
     <path d="M200 54 V8 Q200 0 210 0 H262 Q276 0 284 14 L306 40 Q312 46 312 54Z" fill="#f6b21b" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M200 44 H309 Q312 48 312 54 H200Z" fill="#0003"/>
     <path d="M216 8 H258 Q266 8 272 18 L286 36 H216Z" fill="#2a3440" stroke="${INK}" stroke-width="2.5"/>
     <rect x="236" y="-10" width="30" height="10" rx="3" fill="#ff8a1a" stroke="${INK}" stroke-width="2" class="tw"/>
-    <path d="M40 54 L60 -10 H190 V54" fill="#3a3a40" stroke="${INK}" stroke-width="3"/><path d="M46 36 H190 V54 H40Z" fill="#0003"/>
+    <path d="M40 54 L60 -10 H190 V54" fill="#f4eee2" stroke="${INK}" stroke-width="3"/><path d="M43 44 H190 V54 H40Z" fill="#c8102e"/><path d="M40 54 L60 -10 H190 V54" fill="none" stroke="${INK}" stroke-width="3"/>
     <path d="M52 20 L${f0(tipx-560+22)} ${tipy-286+26}" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M52 20 L${f0(tipx-560+22)} ${tipy-286+26}" stroke="#d6dbe0" stroke-width="4.5" stroke-linecap="round"/>
     <path d="M112 -8 L${f0(tipx-560)} ${tipy-286}" stroke="${INK}" stroke-width="15" stroke-linecap="round"/><path d="M112 -8 L${f0(tipx-560)} ${tipy-286}" stroke="#f6b21b" stroke-width="9.5" stroke-linecap="round"/><path d="M108 -11 L${f0(tipx-560+2)} ${tipy-286-3}" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
     <circle cx="112" cy="-8" r="11" fill="#2b2a30" stroke="${INK}" stroke-width="3"/><circle cx="112" cy="-8" r="4" fill="#9aa0a6"/>
-    <text x="124" y="38" text-anchor="middle" font-family="Bungee, sans-serif" font-size="15" fill="#f6b21b">CS TOWING</text>
+    <g transform="translate(66 6) scale(.62)"><path d="M6 36 L14 6" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><path d="M14 6 Q22 2 30 7 T38 9 L33 26 Q26 22 19 25 T9 24 Z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 9.5 L20 8 L18.6 13 L14.2 14.6Z M24.5 8 L29 9.3 L27.6 14.3 L23 13Z M18.6 13 L23 13 L21.6 18 L17.2 19ZM27.6 14.3 L32.4 15.2 L31 20.4 L26.2 19.2ZM14.2 14.6 L17.2 19 L11.8 20.6Z M21.6 18 L26.2 19.2 L24.6 23.6 L20 23.6Z" fill="${INK}"/></g><text x="140" y="20" text-anchor="middle" font-family="Bungee, sans-serif" font-size="13" fill="#c8102e" textLength="84" lengthAdjust="spacingAndGlyphs">CORVETTE</text><text x="140" y="37" text-anchor="middle" font-family="Bungee, sans-serif" font-size="13" fill="#c8102e" textLength="84" lengthAdjust="spacingAndGlyphs">SCHOOL</text><text x="115" y="52" text-anchor="middle" font-family="Bungee, sans-serif" font-size="7" fill="#fff" letter-spacing="1.5">TOWING &amp; RECOVERY</text>
     ${[60,150,280].map(x=>`<circle cx="${x}" cy="72" r="18" fill="#1b1517" stroke="${INK}" stroke-width="2"/><circle cx="${x}" cy="72" r="7" fill="#c9cfd5"/><circle cx="${x}" cy="72" r="2.5" fill="#5a6066"/>`).join('')}</g>
     <g transform="translate(${rx} ${ry}) rotate(${-ang}) translate(${-42*cs} ${-46*cs})">${car(0,0,cs,'#c8102e',{era,shadow:false})}</g>
     <path d="M${f0(tipx)} ${tipy} V${f0(hk)}" stroke="${INK}" stroke-width="5"/><path d="M${f0(tipx)} ${tipy} V${f0(hk)}" stroke="#d6dbe0" stroke-width="2" stroke-dasharray="5 3"/>
     <path d="M${f0(tipx)} ${f0(hk)} L${f0(fx-17.5)} ${f0(fy+3)} A17.5 17.5 0 0 0 ${f0(fx+17.5)} ${f0(fy+3)}Z" fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M${f0(tipx)} ${f0(hk)} L${f0(fx-17.5)} ${f0(fy+3)} A17.5 17.5 0 0 0 ${f0(fx+17.5)} ${f0(fy+3)}Z" fill="none" stroke="#f6b21b" stroke-width="3.6" stroke-linejoin="round"/>
     <circle cx="${f0(tipx)}" cy="${tipy}" r="7" fill="#2b2a30" stroke="${INK}" stroke-width="2.5"/><path d="M${f0(tipx-5)} ${f0(hk-7)} h10 l-2 9 h-6Z" fill="#d6dbe0" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
     <path d="M556 350 Q${f0(fx+34)} 372 ${f0(fx+26)} ${f0(fy+14)}" stroke="${INK}" stroke-width="2.2" fill="none" stroke-dasharray="4 3"/></g>`;
-  return SV(cls,`<defs>${lg('trsky',...(up?[[0,'#3b86c9'],[.7,'#9fd0f2'],[1,'#fde6ad']]:[[0,'#2c2a3e'],[.6,'#6a5068'],[1,'#c48a6a']]))}</defs>
+  return SV(cls,`<defs>${lg('trsky',...(up?[[0,'#3b86c9'],[.7,'#9fd0f2'],[1,'#fde6ad']]:[[0,'#4a4868'],[.6,'#9a7590'],[1,'#f0b48a']]))}</defs>
   <rect width="1200" height="420" fill="url(#trsky)"/>
   ${up?`<circle cx="1000" cy="90" r="46" fill="#fffbe6"/><circle cx="1000" cy="90" r="80" fill="#fffbe6" opacity=".25"/>`:`<circle cx="230" cy="250" r="60" fill="#ffd9a0" opacity=".7"/>`}
   <g class="drift" style="animation-duration:60s">${cloud(160,90,1.4,up?.9:.5,up?'#c9dcef':'#7a6070')}${cloud(560,60,1.1,up?.85:.45,up?'#c9dcef':'#7a6070')}${cloud(900,130,1.5,up?.9:.5,up?'#c9dcef':'#7a6070')}</g>
   <path d="M0 250 Q300 220 600 244 T1200 236 V300 H0Z" fill="${up?'#7fae5e':'#4a4a52'}"/>${trees}
   <rect y="300" width="1200" height="120" fill="#3c3539"/><path d="M0 356 H1200" stroke="#f6d36a" stroke-width="5" stroke-dasharray="44 34"/><path d="M0 304 H1200 M0 412 H1200" stroke="#d6dbe0" stroke-width="3" opacity=".6"/>
-  ${up?`<g class="drive"><g class="bob">${car(480,300,1.7,'#c8102e',{lights:true,era})}</g></g>`:`<g class="drive" style="animation-duration:3s">${tow}</g>`}`,up?'A red sports car on an open road under a blue sky':'A tow truck hauling a red sports car down the road at dusk','xMidYMax');
+  ${up?`<g class="drive"><g class="bob">${car(480,300,1.7,'#c8102e',{lights:true,era})}</g></g>`:`<g class="drive" style="animation-duration:3s"><g transform="translate(600 378) scale(1.2) translate(-590 -378)">${tow}</g></g>`}`,up?'A red sports car on an open road under a blue sky':'A tow truck hauling a red sports car down the road at dusk','xMidYMax');
 }
 
 /* ---------- TICKETS ---------- */
@@ -914,7 +917,7 @@ function ticket(from,to,up){
   const f=LV[from],t=LV[to],n=S.name||'New owner',no=(up?'RT ':'TW ')+(1000+Math.floor(Math.random()*8999));
   const rows=up?[['Driver',esc(n)],['Trip no.',no],['Fuel','Full tank'],['Radio',pick(['Oldies station','Beach Boys, loud','Little Red Corvette, on repeat'])]]
     :[['Owner',esc(n)],['Ticket no.',no],['Reason',pick(['Ran out of trivia','Missed a shift','Stalled on a question','Parked in the wrong decade'])],['Fee','One sad sputter']];
-  return `<div class="tix ${up?'':'tow'}"><div class="tmain"><div class="ttop"><b>${up?'Corvette School Road Trip':'CS Towing &amp; Recovery'}</b><span>${up?'Promoted':'Towed'}</span></div>
+  return `<div class="tix ${up?'':'tow'}"><div class="tmain"><div class="ttop"><b>${up?'Corvette School Road Trip':'Corvette School Towing'}</b><span>${up?'Promoted':'Towed'}</span></div>
    <div class="route"><div>${esc(f.code)}<small>${esc(f.venue)}</small></div>${arrowSvg}<div class="to">${esc(t.code)}<small>${esc(t.venue)}</small></div></div>
    <div class="tinfo">${rows.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div></div>
    <div class="tstub"><div><small>${up?'Lane':'Hook'}</small><br><b>${up?'FAST':'TOW'}</b></div><div class="code"></div></div></div>`;
@@ -950,11 +953,11 @@ const BACK={
     cc:'Back on cruise night, waving at every Corvette you pass. Get 4 of 5 to head to Bowling Green again.',
     bg:'Back in Bowling Green for another history lesson. Get 4 of 5 to earn your ticket to Le Mans.',
     lm:'Back at Le Mans for another run at the checkered flag. The crowd remembers you. Get 9 of 12 to graduate from Corvette School.'}};
-function introFor(lv,up){const seen=store.get('cs-visited',{})[lv];if(!up)return BACK.down[lv]||LV[lv].intro;if(seen&&BACK.up[lv])return BACK.up[lv];return LV[lv].intro}
+function introFor(lv,up){const pv=S.trip&&S.trip.v;if(up&&pv)return pv==='back'?BACK.up[lv]:LV[lv].intro;const seen=store.get('cs-visited',{})[lv];if(!up)return BACK.down[lv]||LV[lv].intro;if(seen&&BACK.up[lv])return BACK.up[lv];return LV[lv].intro}
 function startQuiz(lv){S.lv=lv;store.set('cs-lv',lv);const v=store.get('cs-visited',{});v[lv]=1;store.set('cs-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false;go('quiz')}
-const VIEWS=()=>({signin,keys,welcome,home,quiz,result,trip,drag});
-function render(){clearTimeout(keysT);const v=S.view,b=document.body.classList;b.toggle('quizzing',v==='quiz');b.toggle('story',['keys','signin','welcome'].includes(v));b.toggle('dragging',v==='drag');b.toggle('home-v',v==='home');hb.hidden=!['quiz','result','trip','drag'].includes(v);b.toggle('nav',!hb.hidden);(VIEWS()[v]||home)();b.toggle('docked-page',!!app.querySelector('.dock.cta'));saveState()}
-function saveState(){if(['signin','keys','welcome'].includes(S.view))return;const{saved,...rest}=S;store.set('cs-state',{...rest,view:S.view==='drag'?'result':S.view,busy:false})}
+const VIEWS=()=>({signin,keys,welcome,home,quiz,result,trip,drag,preview});
+function render(){clearTimeout(keysT);const v=S.view,b=document.body.classList;b.toggle('quizzing',v==='quiz');b.toggle('story',['keys','signin','welcome'].includes(v));b.toggle('dragging',v==='drag');b.toggle('home-v',v==='home');hb.hidden=!['quiz','result','trip','drag'].includes(v);b.toggle('nav',!hb.hidden);(VIEWS()[v]||home)();b.toggle('docked-page',!!app.querySelector('.dock.cta'));pvPill();saveState()}
+function saveState(){if(window.CSPV)return;if(['signin','keys','welcome'].includes(S.view))return;const{saved,...rest}=S;store.set('cs-state',{...rest,view:S.view==='drag'?'result':S.view,busy:false})}
 function resetProgress(all){['cs-state','cs-lv','cs-visited','cs-seen'].concat(all?['cs-name']:[]).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   S={view:all?'signin':'home',lv:'pl',quiz:[],i:0,ans:[],sel:[],locked:false,name:all?'':S.name,drag:null,tows:0,trip:null}}
 function where(sv){const L=LV[sv.lv];if(sv.view==='quiz')return `You were on question ${sv.i+1} of ${sv.quiz.length} at ${L.the}.`;if(sv.view==='trip'&&sv.trip)return `You were on the road to ${LV[sv.trip.to].the}.`;if(sv.view==='home')return `You were about to pull into ${L.the}.`;return `You were at ${L.the}.`}
@@ -1311,10 +1314,41 @@ function goHome(){
   if(S.view==='quiz'&&S.quiz.length)return ask('Leave the quiz?',`You’re on question ${S.i+1} of ${S.quiz.length} at ${esc(LV[S.lv].the)}. If you head home now, this round starts over with fresh questions.`,'Keep playing','Go home',leave);
   sfx.click();leave();
 }
-document.getElementById('home').onclick=goHome;hb.onclick=goHome;
+
+/* ---------- TEMPORARY PREVIEW PAGE (for testing; open with ?preview or tap the logo 5 times) ---------- */
+let PV0=null;
+function pvEnter(){if(!window.CSPV){PV0=JSON.parse(JSON.stringify(S));window.CSPV=true}S.saved=null;if(!S.name)S.name='Bob Henderson';go('preview')}
+function pvExit(){window.CSPV=false;const b=document.getElementById('pvpill');if(b)b.remove();S=PV0||S;PV0=null;try{history.replaceState(null,'',location.pathname)}catch(e){}render()}
+function pvPill(){let b=document.getElementById('pvpill');if(!window.CSPV||S.view==='preview'){if(b)b.remove();return}
+  if(!b){b=document.createElement('button');b.id='pvpill';b.className='pvpill';b.textContent='◀ Preview list';b.onclick=()=>{dT.forEach(clearTimeout);sfx.click();go('preview')};document.body.appendChild(b)}}
+function preview(){
+  hdr.textContent='Preview';
+  const btn=(id,t)=>`<button class="btn ghost pvb" data-pv="${id}">${t}</button>`,sec=(h,b)=>`<h3>${h}</h3><div class="pvg">${b}</div>`;
+  const NM=k=>LV[k].name;
+  app.innerHTML=`<div class="wrap pv"><h2>Preview every screen</h2><p class="lede">Temporary test page. Nothing here changes your real progress. Tap a screen to see it, then use “Preview list” at the top to come back.</p>
+  ${sec('Story',btn('signin','Sign the title')+btn('keys','Keys + license plate')+btn('home','How to play / ladder'))}
+  ${sec('Promoted: first time',['cs','cc','bg','lm'].map(k=>btn('up1-'+k,'To '+NM(k))).join(''))}
+  ${sec('Promoted: coming back',['cs','cc','bg','lm'].map(k=>btn('up2-'+k,'Back to '+NM(k))).join(''))}
+  ${sec('Towed down',['pl','cs','cc','bg'].map(k=>btn('dn-'+k,'To '+NM(k))).join(''))}
+  ${sec('Pass screens (certificates)',ORDER.map(k=>btn('pass-'+k,'Pass '+NM(k))).join(''))}
+  ${sec('Fail screens',ORDER.map(k=>btn('fail-'+k,'Fail '+NM(k))).join('')+btn('drag','Drag strip game'))}
+  <p style="margin-top:22px"><button class="btn" id="pvx">Exit preview</button></p></div>`;
+  document.getElementById('pvx').onclick=()=>{sfx.click();pvExit()};
+  app.querySelectorAll('[data-pv]').forEach(el=>el.onclick=()=>{sfx.click();pvGo(el.dataset.pv)});
+}
+function pvGo(id){
+  const [a,k]=id.split('-');
+  if(['signin','keys','home'].includes(id))return go(id);
+  if(id==='drag'){S.lv='pl';S.drag={n:0,good:0,log:[]};return go('drag')}
+  if(a==='up1'||a==='up2'){S.lv=DOWN[k];S.trip={to:k,up:true,v:a==='up1'?'first':'back'};return go('trip')}
+  if(a==='dn'){S.lv=UP[k];S.trip={to:k,up:false};return go('trip')}
+  if(a==='pass'||a==='fail'){const need=LV[k].need;S.lv=k;S.quiz=build(k);const hit=a==='pass'?S.quiz.length:need-1;S.ans=S.quiz.map((q,i)=>i<hit);return go('result')}
+}
+let pvTaps=[];
+document.getElementById('home').onclick=()=>{const t=Date.now();pvTaps=pvTaps.filter(x=>t-x<2500);pvTaps.push(t);if(pvTaps.length>=5){pvTaps=[];sfx.click();return pvEnter()}goHome()};hb.onclick=goHome;
 
 window.claude?.hot?.snapshot?.(()=>({S:{...S,view:S.view==='drag'?'result':S.view}}));
-const start=d=>{if(d&&d.S&&d.S.view&&LV[d.S.lv]){S=d.S}else if(S.name){const sv=store.get('cs-state',null);if(sv&&sv.view&&LV[sv.lv]&&!['signin','keys','welcome'].includes(sv.view)){S.saved=sv;S.view='welcome'}}render()};
+const start=d=>{if(d&&d.S&&d.S.view&&LV[d.S.lv]){S=d.S}else if(S.name){const sv=store.get('cs-state',null);if(sv&&sv.view&&LV[sv.lv]&&!['signin','keys','welcome'].includes(sv.view)){S.saved=sv;S.view='welcome'}}if(/preview/i.test(location.search+location.hash))return pvEnter();render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
