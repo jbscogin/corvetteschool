@@ -468,7 +468,7 @@ body.story footer,body.quizzing footer{display:none}
  .res:has(.tix):not(.win) .tix{grid-column:2;grid-row:1/span 6;margin-top:6px}
  .res:has(.tix):not(.win) .wrap>*:not(.tix){grid-column:1}
  .res details{margin-top:12px}
- .trip .scene{height:clamp(140px,calc(100dvh - 420px),420px)}
+ .trip .scene{height:clamp(190px,calc(100dvh - 400px),420px)}
  .lane{min-height:clamp(160px,calc(100dvh - 450px),260px)}
 }
 @media(min-width:701px) and (max-height:1000px){
@@ -715,7 +715,7 @@ function afterScore(win){const el=document.getElementById('sc');if(el)countUp(el
 const INK='#120c0e',f0=n=>n.toFixed(0);
 const lg=(id,...s)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${s.map(([o,c,a])=>`<stop offset="${o}" stop-color="${c}"${a==null?'':` stop-opacity="${a}"`}/>`).join('')}</linearGradient>`;
 const GLOW=`<radialGradient id="glow"><stop offset="0" stop-color="#fff6c8" stop-opacity=".7"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>`;
-const SV=(cls,body,label)=>`<svg class="scene ${cls||''}" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label}">${body}</svg>`;
+const SV=(cls,body,label,al='xMidYMid')=>`<svg class="scene ${cls||''}" viewBox="0 0 1200 420" preserveAspectRatio="${al} slice" role="img" aria-label="${label}">${body}</svg>`;
 /* Corvettes through the generations: original flat artwork (no emblems or lettering), facing right, 200 x 58 units.
    Every era shares the wheel positions (rear x=42, front x=160) so any car fits any parking spot.
    era: 'c1' 1950s roadster with side cove · 'c2' Sting Ray fastback · 'c3' Coke-bottle shark · 'c7' modern front-engine (default) · 'c8' mid-engine
@@ -904,7 +904,7 @@ function sTrip(up,cls,era='c7'){
   <g class="drift" style="animation-duration:60s">${cloud(160,90,1.4,up?.9:.5,up?'#c9dcef':'#7a6070')}${cloud(560,60,1.1,up?.85:.45,up?'#c9dcef':'#7a6070')}${cloud(900,130,1.5,up?.9:.5,up?'#c9dcef':'#7a6070')}</g>
   <path d="M0 250 Q300 220 600 244 T1200 236 V300 H0Z" fill="${up?'#7fae5e':'#4a4a52'}"/>${trees}
   <rect y="300" width="1200" height="120" fill="#3c3539"/><path d="M0 356 H1200" stroke="#f6d36a" stroke-width="5" stroke-dasharray="44 34"/><path d="M0 304 H1200 M0 412 H1200" stroke="#d6dbe0" stroke-width="3" opacity=".6"/>
-  ${up?`<g class="drive"><g class="bob">${car(480,300,1.7,'#c8102e',{lights:true,era})}</g></g>`:`<g class="drive" style="animation-duration:3s">${tow}</g>`}`,up?'A red sports car on an open road under a blue sky':'A tow truck hauling a red sports car down the road at dusk');
+  ${up?`<g class="drive"><g class="bob">${car(480,300,1.7,'#c8102e',{lights:true,era})}</g></g>`:`<g class="drive" style="animation-duration:3s">${tow}</g>`}`,up?'A red sports car on an open road under a blue sky':'A tow truck hauling a red sports car down the road at dusk','xMidYMax');
 }
 
 /* ---------- TICKETS ---------- */
