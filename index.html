@@ -501,7 +501,6 @@ body.story footer,body.quizzing footer{display:none}
   <div class="hd-r-wrap"><div class="hd-r" id="hdr">Sign the title</div><button class="mute" id="hb" aria-label="Back to the home screen" title="Home" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11v9.5h4.4v-5.6h3.2v5.6H18V11l-6-5z" fill="currentColor"/></svg></button><button class="mute" id="mute" aria-label="Sound on" aria-pressed="false"></button></div>
 </header>
 <main id="app"><div class="wrap"><h1>Loading Corvette School…</h1></div></main>
-<footer>A fan-made trivia game. Not affiliated with General Motors or Chevrolet.</footer>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <script>
@@ -1037,7 +1036,7 @@ function home(){
     <ol class="ladder" aria-label="Your climb">${rungs}</ol>
     ${S.name?`<p class="note">Playing as <b>${esc(S.name)}</b>. <button class="linkish" id="chg">Not you? Change name</button>${cont?` · <button class="linkish" id="go">Start over in the Parking Lot</button>`:''}</p>`:''}
     <p class="reset"><button class="linkish" id="rst">Clear my progress</button></p>
-    ${cta(cont?`<button class="btn pulse" id="cont">Back to ${esc(LV[cont].the)}</button>`:`<button class="btn pulse" id="go">Pull into the Parking Lot</button>`,'<p class="note foot">A fan-made trivia game. Not affiliated with General Motors or Chevrolet.</p>')}</div>`;
+    ${cta(cont?`<button class="btn pulse" id="cont">Back to ${esc(LV[cont].the)}</button>`:`<button class="btn pulse" id="go">Pull into the Parking Lot</button>`)}</div>`;
   const g=document.getElementById('go');if(g)g.onclick=()=>{sfx.rev();S.tows=0;startQuiz('pl')};
   const c=document.getElementById('cont');if(c)c.onclick=()=>{sfx.rev();startQuiz(cont)};
   const ch=document.getElementById('chg');if(ch)ch.onclick=()=>{sfx.click();go('signin')};
@@ -1231,7 +1230,7 @@ function cert(cv,L,name,s,N){
   x.strokeStyle='#120c0e';x.lineWidth=2;x.beginPath();x.moveTo(rx-210,935);x.lineTo(rx+210,935);x.stroke();
   x.fillStyle='#5d4f4c';let rf=20;x.font=`600 ${rf}px Bungee, sans-serif`;while(x.measureText(C.role).width>420&&rf>13){rf-=1;x.font=`600 ${rf}px Bungee, sans-serif`}x.fillText(C.role,rx,966);
   x.font='italic 500 20px Archivo, sans-serif';x.fillText(date,rx,996);
-  x.font='500 15px Archivo, sans-serif';x.fillStyle='#8a7d78';x.fillText('A fan-made trivia game · corvetteowners.club · Not affiliated with General Motors or Chevrolet',W/2,1019);
+  
   const sx=W/2,sy=920;x.fillStyle=C.c2;x.beginPath();for(let i=0;i<24;i++){const a=i/24*Math.PI*2,r=i%2?92:104;x.lineTo(sx+Math.cos(a)*r,sy+Math.sin(a)*r)}x.closePath();x.fill();
   x.fillStyle='#fff';x.beginPath();x.arc(sx,sy,78,0,Math.PI*2);x.fill();
   x.strokeStyle=C.c2;x.lineWidth=3;x.beginPath();x.arc(sx,sy,70,0,Math.PI*2);x.stroke();
