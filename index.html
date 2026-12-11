@@ -312,6 +312,21 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .dstreak{display:inline-block;font:400 20px/1.2 Bungee,sans-serif;color:var(--gold);text-shadow:2px 2px 0 var(--ink);margin:2px 0 10px}
 .res .row.acts .btn.ghost{text-shadow:none}
 .scorerow .btn.share.sm{margin-left:auto;min-height:50px;font-size:15px}
+.forkpg h1{margin-bottom:6px}.forkpg .lede{margin:0 auto 22px;color:#efe5e1}
+.forks{display:grid;grid-template-columns:1fr 1fr;gap:26px;text-align:left}
+.road{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;font:inherit;color:var(--ink);background:var(--paper);border:4px solid var(--ink);border-radius:12px;box-shadow:8px 8px 0 var(--ink);cursor:pointer;text-align:left;transition:transform .1s,box-shadow .1s}
+.road:hover{transform:translate(-2px,-3px) rotate(-.6deg)}
+.road:active{transform:translate(5px,5px);box-shadow:3px 3px 0 var(--ink)}
+.road::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;border-bottom:3px solid var(--ink);border-radius:8px 8px 0 0;background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/14px 14px}
+.road .rk{margin-top:10px;font:800 13px/1.2 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#6d5d59}
+.road .rt{display:flex;align-items:center;gap:12px;font:400 26px/1.05 Bungee,sans-serif;color:var(--red)}
+.road .ric{flex:none;width:50px;height:50px;border-radius:50%;background:var(--red);color:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center}
+.road .ric svg{width:27px;height:27px}
+.r-cert .rt{color:#9a6a00}.r-cert .ric{background:var(--gold);color:var(--ink)}
+.road.done .ric{background:var(--good)}.road.done .rt{color:#1f7a43}
+.road .rb{font-size:17px;line-height:1.4;color:#3a2e2c;flex:1}.road .rb b{color:var(--ink)}
+.road .rgo{align-self:flex-start;font:400 17px/1 Bungee,sans-serif;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:13px 20px;box-shadow:4px 4px 0 var(--ink);text-shadow:1px 1px 0 #0006}
+.r-cert .rgo{background:#2b2a30}
 .sharebox{margin-top:14px;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);padding:14px 16px}
 .sharebox b{font:400 15px/1.2 Bungee,sans-serif}.sharebox p{margin:6px 0 10px}.sharebox .note{color:#5d4f4c;margin:8px 0 0}
 .sharebox textarea{width:100%;font:500 16px/1.4 Archivo,sans-serif;padding:10px;border:3px solid var(--ink);border-radius:8px;resize:none;background:#fff;color:var(--ink)}
@@ -421,6 +436,10 @@ body.story footer,body.quizzing footer{display:none}
  .daily .dgo::after{content:"";width:9px;height:9px;border:solid #fff;border-width:3.5px 3.5px 0 0;transform:translateX(-2px) rotate(45deg)}
  .dstreak{font-size:17px;margin:0 0 8px}
  .cardpv{float:none;margin:4px 0 12px;display:flex;justify-content:center}.cardpv canvas{width:min(250px,36vh);border-width:3px;box-shadow:4px 4px 0 var(--ink)}
+ .forks{grid-template-columns:minmax(0,1fr);gap:16px}.forkpg .lede{margin-bottom:14px;font-size:16px}
+ .road{padding:12px 14px 14px;gap:5px;box-shadow:5px 5px 0 var(--ink);border-width:3px}.road::before{height:11px;background-size:11px 11px;border-bottom-width:2px}
+ .road .rk{margin-top:7px;font-size:11.5px}.road .rt{font-size:21px;gap:10px}.road .ric{width:40px;height:40px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}.road .ric svg{width:22px;height:22px}
+ .road .rb{font-size:15px;line-height:1.35}.road .rgo{align-self:stretch;text-align:center;font-size:15px;padding:11px 14px;border-width:3px;box-shadow:3px 3px 0 var(--ink)}
  .scorerow .btn.share.sm{min-height:46px;font-size:13px;padding:0 12px 0 5px}
  .scorerow .btn.share.sm .bi{width:28px;height:28px;padding:5px;margin-right:.3em}
  .res .subrow .btn{width:100%;padding:0 12px;font-size:14px;line-height:1.1;min-height:50px}
@@ -801,7 +820,7 @@ const LV={
     cert:{c1:'#0f3b2e',c2:'#c9a227',title:'BOWLING GREEN HISTORY HONORS',l1:'mastered Corvette history in Bowling Green with {s} out of {n} and is promoted to Le Mans',l2:'and knows Flint from St. Louis from Bowling Green, and where the floor once gave way.',l3:'Next stop: France. Pack a jacket for the night stint.',seal:['HISTORY','HONORS'],sign:'Harley Earl',sig:{f:'Monsieur La Doulaise',sz:108,w:400,ink:'#141418',rot:-.07,dy:0,b:1.5,fl:'loop'},role:'CREATOR OF THE 1953 CORVETTE',leg:['IN HONOR OF','HARLEY EARL','He dreamed up the first Corvette']}},
   lm:{bank:LM,mix:{e:4,m:4,h:4},need:9,name:'Le Mans',the:'Le Mans',venue:'Circuit de la Sarthe, France',code:'LE MANS',scene:c=>sLM(c),
     intro:'Le Mans. Twenty-four hours, the Mulsanne Straight and the final exam: everything you’ve learned plus racing history. Get 9 of 12 to take the checkered flag and graduate from Corvette School.',
-    cert:{c1:'#7a0d1d',c2:'#c8102e',title:'DIPLOMA OF CORVETTE MASTERY',l1:'climbed from the Parking Lot to Le Mans and passed the final exam with {s} out of {n}',l2:'and is hereby a true Corvette person, entitled to the wave, the parking spot at the far end, and every story.',seal:['CHECKERED','FLAG'],sign:'Zora Arkus-Duntov',sig:{f:'Pinyon Script',sz:64,w:420,ink:'#1d2f6b',rot:-.02,dy:-4,fl:'swoosh'},role:'FATHER OF THE CORVETTE',leg:['IN HONOR OF','ZORA ARKUS-DUNTOV','Le Mans class winner, 1954 and 1955']}}
+    cert:{c1:'#7a0d1d',c2:'#c8102e',title:'DIPLOMA OF CORVETTE MASTERY',l1:'climbed from the Parking Lot to Le Mans and passed the final exam with {s} out of {n}',l2:'and is hereby an Official Corvette Owner, Fiberglass Fanatic, First Class, entitled to the wave and every story.',seal:['CHECKERED','FLAG'],sign:'Zora Arkus-Duntov',sig:{f:'Pinyon Script',sz:64,w:420,ink:'#1d2f6b',rot:-.02,dy:-4,fl:'swoosh'},role:'FATHER OF THE CORVETTE',leg:['IN HONOR OF','ZORA ARKUS-DUNTOV','Le Mans class winner, 1954 and 1955']}}
 };
 const ORDER=['pl','cs','cc','bg','lm'];
 const MODES={tour:{name:'Tour',lvl:'Easy',col:'#3f9a5a',ang:-50,blurb:'A Sunday drive. Friendly questions, mostly the basics.'},
@@ -1173,7 +1192,7 @@ function dailyResult(){
   if(!pr){const card={kicker:'Daily Cruise',big:`${s}/${N}`,sub:st>1?`${st}-day streak`:'Day 1 of a new streak',file:'daily-'+t,day:t};prepCard(card);cardCv.setAttribute('aria-label','Your Daily Cruise share card');document.getElementById('cpv').appendChild(cardCv);
     document.getElementById('share').onclick=()=>shareCard(card,`Daily Cruise at Corvette School: ${s}/${N}${st>1?`, ${st}-day streak`:''}. Same 5 questions for everyone today. ${SITE}`)}
   document.getElementById('prac').onclick=()=>{sfx.rev();startDaily(true)};
-  document.getElementById('hm').onclick=()=>{sfx.click();S.daily=null;go('home')};
+  document.getElementById('hm').onclick=()=>{sfx.click();S.daily=null;go('fork')};
   if(S.daily.seen){const el=document.getElementById('sc');el.textContent=el.dataset.final;return}
   S.daily.seen=true;const el=document.getElementById('sc');countUp(el,s);
   setTimeout(()=>{if(s>=4){sfx.promote();fireworks(FXC.cc,s===N?6:3)}else sfx.blip()},RM?0:950);
@@ -1215,9 +1234,9 @@ const BACK={
     lm:'Back at Le Mans for another run at the checkered flag. The crowd remembers you. Get 9 of 12 to graduate from Corvette School.'}};
 function introFor(lv,up){const pv=S.trip&&S.trip.v;if(up&&pv)return pv==='back'?BACK.up[lv]:LV[lv].intro;const seen=store.get('cs-visited',{})[lv];if(!up)return BACK.down[lv]||LV[lv].intro;if(seen&&BACK.up[lv])return BACK.up[lv];return LV[lv].intro}
 function startQuiz(lv){S.daily=null;S.lv=lv;store.set('cs-lv',lv);const v=store.get('cs-visited',{});v[lv]=1;store.set('cs-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false;S.skipped=false;go('quiz')}
-const VIEWS=()=>({signin,keys,welcome,home,quiz,result,trip,drag,preview,mode});
-function render(){clearTimeout(keysT);const v=S.view,b=document.body.classList;b.toggle('quizzing',v==='quiz');b.toggle('story',['keys','signin','welcome'].includes(v));b.toggle('dragging',v==='drag');b.toggle('home-v',v==='home');hb.hidden=!['quiz','result','trip','drag'].includes(v);b.toggle('nav',!hb.hidden);(VIEWS()[v]||home)();b.toggle('docked-page',!!app.querySelector('.dock.cta'));pvPill();saveState()}
-function saveState(){if(window.CSPV)return;if(['signin','keys','welcome'].includes(S.view))return;const{saved,...rest}=S;store.set('cs-state',{...rest,view:S.view==='drag'?'result':S.view,busy:false})}
+const VIEWS=()=>({fork,signin,keys,welcome,home,quiz,result,trip,drag,preview,mode});
+function render(){clearTimeout(keysT);const v=S.view,b=document.body.classList;b.toggle('quizzing',v==='quiz');b.toggle('story',['keys','signin','welcome','fork'].includes(v));b.toggle('dragging',v==='drag');b.toggle('home-v',v==='home');hb.hidden=!['quiz','result','trip','drag'].includes(v);b.toggle('nav',!hb.hidden);(VIEWS()[v]||home)();b.toggle('docked-page',!!app.querySelector('.dock.cta'));pvPill();saveState()}
+function saveState(){if(window.CSPV)return;if(['signin','keys','welcome','fork'].includes(S.view))return;const{saved,...rest}=S;store.set('cs-state',{...rest,view:S.view==='drag'?'result':S.view,busy:false})}
 function resetProgress(all){['cs-state','cs-lv','cs-visited','cs-seen'].concat(all?['cs-name','cs-daily']:[]).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   S={view:all?'signin':'home',lv:'pl',quiz:[],i:0,ans:[],sel:[],locked:false,name:all?'':S.name,drag:null,tows:0,trip:null}}
 function where(sv){if(sv.daily)return sv.view==='quiz'?`You were on question ${sv.i+1} of ${sv.quiz.length} of ${sv.daily.practice?'a practice cruise':'today’s Daily Cruise'}.`:'You just finished a Daily Cruise.';const L=LV[sv.lv];if(sv.view==='quiz')return `You were on question ${sv.i+1} of ${sv.quiz.length} at ${L.the}.`;if(sv.view==='trip'&&sv.trip)return `You were on the road to ${LV[sv.trip.to].the}.`;if(sv.view==='home')return `You were about to pull into ${L.the}.`;return `You were at ${L.the}.`}
@@ -1229,6 +1248,26 @@ function welcome(){
       <div class="row wbrow"><button class="btn pulse" id="wc">Continue</button><button class="btn ghost" id="ws">Start over</button></div></div></div>`;
   document.getElementById('wc').onclick=()=>{sfx.rev();S={...sv,busy:false,enter:true};if(S.daily&&!S.daily.practice&&S.daily.date!==today()){S.daily=null;S.view='home'}render()};
   document.getElementById('ws').onclick=()=>{sfx.click();resetProgress(false);render()};
+}
+
+/* ---------- THE FORK: daily cruise or the certification climb ---------- */
+function fork(){
+  S.daily=null;hdr.textContent='Pick a road';
+  const t=today(),d=dget(),done=d.done===t,st=dStreak(),prog=!done&&d.run&&d.run.date===t?d.run.ans.length:0;
+  const lv=store.get('cs-lv','pl'),cont=LV[lv]&&lv!=='pl'?lv:null;
+  const seal=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8.5 14 7 22l5-2.6 5 2.6-1.5-8" fill="currentColor"/><path d="M9.5 9.2 11.3 11 14.8 7.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  app.innerHTML=`<div class="keys still"><div class="sun"></div><div class="bulbs"></div><div class="kstack forkpg">
+    <h1>Where to, ${esc(first()||'driver')}?</h1><p class="lede">The engine’s warm. Two roads out of the lot.</p>
+    <div class="forks">
+      <button class="road r-day ${done?'done':''}" id="fd"><span class="rk">Quick spin · 2 minutes</span><span class="rt"><i class="ric">${done?okIcon:dIcon}</i>Today’s Cruise</span>
+        <span class="rb">${done?`Done today: ${d.hist[t]}/5. ${streakTxt(st)}. New cruise tomorrow.`:prog?`You’re on question ${prog+1} of 5. Pick up where you left off.`:`Five questions, the same ones for every owner today. ${streakTxt(st)}`}</span>
+        <span class="rgo">${done?'See my score':prog?'Finish the cruise':'Take the cruise'}</span></button>
+      <button class="road r-cert" id="fc"><span class="rk">The long road · 5 stops</span><span class="rt"><i class="ric">${seal}</i>Get certified</span>
+        <span class="rb">Parking Lot to Le Mans. Graduate as an Official Corvette Owner, <b>Fiberglass Fanatic, First Class</b>.</span>
+        <span class="rgo">${cont?`Back to ${esc(LV[cont].the)}`:'Start the climb'}</span></button>
+    </div></div></div>`;
+  document.getElementById('fd').onclick=()=>{if(done){sfx.click();showDaily()}else{sfx.rev();startDaily(false)}};
+  document.getElementById('fc').onclick=()=>{sfx.rev();if(!MODES[store.get('cs-mode','')]){S.modeFrom='setup';go('mode')}else go('home')};
 }
 
 /* ---------- SIGN THE TITLE + KEYS HANDOVER ---------- */
@@ -1263,7 +1302,7 @@ function keys(){
       <p class="k5">Congratulations. You just bought your first Corvette.</p>
       <button class="btn pulse k6" id="kgo">Grab the keys</button>
     </div></div>`;
-  const done=()=>{clearTimeout(keysT);if(!MODES[store.get('cs-mode','')]){S.modeFrom='setup';go('mode')}else go('home')};
+  const done=()=>{clearTimeout(keysT);go('fork')};
   const el=document.getElementById('kr');
   document.getElementById('kgo').onclick=e=>{e.stopPropagation();sfx.rev();done()};
   if(RM)return;
@@ -1414,7 +1453,7 @@ function passed(L,s,N,recap){
   const draw=()=>{const cv=document.getElementById('cv');if(!cv||S.view!=='result')return;cert(cv,L,S.name||'New Owner',s,N)};
   document.fonts.ready.then(draw);Promise.all(["96px Kristi","46px 'Homemade Apple'","96px 'Mrs Saint Delafield'","108px 'Monsieur La Doulaise'","64px 'Pinyon Script'",'44px Bungee','40px GS','120px Yellowtail'].map(f=>document.fonts.load(f))).then(draw,()=>{});draw();
   document.getElementById('save').onclick=()=>save(L);
-  const card={kicker:top?'Graduated at Le Mans':`Passed ${L.the}`,big:`${s}/${N}`,sub:top?'Corvette School diploma earned':`Next stop: ${LV[to].name}`,file:top?'graduated':'passed-'+S.lv};
+  const card={kicker:top?'Graduated at Le Mans':`Passed ${L.the}`,big:`${s}/${N}`,sub:top?'Fiberglass Fanatic, First Class':`Next stop: ${LV[to].name}`,file:top?'graduated':'passed-'+S.lv};
   prepCard(card);document.getElementById('share').onclick=()=>shareCard(card,brag(s,N));
   const again=()=>{sfx.rev();S.tows=0;startQuiz('pl')};
   const ag=document.getElementById('again');if(ag)ag.onclick=again;
