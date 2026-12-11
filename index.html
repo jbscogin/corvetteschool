@@ -132,7 +132,7 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .recap{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
 .recap li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:15px}
 .recap span{font-weight:800}
-.recap .y{color:#6fe39a}.recap .n{color:#ff8a8a}
+.recap .y{color:#6fe39a}.recap .n{color:#ff8a8a}.recap .s{color:#8f8280}
 .pvpill{position:fixed;top:86px;left:10px;z-index:60;font:400 13px/1 Bungee,sans-serif;padding:9px 14px;border-radius:999px;border:3px solid var(--ink);background:#f6b21b;color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
 .pv h3{margin:18px 0 8px}.pvg{display:flex;flex-wrap:wrap;gap:10px}.pvb{font-size:14px;min-height:46px;padding:0 16px;box-shadow:3px 3px 0 var(--ink)}
 /* drive mode */
@@ -216,7 +216,7 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .card.miss{animation:shake .45s;outline:6px solid var(--red);outline-offset:4px}
 .cert-wrap{position:relative}
 .cert.drop{animation:drop .8s cubic-bezier(.2,.9,.3,1.15)}
-.stamp{overflow:hidden;letter-spacing:-.04em;position:absolute;left:3%;top:5%;width:clamp(74px,15%,140px);aspect-ratio:1;border-radius:50%;border:6px double var(--red);color:var(--red);display:grid;place-items:center;text-align:center;font:400 clamp(10px,1.7vw,17px)/1.05 Bungee,sans-serif;transform:rotate(-14deg);background:#ffffffe0;animation:stamp .35s 1s backwards cubic-bezier(.3,1.6,.5,1)}
+.stamp{overflow:hidden;letter-spacing:-.04em;position:absolute;left:-10px;top:-8px;width:clamp(58px,12%,120px);aspect-ratio:1;border-radius:50%;border:6px double var(--red);color:var(--red);display:grid;place-items:center;text-align:center;font:400 clamp(10px,1.7vw,17px)/1.05 Bungee,sans-serif;transform:rotate(-14deg);background:#ffffffe0;animation:stamp .35s 1s backwards cubic-bezier(.3,1.6,.5,1)}
 .stamp.big{position:relative;left:auto;top:auto;display:inline-grid;width:132px;margin:4px 0 14px;font-size:19px;text-shadow:none}
 .scorerow{display:flex;align-items:center;gap:18px}
 .scorerow .big{flex:none}
@@ -369,7 +369,7 @@ body.story footer,body.quizzing footer{display:none}
  .opts.tf{grid-template-columns:1fr 1fr}
  .opt{min-height:50px;padding:7px 11px;gap:10px;font-size:16.5px;border-width:3px;box-shadow:3px 3px 0 var(--ink)}
  .opt .k{width:30px;height:30px;font-size:13px;border-width:2px}
- .opts.done .opt:not(.ok):not(.no){display:none}
+ .opts.done.tight .opt:not(.ok):not(.no){display:none}
  .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#201618;border-top:4px solid var(--ink);box-shadow:0 -6px 0 rgba(0,0,0,.25);padding:10px 12px calc(10px + env(safe-area-inset-bottom));max-height:56dvh;overflow:auto;animation:dockup .25s ease-out}
  .dock .fb{margin:0;padding:9px 12px;font-size:15px;line-height:1.4;border-width:3px;border-left-width:10px;box-shadow:3px 3px 0 var(--ink)}
  .dock .next{margin-top:10px}
@@ -461,7 +461,7 @@ body.story footer,body.quizzing footer{display:none}
  .reset{margin:6px 0 0}
  body.quizzing .wrap{max-width:980px;padding-top:clamp(10px,2vh,24px)}
  .opts:not(.tf){grid-template-columns:1fr 1fr}
- .opts.done .opt:not(.ok):not(.no){display:none}
+ .opts.done.tight .opt:not(.ok):not(.no){display:none}
  .card{padding:clamp(18px,3vh,32px) clamp(20px,3vw,34px)}
  .q{margin-bottom:clamp(12px,2vh,22px)}
  .dock:not(.cta){position:fixed;left:0;right:0;bottom:0;z-index:40;background:#201618;border-top:4px solid var(--ink);box-shadow:0 -6px 0 rgba(0,0,0,.25);padding:12px max(4vw,16px);display:flex;gap:18px;justify-content:center;align-items:center;animation:dockup .25s ease-out}
@@ -471,7 +471,7 @@ body.story footer,body.quizzing footer{display:none}
  .res .wrap{padding-top:clamp(12px,2.4vh,28px)}
  .res .scene.mini{display:none}
  .res.win .wrap{max-width:1500px;display:grid;grid-template-columns:auto minmax(300px,1fr);column-gap:clamp(20px,3vw,40px);align-content:start;align-items:start}
- .res.win .cert-wrap{grid-column:1;grid-row:1/span 12;width:min(56vw,calc((100dvh - 225px)*1.4545))}
+ .res.win .cert-wrap{grid-column:1;grid-row:1/span 12;width:min(56vw,calc((100dvh - 228px)*1.4545))}
  .res .acts{flex-wrap:nowrap}
  .rung b{font-size:14px}
  .res.win .wrap>*:not(.cert-wrap){grid-column:2}
@@ -515,6 +515,16 @@ body.story footer,body.quizzing footer{display:none}
  .xmas i{width:24px;height:24px}
  .xmas i.st{width:18px;height:18px}
 }
+/* answered card: unchosen options stay (dimmed) and feedback sits right under the card when it all fits */
+.opts.done .opt:not(.ok):not(.no){opacity:.38;box-shadow:none}
+body.quizzing .dock.inl{position:relative;left:auto;right:auto;bottom:auto;z-index:auto;background:none;border-top:0;box-shadow:none;padding:0;margin-top:18px;max-height:none;overflow:visible;animation:rise .3s ease-out}
+body.quizzing .wrap:has(.dock.inl){padding-bottom:18px}
+/* level decided: Victory Lane detour / call the tow truck early */
+.dnote{flex:1 0 100%;margin:0;color:var(--gold);font:400 15px/1.3 Bungee,sans-serif;text-align:center}
+.btn.vl{background:var(--gold);color:var(--ink);text-shadow:none}
+.dock .next.two .btn{flex:1 1 0;width:auto;padding:0 12px}
+@media(min-width:701px){.dock:not(.cta) .next.two{flex:0 1 auto;max-width:420px}.dnote{font-size:14px}}
+@media(max-width:700px){.dnote{font-size:13.5px}.dock .next.two{margin-top:8px;gap:8px}.dock .next.two .btn{white-space:nowrap;font-size:15px;padding:0 8px}.dock .next.two .bi{margin-right:.3em}}
 @media(prefers-reduced-motion:reduce){.mo{display:none}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -594,7 +604,7 @@ const CS=[
 {id:'cs20',d:'e',t:'tf',q:'The 1963 Sting Ray was the first Corvette sold as a coupe.',c:0,w:'True. Before 1963, every Corvette was a convertible or roadster.'},
 {id:'cs21',d:'e',t:'mc',q:'What kind of top does a roadster have?',o:['A soft folding top, or none at all','A bolted-on metal roof','A sunroof only','A glass dome'],c:0,w:'Roadsters are open cars. The first Corvettes were roadsters with snap-on side curtains instead of windows.'},
 {id:'cs22',d:'e',t:'mc',q:'The big air intakes behind the doors of a C8 feed what?',o:['The mid-mounted engine','The cup holders','The headlights','The radio'],c:0,w:'With the engine behind the seats, the air has to come in from the sides.'},
-{id:'cs23',d:'e',t:'tf',q:'More than one generation of Corvette has worn the ZR1 name.',c:0,w:'True. There have been ZR1s in the C4, C6, C7 and C8 generations, each the king of its era.'},
+{id:'cs23',d:'e',t:'tf',q:'More than one generation of Corvette has worn the ZR1 name.',c:0,w:'True. It started with the 1970–72 C3 ZR1 racing package, then came back on the C4, C6, C7 and C8, each the king of its era.'},
 {id:'cs24',d:'e',t:'mc',q:'What is a “fastback”?',o:['A roof that slopes all the way down to the tail','A car that only goes backward','A rear spoiler','A racing stripe'],c:0,w:'The 1963 split-window coupe is a fastback. So is the C2 coupe that followed it.'},
 {id:'cs25',d:'m',t:'mc',q:'What was new about the 1963 Sting Ray’s rear suspension?',o:['It was fully independent','It used wagon leaf springs','It had no suspension','It used air bags'],c:0,w:'Independent rear suspension let each rear wheel move on its own. It was a big step up for handling.'},
 {id:'cs26',d:'m',t:'mc',q:'In 1965, the Corvette made which brake upgrade standard?',o:['Four-wheel disc brakes','Anti-lock brakes','Drum brakes','Carbon-ceramic brakes'],c:0,w:'Four-wheel discs arrived in 1965, a big deal when most American cars still had drums.'},
@@ -861,6 +871,7 @@ function fxStep(){const d=window.devicePixelRatio||1;fc.clearRect(0,0,fx.width,f
   fxRaf=parts.length?requestAnimationFrame(fxStep):0}
 function fireworks(cols,times=5){for(let i=0;i<times;i++)setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.35),60,cols,11),i*260)}
 function pop(text,cls=''){if(RM)return;const el=document.createElement('div');el.className='pop '+cls;el.textContent=text;document.body.appendChild(el);
+  const c=S.view==='quiz'&&app.querySelector('.card');if(c){const h=el.offsetHeight,t=c.getBoundingClientRect().top;el.style.top=Math.max(h/2+6,t-h/2-8)+'px'}
   const a=el.animate([{transform:'translate(-50%,-50%) scale(.2) rotate(-8deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.15) rotate(-3deg)',opacity:1,offset:.3},{transform:'translate(-50%,-50%) scale(1) rotate(-3deg)',opacity:1,offset:.7},{transform:'translate(-50%,-90%) scale(1) rotate(-3deg)',opacity:0}],{duration:1150,easing:'ease-out'});a.onfinish=()=>el.remove()}
 function flash(col){if(RM)return;const el=document.createElement('div');el.className='flash';el.style.background=`radial-gradient(ellipse at center,transparent 35%,${col} 100%)`;document.body.appendChild(el);el.animate([{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:650}).onfinish=()=>el.remove()}
 function flagFly(x,y){if(RM)return;const b=document.createElement('div');b.className='flagfly';b.style.left=x+'px';b.style.top=y+'px';document.body.appendChild(b);const dx=innerWidth-x+80,dy=-y-100;
@@ -1113,7 +1124,7 @@ const BACK={
     bg:'Back in Bowling Green for another history lesson. Get 4 of 5 to earn your ticket to Le Mans.',
     lm:'Back at Le Mans for another run at the checkered flag. The crowd remembers you. Get 9 of 12 to graduate from Corvette School.'}};
 function introFor(lv,up){const pv=S.trip&&S.trip.v;if(up&&pv)return pv==='back'?BACK.up[lv]:LV[lv].intro;const seen=store.get('cs-visited',{})[lv];if(!up)return BACK.down[lv]||LV[lv].intro;if(seen&&BACK.up[lv])return BACK.up[lv];return LV[lv].intro}
-function startQuiz(lv){S.lv=lv;store.set('cs-lv',lv);const v=store.get('cs-visited',{});v[lv]=1;store.set('cs-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false;go('quiz')}
+function startQuiz(lv){S.lv=lv;store.set('cs-lv',lv);const v=store.get('cs-visited',{});v[lv]=1;store.set('cs-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false;S.skipped=false;go('quiz')}
 const VIEWS=()=>({signin,keys,welcome,home,quiz,result,trip,drag,preview,mode});
 function render(){clearTimeout(keysT);const v=S.view,b=document.body.classList;b.toggle('quizzing',v==='quiz');b.toggle('story',['keys','signin','welcome'].includes(v));b.toggle('dragging',v==='drag');b.toggle('home-v',v==='home');hb.hidden=!['quiz','result','trip','drag'].includes(v);b.toggle('nav',!hb.hidden);(VIEWS()[v]||home)();b.toggle('docked-page',!!app.querySelector('.dock.cta'));pvPill();saveState()}
 function saveState(){if(window.CSPV)return;if(['signin','keys','welcome'].includes(S.view))return;const{saved,...rest}=S;store.set('cs-state',{...rest,view:S.view==='drag'?'result':S.view,busy:false})}
@@ -1222,8 +1233,11 @@ function quiz(){
   }).join('');
   const got=S.ans[S.i],fbs=FB[S.lv]||FB.def;
   if(S.locked&&!S.fbText)S.fbText=pick(got?fbs.y:fbs.n);
+  const done=S.ans.length,won=right>=L.need,lost=right+(N-done)<L.need,det=S.locked&&S.i+1<N&&(won||lost);
+  const detour=!det?'':won?`<p class="dnote">You clinched it! Take the Victory Lane detour, or keep driving.</p><button class="btn vl" id="vl">${flagIcon}Victory Lane</button>`
+    :`<p class="dnote">${S.lv==='pl'?'Out of reach. Head to the drag strip now, or keep driving.':'Out of reach. Call the tow truck early, or keep driving.'}</p><button class="btn alt" id="tt">${towIcon}${S.lv==='pl'?'Drag strip':'Call the tow'}</button>`;
   const fb=S.locked?`<div class="dock"><div class="fb ${got?'':'bad'}"><strong>${esc(S.fbText)}</strong>${esc(q.w)}</div>
-    <div class="next"><button class="btn pulse" id="nx">${S.i+1<N?'Next question':'See my score'}</button></div></div>`
+    <div class="next ${det?'two':''}">${detour}<button class="btn pulse" id="nx">${S.i+1<N?(det?'Keep driving':'Next question'):'See my score'}</button></div></div>`
     :(q.t==='ms'?`<div class="dock"><div class="next"><button class="btn alt" id="lock" ${S.sel.length?'':'disabled'}>Lock it in</button></div></div>`:'');
   const lit=Math.min(st,5),tree=`<div class="tree ${st>=5?'go':''}">${Array.from({length:5},(_,i)=>`<i class="${i<lit?'on':''}"></i>`).join('')}</div>`,bp=S.bump||'';
   app.innerHTML=mini(L.scene())+`<div class="wrap">
@@ -1235,8 +1249,20 @@ function quiz(){
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.i,b));
   const lk=document.getElementById('lock');if(lk)lk.onclick=()=>{S.fxAt=center(lk);lock()};
   const nx=document.getElementById('nx');if(nx){nx.onclick=next;nx.focus({preventScroll:true})}
+  const vl=document.getElementById('vl');if(vl)vl.onclick=()=>skipTo(true);
+  const tt=document.getElementById('tt');if(tt)tt.onclick=()=>skipTo(false);
+  fitDock();
   saveState();
 }
+/* put the feedback right under the card when everything fits; otherwise collapse unchosen options, then pin it to the bottom */
+function fitDock(){const d=app.querySelector('.dock');if(!d||S.view!=='quiz')return;const o=app.querySelector('.opts');
+  d.classList.add('inl');if(o)o.classList.remove('tight');
+  const fits=()=>d.getBoundingClientRect().bottom+scrollY<=innerHeight-10;
+  if(fits())return;if(S.locked&&o){o.classList.add('tight');if(fits())return}
+  d.classList.remove('inl')}
+addEventListener('resize',()=>{clearTimeout(fitDock.t);fitDock.t=setTimeout(fitDock,120)});
+function skipTo(win){if(S.busy)return;S.busy=true;S.skipped=true;if(win)sfx.blip();else sfx.horn();
+  const go2=()=>{S.busy=false;go('result')};const c=app.querySelector('.card');if(c&&!RM){c.classList.add('out');setTimeout(go2,220)}else go2()}
 function choose(i,el){
   if(S.locked)return;const q=S.quiz[S.i];
   if(q.t==='ms'){sfx.click();S.sel=S.sel.includes(i)?S.sel.filter(x=>x!==i):S.sel.concat(i);return quiz()}
@@ -1257,11 +1283,12 @@ function next(){
 }
 
 const towIcon=`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17V12l3-4h6v9M11 12h5l3 3v2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 8 L14 3 L20 6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 6v4" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="17" cy="18" r="2.4" fill="currentColor"/></svg>`;
+const flagIcon=`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 4h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 4h3.5v3.3H5zM12 4h3.5v3.3H12zM8.5 7.3H12v3.4H8.5zM15.5 7.3H19v3.4h-3.5zM5 10.7h3.5V14H5zM12 10.7h3.5V14H12z" fill="currentColor"/></svg>`;
 const keyIcon=`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11.5 12H22M18 12v4M21 12v3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 const shareIcon=`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 function result(){
   const L=LV[S.lv],N=S.quiz.length,s=score(),pass=s>=L.need;
-  const recap=`<details><summary>Review your answers</summary><ul class="recap">${S.quiz.map((q,i)=>`<li><span class="${S.ans[i]?'y':'n'}">${S.ans[i]?'✓':'✗'}</span><span>${esc(q.q)}</span></li>`).join('')}</ul></details>`;
+  const recap=`<details><summary>Review your answers</summary><ul class="recap">${S.quiz.map((q,i)=>`<li><span class="${S.ans[i]==null?'s':S.ans[i]?'y':'n'}">${S.ans[i]==null?'–':S.ans[i]?'✓':'✗'}</span><span>${esc(q.q)}</span></li>`).join('')}</ul></details>`;
   if(pass)return passed(L,s,N,recap);
   if(S.lv==='pl'){
     hdr.textContent='Drag strip';
