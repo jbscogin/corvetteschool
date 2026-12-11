@@ -1229,13 +1229,13 @@ function dailyResult(){
 }
 
 /* ---------- SCOREBOARD (Supabase). Paste the project URL and anon public key here; leave blank to stay offline. ---------- */
-const SB={url:'',key:''};
+const SB={url:'https://wjszqxalzyqlquzoaqgs.supabase.co',key:'sb_publishable_jas95G7oKR8PygzDXs-KEQ_D1f03cez'};/* publishable key: safe in a public page. Never put a secret key here. */
 const DEMO=!!window.claude;/* the claude.ai preview cannot reach other sites: it shows sample numbers instead */
 const online=()=>DEMO||!!(SB.url&&SB.key);
 const short=n=>{const w=String(n||'').trim().split(/\s+/);return w.length>1?`${w[0]} ${w[w.length-1][0].toUpperCase()}.`:w[0]};
 const pkey=n=>String(n||'').trim().replace(/\s+/g,' ').toLowerCase();
 async function sb(path,opt={}){if(!SB.url||!SB.key)return null;const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);
-  try{const r=await fetch(SB.url.replace(/\/$/,'')+'/rest/v1/'+path,{...opt,signal:c.signal,headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json',...(opt.headers||{})}});
+  try{const r=await fetch(SB.url.replace(/\/$/,'')+'/rest/v1/'+path,{...opt,signal:c.signal,headers:{apikey:SB.key,...(SB.key.startsWith('sb_')?{}:{Authorization:'Bearer '+SB.key}),'Content-Type':'application/json',...(opt.headers||{})}});
     if(!r.ok)return {err:r.status};const tx=await r.text();return {data:tx?JSON.parse(tx):null}}catch(e){return null}finally{clearTimeout(t)}}
 const DEMO_N=['Gary Whitfield','Linda Ortiz','Ron Takahashi','Sue Kowalski','Dale Brenner','Marge Feeney','Hector Ruiz','Pat Lindqvist','Carol Dunn','Walt Simmons','Ida Moreno','Frank Pellegrini','Joyce Hart','Earl Banks','Nancy Cho','Buck Anders','Rita Vance','Lou Gentry'];
 function demoRows(day){const r=srng(day+'/demo'),hard=DMIX.map(d=>({e:.85,m:.65,h:.4}[d]));
