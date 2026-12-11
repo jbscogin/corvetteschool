@@ -1344,7 +1344,7 @@ function ticket(from,to,up){
 
 /* ---------- DAILY CRUISE: same 5 for everyone on a Los Angeles calendar day ---------- */
 const DZ='America/Los_Angeles',D0='2026-12-01',DGAP=120;
-const DTIME=30;/* seconds on the clock for the daily question: change here */
+const DTIME=15;/* seconds on the clock for the daily question: change here */
 const DCYC=['m','e','m','h','e','m','h'];/* difficulty by day of a 7-day cycle */
 const today=()=>{try{const p=new Intl.DateTimeFormat('en-US',{timeZone:DZ,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),g=t=>p.find(v=>v.type===t).value;return `${g('year')}-${g('month')}-${g('day')}`}catch(e){return new Date(Date.now()-8*36e5).toISOString().slice(0,10)}};
 const dnum=d=>Math.round(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))/864e5),dstr=n=>new Date(n*864e5).toISOString().slice(0,10);
