@@ -1483,6 +1483,7 @@ async function shareCard(info,text){
   catch(e){if(e&&e.name==='AbortError'){if(msg)msg.textContent='Share cancelled.';return}}
   /* fallback 1: download the image; fallback 2: copy the link */
   const fn=`Corvette School card - ${(S.name||'Owner').replace(/[^\w .-]/g,'')}.png`;let saved=false;
+  if(dl&&cardFile){try{await dl.save({filename:fn,data:cardFile});saved=true}catch(e){}return shareFallback(text,saved)}
   try{const u=(cardCv||document.createElement('canvas')).toDataURL('image/png'),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();saved=true}catch(e){}
   shareFallback(text,saved);
 }
