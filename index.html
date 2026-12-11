@@ -297,6 +297,21 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .contract ul{list-style:none;margin:0;padding:4px 18px}
 .contract b{font:400 13px/1.2 Bungee,sans-serif;color:var(--red)}
 .contract span{font-size:15px;line-height:1.35}
+.daily{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;margin:4px 0 18px;padding:10px 16px 10px 10px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);background:var(--paper);border:4px solid var(--ink);border-left-width:14px;border-radius:10px;box-shadow:6px 6px 0 var(--ink);transition:transform .08s,box-shadow .08s;position:relative}
+.daily::before{content:"";position:absolute;left:-14px;top:0;bottom:0;width:14px;background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/14px 14px;border-radius:6px 0 0 6px}
+.daily:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.daily .dic{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center}
+.daily .dic svg{width:28px;height:28px}
+.daily.done .dic{background:var(--good)}
+.daily b{display:block;font:400 21px/1.1 Bungee,sans-serif;color:var(--red)}
+.daily.done b{color:#1f7a43}
+.daily small{display:block;font:600 16px/1.3 Archivo,sans-serif;color:#3a2e2c;margin-top:3px}
+.daily .dgo{font:400 16px/1 Bungee,sans-serif;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:10px 14px;box-shadow:3px 3px 0 var(--ink);text-shadow:1px 1px 0 #0006;white-space:nowrap}
+.daily.done .dgo{background:#2b2a30}
+.cardpv{float:right;margin:0 0 10px 18px}.cardpv canvas{display:block;width:min(300px,34vh);height:auto;border:4px solid var(--ink);border-radius:8px;box-shadow:6px 6px 0 var(--ink);transform:rotate(2deg)}
+.dstreak{display:inline-block;font:400 20px/1.2 Bungee,sans-serif;color:var(--gold);text-shadow:2px 2px 0 var(--ink);margin:2px 0 10px}
+.res .row.acts .btn.ghost{text-shadow:none}
+.scorerow .btn.share.sm{margin-left:auto;min-height:50px;font-size:15px}
 .sharebox{margin-top:14px;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);padding:14px 16px}
 .sharebox b{font:400 15px/1.2 Bungee,sans-serif}.sharebox p{margin:6px 0 10px}.sharebox .note{color:#5d4f4c;margin:8px 0 0}
 .sharebox textarea{width:100%;font:500 16px/1.4 Archivo,sans-serif;padding:10px;border:3px solid var(--ink);border-radius:8px;resize:none;background:#fff;color:var(--ink)}
@@ -398,6 +413,16 @@ body.story footer,body.quizzing footer{display:none}
  .res .stamp{border-width:4px}
  .res .acts .btn{flex:1 1 0;padding:0 10px;font-size:15px;line-height:1.1;min-height:52px}
  .res .subrow{margin-top:8px}
+ .daily{margin:2px 0 12px;padding:7px 10px 7px 8px;gap:10px;border-width:3px;border-left-width:12px;box-shadow:4px 4px 0 var(--ink)}
+ .daily::before{left:-12px;width:12px;background-size:12px 12px}
+ .daily .dic{width:40px;height:40px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}.daily .dic svg{width:22px;height:22px}
+ .daily b{font-size:17px}.daily small{font-size:14px;line-height:1.25;margin-top:2px}
+ .daily .dgo{font-size:0;width:34px;height:34px;padding:0;display:grid;place-items:center;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+ .daily .dgo::after{content:"";width:9px;height:9px;border:solid #fff;border-width:3.5px 3.5px 0 0;transform:translateX(-2px) rotate(45deg)}
+ .dstreak{font-size:17px;margin:0 0 8px}
+ .cardpv{float:none;margin:4px 0 12px;display:flex;justify-content:center}.cardpv canvas{width:min(250px,36vh);border-width:3px;box-shadow:4px 4px 0 var(--ink)}
+ .scorerow .btn.share.sm{min-height:46px;font-size:13px;padding:0 12px 0 5px}
+ .scorerow .btn.share.sm .bi{width:28px;height:28px;padding:5px;margin-right:.3em}
  .res .subrow .btn{width:100%;padding:0 12px;font-size:14px;line-height:1.1;min-height:50px}
  .res .note{font-size:14px}
  .res details{margin-top:10px}
@@ -440,11 +465,12 @@ body.story footer,body.quizzing footer{display:none}
  .home h1{font-size:21px}
  .home .lede{display:none}
  .howto span{font-size:14.5px}
+ .howto{gap:6px}.ladder{margin-top:13px}
  .trip .scene{height:clamp(130px,26vh,200px)}
  .lane{min-height:170px}
  .xmas i{width:26px;height:26px}.xmas{gap:5px}
 }
-@media(max-width:700px) and (max-height:660px){.res:has(.tix) .lede{display:none}}
+@media(max-width:700px) and (max-height:660px){.res:has(.tix) .lede{display:none}.home .howto span{font-size:13.5px;line-height:1.3}.home h1{margin-bottom:4px}.daily{margin-bottom:10px}.daily small{font-size:13.5px}.ladder{margin-top:12px}}
 @media(max-width:380px){body.nav .hd-r{font-size:10px;letter-spacing:-.03em}}
 @keyframes dockup{from{transform:translateY(100%)}to{transform:none}}
 /* desktop and laptop windows: every screen fits one window with no scroll */
@@ -508,6 +534,7 @@ body.story footer,body.quizzing footer{display:none}
  .home .contract{display:none}
  .home .howto{grid-template-columns:1fr 1fr;column-gap:28px}
  .home h1{margin-bottom:12px}
+ .daily{margin:0 0 12px;padding:5px 14px 5px 8px}.daily .dic{width:44px;height:44px}.home .howto{gap:6px;margin-bottom:8px}
  body.dragging h2{font-size:26px;margin-bottom:6px}
  body.dragging .lede{margin-bottom:6px}
  .strip{margin:8px 0}
@@ -1089,6 +1116,69 @@ function ticket(from,to,up){
    <div class="tstub"><div><small>${up?'Lane':'Hook'}</small><br><b>${up?'FAST':'TOW'}</b></div><div class="code"></div></div></div>`;
 }
 
+/* ---------- DAILY CRUISE: same 5 for everyone on a Los Angeles calendar day ---------- */
+const DZ='America/Los_Angeles',D0='2026-12-01',DMIX=['e','m','e','m','h'],DGAP=30;
+const today=()=>{try{const p=new Intl.DateTimeFormat('en-US',{timeZone:DZ,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),g=t=>p.find(v=>v.type===t).value;return `${g('year')}-${g('month')}-${g('day')}`}catch(e){return new Date(Date.now()-8*36e5).toISOString().slice(0,10)}};
+const dnum=d=>Math.round(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))/864e5),dstr=n=>new Date(n*864e5).toISOString().slice(0,10);
+const hseed=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)%2147483645+1};
+const srng=t=>{const r=rng(hseed(t));r();r();r();return r};
+const DAILYL={name:'Daily Cruise',the:'the Daily Cruise',need:99,scene:c=>sCC(c)};
+const curL=()=>S.daily?DAILYL:LV[S.lv];
+let dCache={};
+/* walk forward from D0 so a question never comes back within DGAP days (bank allowing); deterministic on every phone */
+function dailyIds(date){
+  const all=ORDER.flatMap(k=>LV[k].bank),key=all.length;if(dCache.key!==key)dCache={key,days:{}};
+  const by={e:[],m:[],h:[]};all.forEach(q=>by[q.d].push(q));
+  const recent=[],a=Math.min(dnum(D0),dnum(date)),z=dnum(date);
+  for(let n=a;n<=z;n++){const ds=dstr(n);let ids=dCache.days[ds];
+    if(!ids){const r=srng(ds),block=new Set(recent.flat());ids=[];
+      for(const d of DMIX){let pool=by[d].filter(q=>!block.has(q.id)&&!ids.includes(q.id));if(!pool.length)pool=by[d].filter(q=>!ids.includes(q.id));ids.push(pool[Math.floor(r()*pool.length)].id)}
+      dCache.days[ds]=ids}
+    recent.push(ids);if(recent.length>=DGAP)recent.shift()}
+  return dCache.days[date];
+}
+const qById=id=>{for(const k of ORDER){const q=LV[k].bank.find(q=>q.id===id);if(q)return q}};
+function prepQ(q,r){if(q.t==='tf')return {...q,o:['True','False'],map:[0,1]};const o=q.o.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return {...q,o:o.map(i=>q.o[i]),map:o}}
+function dailyQuiz(date){const r=srng(date+'/opts');return dailyIds(date).map(id=>prepQ(qById(id),r))}
+function practiceQuiz(date){const skip=new Set(dailyIds(date)),all=ORDER.flatMap(k=>LV[k].bank).filter(q=>!skip.has(q.id)),used=new Set();
+  return DMIX.map(d=>{const q=pick(all.filter(q=>q.d===d&&!used.has(q.id)));used.add(q.id);return prepQ(q,Math.random)})}
+const dget=()=>store.get('cs-daily',{});
+function dStreak(){const d=dget();if(!d.last)return 0;return dnum(today())-dnum(d.last)<=1?(d.streak||0):0}
+function dSaveRun(){if(!S.daily||S.daily.practice)return;const d=dget();if(d.done===S.daily.date)return;d.run={date:S.daily.date,ans:S.ans.slice()};store.set('cs-daily',d)}
+function dRecord(){const t=S.daily.date,d=dget();if(d.done===t)return d;const sc=S.ans.filter(Boolean).length;
+  d.streak=d.last&&dnum(t)-dnum(d.last)===1?(d.streak||0)+1:1;d.last=t;d.done=t;d.best=Math.max(d.best||0,d.streak);
+  d.hist={...(d.hist||{}),[t]:sc};const ks=Object.keys(d.hist).sort();while(ks.length>60)delete d.hist[ks.shift()];
+  d.run={date:t,ans:S.ans.slice()};store.set('cs-daily',d);return d}
+function dReset(){S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false;S.skipped=false}
+function startDaily(practice){const t=today();dReset();
+  if(practice){S.daily={date:t,practice:true};S.quiz=practiceQuiz(t);S.i=0;S.ans=[];return go('quiz')}
+  const d=dget(),run=d.run&&d.run.date===t?d.run:{ans:[]};S.daily={date:t};S.quiz=dailyQuiz(t);S.ans=run.ans.slice(0,S.quiz.length);S.i=Math.min(S.ans.length,S.quiz.length-1);
+  go(S.ans.length>=S.quiz.length?'result':'quiz')}
+function showDaily(){const t=today(),d=dget();dReset();S.daily={date:t,seen:true};S.quiz=dailyQuiz(t);S.ans=(d.run&&d.run.date===t?d.run.ans:[]).slice();S.i=S.quiz.length-1;go('result')}
+const dIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 4h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 4h3.5v3.3H5zM12 4h3.5v3.3H12zM8.5 7.3H12v3.4H8.5zM15.5 7.3H19v3.4h-3.5zM5 10.7h3.5V14H5zM12 10.7h3.5V14H12z" fill="currentColor"/></svg>`;
+const okIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 10 18 19.5 6.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const streakTxt=n=>n?`Streak: ${n} day${n>1?'s':''}`:'Streak: 0, start a new one today!';
+function dailyCard(){const t=today(),d=dget(),done=d.done===t,st=dStreak(),prog=!done&&d.run&&d.run.date===t?d.run.ans.length:0;
+  const line=done?`Done: ${d.hist[t]}/5 · ${streakTxt(st)}. New cruise tomorrow.`:prog?`You’re on question ${prog+1} of 5. Tap to finish.`:`5 questions · ${streakTxt(st)}`;
+  return `<button class="daily ${done?'done':''}" id="dly"><span class="dic">${done?okIcon:dIcon}</span><span><b>Today’s Cruise</b><small>${line}</small></span><span class="dgo">${done?'See it':prog?'Finish':'Go'}</span></button>`}
+function dailyResult(){
+  const N=S.quiz.length,s=score(),pr=S.daily.practice,d=pr?dget():dRecord(),st=pr?dStreak():d.streak,t=S.daily.date;
+  hdr.textContent=pr?'Practice cruise':'Daily Cruise';
+  const recap=`<details><summary>Review your answers</summary><ul class="recap">${S.quiz.map((q,i)=>`<li><span class="${S.ans[i]==null?'s':S.ans[i]?'y':'n'}">${S.ans[i]==null?'–':S.ans[i]?'✓':'✗'}</span><span>${esc(q.q)}</span></li>`).join('')}</ul></details>`;
+  const head=pr?`Practice: ${s} of ${N}.`:`You got ${s} of ${N} today.`,more=pr?`No score for practice. ${d.done===today()?`Today’s cruise: ${d.hist[d.done]}/5.`:'Today’s scored cruise is still waiting on the home screen.'}`:'Come back tomorrow for a new cruise.';
+  app.innerHTML=`<div class="res ${s>=4?'win':''}">`+mini(sCC())+`<div class="wrap docked"><div class="scorerow"><div class="big ${s>=4?'win':''}" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><h2 style="margin:0">${head}</h2></div>
+    <p class="lede">${more}</p>${pr?'':`<div class="cardpv" id="cpv"></div><div class="dstreak">${st}-day streak${st>1&&st>=(d.best||0)?' · your best yet':''}</div>`}
+    <div class="row acts">${pr?'':`<button class="btn share" id="share">${shareIcon}Share your card</button>`}<button class="btn ghost" id="prac">Practice again (no score)</button></div>
+    <p class="note" id="msg" aria-live="polite"></p><div id="shr"></div>${recap}${cta('<button class="btn pulse" id="hm">Back to the garage</button>')}</div></div>`;
+  if(!pr){const card={kicker:'Daily Cruise',big:`${s}/${N}`,sub:st>1?`${st}-day streak`:'Day 1 of a new streak',file:'daily-'+t,day:t};prepCard(card);cardCv.setAttribute('aria-label','Your Daily Cruise share card');document.getElementById('cpv').appendChild(cardCv);
+    document.getElementById('share').onclick=()=>shareCard(card,`Daily Cruise at Corvette School: ${s}/${N}${st>1?`, ${st}-day streak`:''}. Same 5 questions for everyone today. ${SITE}`)}
+  document.getElementById('prac').onclick=()=>{sfx.rev();startDaily(true)};
+  document.getElementById('hm').onclick=()=>{sfx.click();S.daily=null;go('home')};
+  if(S.daily.seen){const el=document.getElementById('sc');el.textContent=el.dataset.final;return}
+  S.daily.seen=true;const el=document.getElementById('sc');countUp(el,s);
+  setTimeout(()=>{if(s>=4){sfx.promote();fireworks(FXC.cc,s===N?6:3)}else sfx.blip()},RM?0:950);
+}
+
 /* ---------- QUIZ ENGINE ---------- */
 function build(lv){
   const L=LV[lv],mix=MIX[modeKey()][lv]||L.mix;let seen=store.get('cs-seen',[]);const out={},used=new Set();
@@ -1124,20 +1214,20 @@ const BACK={
     bg:'Back in Bowling Green for another history lesson. Get 4 of 5 to earn your ticket to Le Mans.',
     lm:'Back at Le Mans for another run at the checkered flag. The crowd remembers you. Get 9 of 12 to graduate from Corvette School.'}};
 function introFor(lv,up){const pv=S.trip&&S.trip.v;if(up&&pv)return pv==='back'?BACK.up[lv]:LV[lv].intro;const seen=store.get('cs-visited',{})[lv];if(!up)return BACK.down[lv]||LV[lv].intro;if(seen&&BACK.up[lv])return BACK.up[lv];return LV[lv].intro}
-function startQuiz(lv){S.lv=lv;store.set('cs-lv',lv);const v=store.get('cs-visited',{});v[lv]=1;store.set('cs-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false;S.skipped=false;go('quiz')}
+function startQuiz(lv){S.daily=null;S.lv=lv;store.set('cs-lv',lv);const v=store.get('cs-visited',{});v[lv]=1;store.set('cs-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false;S.skipped=false;go('quiz')}
 const VIEWS=()=>({signin,keys,welcome,home,quiz,result,trip,drag,preview,mode});
 function render(){clearTimeout(keysT);const v=S.view,b=document.body.classList;b.toggle('quizzing',v==='quiz');b.toggle('story',['keys','signin','welcome'].includes(v));b.toggle('dragging',v==='drag');b.toggle('home-v',v==='home');hb.hidden=!['quiz','result','trip','drag'].includes(v);b.toggle('nav',!hb.hidden);(VIEWS()[v]||home)();b.toggle('docked-page',!!app.querySelector('.dock.cta'));pvPill();saveState()}
 function saveState(){if(window.CSPV)return;if(['signin','keys','welcome'].includes(S.view))return;const{saved,...rest}=S;store.set('cs-state',{...rest,view:S.view==='drag'?'result':S.view,busy:false})}
-function resetProgress(all){['cs-state','cs-lv','cs-visited','cs-seen'].concat(all?['cs-name']:[]).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+function resetProgress(all){['cs-state','cs-lv','cs-visited','cs-seen'].concat(all?['cs-name','cs-daily']:[]).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   S={view:all?'signin':'home',lv:'pl',quiz:[],i:0,ans:[],sel:[],locked:false,name:all?'':S.name,drag:null,tows:0,trip:null}}
-function where(sv){const L=LV[sv.lv];if(sv.view==='quiz')return `You were on question ${sv.i+1} of ${sv.quiz.length} at ${L.the}.`;if(sv.view==='trip'&&sv.trip)return `You were on the road to ${LV[sv.trip.to].the}.`;if(sv.view==='home')return `You were about to pull into ${L.the}.`;return `You were at ${L.the}.`}
+function where(sv){if(sv.daily)return sv.view==='quiz'?`You were on question ${sv.i+1} of ${sv.quiz.length} of ${sv.daily.practice?'a practice cruise':'today’s Daily Cruise'}.`:'You just finished a Daily Cruise.';const L=LV[sv.lv];if(sv.view==='quiz')return `You were on question ${sv.i+1} of ${sv.quiz.length} at ${L.the}.`;if(sv.view==='trip'&&sv.trip)return `You were on the road to ${LV[sv.trip.to].the}.`;if(sv.view==='home')return `You were about to pull into ${L.the}.`;return `You were at ${L.the}.`}
 function welcome(){
   hdr.textContent='Welcome back';const sv=S.saved;
   app.innerHTML=`<div class="keys still"><div class="sun"></div><div class="bulbs"></div>
     <div class="kstack signin"><h1>Welcome back, ${esc(first()||'driver')}.</h1>
       <p class="lede" style="color:#efe5e1">${esc(where(sv))}${sv.tows?` Trips on the tow truck so far: ${sv.tows}.`:''} Pick up where you left off, or start the climb over from the Parking Lot?</p>
       <div class="row wbrow"><button class="btn pulse" id="wc">Continue</button><button class="btn ghost" id="ws">Start over</button></div></div></div>`;
-  document.getElementById('wc').onclick=()=>{sfx.rev();S={...sv,busy:false,enter:true};render()};
+  document.getElementById('wc').onclick=()=>{sfx.rev();S={...sv,busy:false,enter:true};if(S.daily&&!S.daily.practice&&S.daily.date!==today()){S.daily=null;S.view='home'}render()};
   document.getElementById('ws').onclick=()=>{sfx.click();resetProgress(false);render()};
 }
 
@@ -1183,7 +1273,7 @@ function keys(){
 }
 
 function home(){
-  hdr.textContent='How to play';
+  S.daily=null;hdr.textContent='How to play';
   const saved=store.get('cs-lv','pl'),cont=LV[saved]&&saved!=='pl'?saved:null,at=cont||'pl';
   const ai=ORDER.indexOf(at),been=store.get('cs-visited',{}),svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const ST={done:['Passed',svg('<path d="M4.5 12.5 10 18 19.5 6.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')],
@@ -1191,7 +1281,7 @@ function home(){
     lock:['Locked',svg('<path d="M7.5 10.5V7.4a4.5 4.5 0 0 1 9 0v3.1" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M4.5 10.5h15v11h-15z" fill="currentColor"/>')]};
   const rungs=ORDER.map((k,i)=>{const st=i<ai?'done':i===ai?'here':'lock';return `<li class="rung r${i+1} ${st}"><i class="st">${ST[st][1]}</i><b>${i+1} · ${LV[k].name}</b><em>${ST[st][0]}</em><span>${['Basics, behind the hardware store.','Models, specs and design.','Owner culture and fun.','History, at the museum.','The final exam, under the lights.'][i]}</span></li>`}).join('');
   app.innerHTML=mini(sPL())+`<div class="wrap docked home-wrap"><div class="home">
-    <div><h1>Welcome to the club${S.name?', '+esc(first()):''}.</h1>
+    <div><h1>Welcome to the club${S.name?', '+esc(first()):''}.</h1>${dailyCard()}
     <p class="lede">You’re five stops from Le Mans. Here’s how the climb works.</p>
     <ol class="howto">
       <li><b>1</b><span><strong>Start in the Parking Lot.</strong> Each level is ${total('pl')} questions. Get ${LV.pl.need} right to move up.</span></li>
@@ -1211,6 +1301,7 @@ function home(){
     <p class="reset"><button class="linkish" id="rst">Clear my progress</button></p>
     ${cta(cont?`<button class="btn pulse" id="cont">Back to ${esc(LV[cont].the)}</button>`:`<button class="btn pulse" id="go">Pull into the Parking Lot</button>`)}</div>`;
   const g=document.getElementById('go');if(g)g.onclick=()=>{sfx.rev();S.tows=0;startQuiz('pl')};
+  document.getElementById('dly').onclick=()=>{const t=today(),d=dget();if(d.done===t){sfx.click();showDaily()}else{sfx.rev();startDaily(false)}};
   const c=document.getElementById('cont');if(c)c.onclick=()=>{sfx.rev();startQuiz(cont)};
   const ch=document.getElementById('chg');if(ch)ch.onclick=()=>{sfx.click();go('signin')};
   const mch=document.getElementById('mch');if(mch)mch.onclick=()=>{sfx.click();S.modeFrom='home';go('mode')};
@@ -1222,7 +1313,7 @@ const FB={
   cc:{y:['Correct. Wave received.','Right. The club nods approvingly.','Yes! Somebody pass the lawn chair.'],n:['Nope. The club will gently explain.','Missed it. Somebody’s uncle knew that one.','Not quite. Wave anyway.']}
 };
 function quiz(){
-  const L=LV[S.lv],N=S.quiz.length,q=S.quiz[S.i],ok=correctSet(q),right=score(),wrong=S.ans.length-right,st=S.streak||0;
+  const L=curL(),N=S.quiz.length,q=S.quiz[S.i],ok=correctSet(q),right=score(),wrong=S.ans.length-right,st=S.streak||0;
   hdr.textContent=L.name;
   const ks='ABCD',hint={mc:'Pick one',tf:'True or false',ms:'Pick all that apply'}[q.t];
   const optHtml=q.o.map((o,i)=>{
@@ -1231,9 +1322,9 @@ function quiz(){
     else if(S.sel.includes(i))cls+=' sel';
     return `<button class="${cls}" data-i="${i}" ${S.locked?'disabled':''}><span class="k">${q.t==='tf'?o[0]:ks[i]}</span><span>${esc(o)}</span></button>`;
   }).join('');
-  const got=S.ans[S.i],fbs=FB[S.lv]||FB.def;
+  const got=S.ans[S.i],fbs=(!S.daily&&FB[S.lv])||FB.def;
   if(S.locked&&!S.fbText)S.fbText=pick(got?fbs.y:fbs.n);
-  const done=S.ans.length,won=right>=L.need,lost=right+(N-done)<L.need,det=S.locked&&S.i+1<N&&(won||lost);
+  const done=S.ans.length,won=right>=L.need,lost=right+(N-done)<L.need,det=!S.daily&&S.locked&&S.i+1<N&&(won||lost);
   const detour=!det?'':won?`<p class="dnote">You clinched it! Take the Victory Lane detour, or keep driving.</p><button class="btn vl" id="vl">${flagIcon}Victory Lane</button>`
     :`<p class="dnote">${S.lv==='pl'?'Out of reach. Head to the drag strip now, or keep driving.':'Out of reach. Call the tow truck early, or keep driving.'}</p><button class="btn alt" id="tt">${towIcon}${S.lv==='pl'?'Drag strip':'Call the tow'}</button>`;
   const fb=S.locked?`<div class="dock"><div class="fb ${got?'':'bad'}"><strong>${esc(S.fbText)}</strong>${esc(q.w)}</div>
@@ -1241,7 +1332,7 @@ function quiz(){
     :(q.t==='ms'?`<div class="dock"><div class="next"><button class="btn alt" id="lock" ${S.sel.length?'':'disabled'}>Lock it in</button></div></div>`:'');
   const lit=Math.min(st,5),tree=`<div class="tree ${st>=5?'go':''}">${Array.from({length:5},(_,i)=>`<i class="${i<lit?'on':''}"></i>`).join('')}</div>`,bp=S.bump||'';
   app.innerHTML=mini(L.scene())+`<div class="wrap">
-    <div class="board"><div><small>Question</small><b>${S.i+1}/${N}</b></div><div class="${bp==='c'?'bump':''}"><small>Right</small><b>${right}</b></div><div class="${bp==='m'?'bump':''}"><small>Missed</small><b>${wrong}</b></div><div><small>Need</small><b class="lvl">${L.need}</b></div><div><small>${st>=5?'Flag!':st>=3?'On fire':'Streak'}</small>${tree}</div></div>
+    <div class="board"><div><small>Question</small><b>${S.i+1}/${N}</b></div><div class="${bp==='c'?'bump':''}"><small>Right</small><b>${right}</b></div><div class="${bp==='m'?'bump':''}"><small>Missed</small><b>${wrong}</b></div>${S.daily?`<div><small>${S.daily.practice?'Practice':'Today'}</small><b class="lvl">${S.daily.practice?'–':+S.daily.date.slice(5,7)+'/'+ +S.daily.date.slice(8)}</b></div>`:`<div><small>Need</small><b class="lvl">${L.need}</b></div>`}<div><small>${st>=5?'Flag!':st>=3?'On fire':'Streak'}</small>${tree}</div></div>
     <div class="bar"><i style="width:${(S.i+(S.locked?1:0))/N*100}%"></i></div>
     <div class="card ${S.enter?'enter':''} ${S.locked?(got?'hit':'miss'):''}"><span class="tag ${q.d}">${NAMES[q.d]}</span><span class="hint">${hint}</span>
     <p class="q">${esc(q.q)}</p><div class="opts ${q.t==='tf'?'tf':''} ${S.locked?'done':''}">${optHtml}</div></div>${fb}</div>`;
@@ -1270,7 +1361,7 @@ function choose(i,el){
 }
 function lock(){
   const ok=correctSet(S.quiz[S.i]),got=S.sel.length===ok.length&&S.sel.every(i=>ok.includes(i));
-  S.ans[S.i]=got;S.locked=true;S.fbText='';S.streak=got?(S.streak||0)+1:0;S.bump=got?'c':'m';quiz();
+  S.ans[S.i]=got;S.locked=true;dSaveRun();S.fbText='';S.streak=got?(S.streak||0)+1:0;S.bump=got?'c':'m';quiz();
   const [x,y]=S.fxAt||[innerWidth/2,innerHeight/2],st=S.streak;
   if(got){sfx[st>=3?'hot':'right']();burst(x,y,st>=3?90:45,FXC[S.lv]);flagFly(x,y);flash('#47e27d55');
     pop(st>=5?'CHECKERED FLAG!':st>=3?'ON FIRE!':pick(['GREEN LIGHT!','NICE SHIFT!','GOT IT!','CLEAN LAP!']),st>=3?'hot':'go');if(st>=5)fireworks(FXC[S.lv],4)}
@@ -1287,6 +1378,7 @@ const flagIcon=`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="
 const keyIcon=`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11.5 12H22M18 12v4M21 12v3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 const shareIcon=`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 function result(){
+  if(S.daily)return dailyResult();
   const L=LV[S.lv],N=S.quiz.length,s=score(),pass=s>=L.need;
   const recap=`<details><summary>Review your answers</summary><ul class="recap">${S.quiz.map((q,i)=>`<li><span class="${S.ans[i]==null?'s':S.ans[i]?'y':'n'}">${S.ans[i]==null?'–':S.ans[i]?'✓':'✗'}</span><span>${esc(q.q)}</span></li>`).join('')}</ul></details>`;
   if(pass)return passed(L,s,N,recap);
@@ -1299,10 +1391,12 @@ function result(){
   }
   const to=DOWN[S.lv],T2=LV[to];
   hdr.textContent='Towed';
-  app.innerHTML=`<div class="res"><div class="wrap docked"><div class="scorerow"><div class="big" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><div class="stamp big">TOWED</div></div>
+  app.innerHTML=`<div class="res"><div class="wrap docked"><div class="scorerow"><div class="big" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><div class="stamp big">TOWED</div><button class="btn share sm" id="share">${shareIcon}Share</button></div>
     <h2>You’re being towed back to ${esc(T2.the)}.</h2>
     <p class="lede">You needed ${L.need}. Your Corvette is on the hook and headed back to ${esc(T2.venue)}.</p>
-    ${ticket(S.lv,to,false)}${recap}${cta(`<button class="btn pulse" id="tw">${towIcon}Ride in the tow truck</button>`)}</div></div>`;
+    <p class="note" id="msg" aria-live="polite"></p><div id="shr"></div>${ticket(S.lv,to,false)}${recap}${cta(`<button class="btn pulse" id="tw">${towIcon}Ride in the tow truck</button>`)}</div></div>`;
+  const tcard={kicker:`Towed from ${L.the}`,big:`${s}/${N}`,sub:`Back to ${T2.the}`,file:'towed',tone:'tow'};prepCard(tcard);
+  document.getElementById('share').onclick=()=>shareCard(tcard,`I got towed from ${L.the} at Corvette School (${s}/${N}). Think you’d do better? ${SITE}`);
   document.getElementById('tw').onclick=()=>{S.tows=(S.tows||0)+1;S.trip={to,up:false};go('trip')};afterScore(false);
 }
 
@@ -1310,18 +1404,18 @@ function passed(L,s,N,recap){
   const top=S.lv==='lm',to=UP[S.lv];
   hdr.textContent=top?'Graduated':`${L.name} passed`;
   const head=top?'Checkered flag! You graduated.':`You passed ${L.the}!`;
-  const shareRow=`<div class="row acts"><button class="btn share" id="share">${shareIcon}Share it</button><button class="btn alt" id="save">Download</button></div><p class="note" id="msg" aria-live="polite"></p><div id="shr"></div>`;
+  const shareRow=`<div class="row acts"><button class="btn share" id="share">${shareIcon}Share your card</button><button class="btn alt" id="save">Save certificate</button></div><p class="note" id="msg" aria-live="polite"></p><div id="shr"></div>`;
   const after=top?`${shareRow}<div class="row subrow"><button class="btn ghost" id="again">Climb again from the Parking Lot</button></div>`
     :`${shareRow}<h3 class="promo">Promoted to ${esc(LV[to].the)}!</h3>${ticket(S.lv,to,true)}`;
   const bar=top?cta(`<button class="btn pulse" id="again2">Take a victory lap</button>`)
     :cta(`<span class="cta-l">Next stop: ${esc(LV[to].venue)}</span><button class="btn pulse" id="drive">${keyIcon}Hit the road</button>`);
   app.innerHTML=`<div class="res win">`+mini(L.scene())+`<div class="wrap docked"><div class="scorerow"><div class="big win" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><h2 style="margin:0">${head}</h2></div>
     <div class="cert-wrap"><canvas class="cert drop" id="cv" width="1600" height="1100" aria-label="Your ${esc(L.name)} certificate"></canvas><div class="stamp">${top?'GRAD-<br>UATED':'PASSED'}</div></div>${after}${recap}${bar}</div></div>`;
-  const draw=()=>{const cv=document.getElementById('cv');if(!cv||S.view!=='result')return;cert(cv,L,S.name||'New Owner',s,N);prepFile(cv)};
+  const draw=()=>{const cv=document.getElementById('cv');if(!cv||S.view!=='result')return;cert(cv,L,S.name||'New Owner',s,N)};
   document.fonts.ready.then(draw);Promise.all(["96px Kristi","46px 'Homemade Apple'","96px 'Mrs Saint Delafield'","108px 'Monsieur La Doulaise'","64px 'Pinyon Script'",'44px Bungee','40px GS','120px Yellowtail'].map(f=>document.fonts.load(f))).then(draw,()=>{});draw();
-  if(phoneShare()){const sv=document.getElementById('save');if(sv)sv.remove()}
-  else document.getElementById('save').onclick=()=>save(L);
-  document.getElementById('share').onclick=()=>share(L,s,N);
+  document.getElementById('save').onclick=()=>save(L);
+  const card={kicker:top?'Graduated at Le Mans':`Passed ${L.the}`,big:`${s}/${N}`,sub:top?'Corvette School diploma earned':`Next stop: ${LV[to].name}`,file:top?'graduated':'passed-'+S.lv};
+  prepCard(card);document.getElementById('share').onclick=()=>shareCard(card,brag(s,N));
   const again=()=>{sfx.rev();S.tows=0;startQuiz('pl')};
   const ag=document.getElementById('again');if(ag)ag.onclick=again;
   const a2=document.getElementById('again2');if(a2)a2.onclick=()=>{sfx.grad();fireworks(FXC.lm,6)};
@@ -1341,8 +1435,6 @@ function trip(){
 
 /* ---------- SHARING ---------- */
 const SITE='https://corvetteowners.club';
-let shareFile=null,prepT=0;
-function prepFile(cv){clearTimeout(prepT);prepT=setTimeout(()=>{try{cv.toBlob(b=>{if(b)shareFile=new File([b],`corvette-school-${S.lv}.png`,{type:'image/png'})},'image/png')}catch(e){}},150)}
 function brag(s,N){
   const t={pl:`I just passed the Parking Lot at Corvette School (${s}/${N}) and got promoted to the Car Show. 🏁`,
     cs:`Best in class! I passed the Car Show at Corvette School (${s}/${N}). On to the Club Cruise.`,
@@ -1351,26 +1443,57 @@ function brag(s,N){
     lm:`Checkered flag! I graduated from Corvette School with ${s}/${N} at Le Mans. 🏁`}[S.lv];
   return `${t} Think you know Corvettes? ${SITE}`;
 }
-async function share(L,s,N){
-  const msg=document.getElementById('msg');
-  if(!S.name){go('signin');return}
-  sfx.click();const text=brag(s,N),title='Corvette School';
-  try{
-    if(shareFile&&navigator.canShare&&navigator.canShare({files:[shareFile]})){await navigator.share({files:[shareFile],text,title});msg.textContent='Shared. The club has been notified.';return}
-    if(navigator.share){await navigator.share({text,title});msg.textContent='Shared. Now save the certificate too.';return}
-  }catch(e){if(e&&e.name==='AbortError'){msg.textContent='Share cancelled.';return}}
-  shareFallback(text);
+/* ---------- SHARE CARD: one 1080x1080 template. Change colours and wording here. ---------- */
+const CARD={bg:'#151012',ray:'#1f1517',band:'#d4142f',band2:'#a50c24',ink:'#120c0e',paper:'#fbf3e2',red:'#c8102e',gold:'#f6b21b',soft:'#e8dcd6',site:'corvetteowners.club'};
+function drawCard(cv,{kicker,big,sub,tone,day}){
+  const x=cv.getContext('2d'),W=1080,C=CARD,name=(S.name||'Corvette Owner').trim();
+  const fit=(t,font,size,max,min=20)=>{let f=size;x.font=font(f);while(x.measureText(t).width>max&&f>min){f-=2;x.font=font(f)}return f};
+  x.fillStyle=C.bg;x.fillRect(0,0,W,W);
+  x.fillStyle=C.ray;for(let i=0;i<26;i+=2){const a1=Math.PI*(i/26),a2=Math.PI*((i+1)/26);x.beginPath();x.moveTo(W/2,180);x.lineTo(W/2+Math.cos(a1)*1600,180+Math.sin(a1)*1600);x.lineTo(W/2+Math.cos(a2)*1600,180+Math.sin(a2)*1600);x.fill()}
+  /* marquee band */
+  const g=x.createLinearGradient(0,0,0,220);g.addColorStop(0,C.band);g.addColorStop(1,C.band2);x.fillStyle=g;x.fillRect(0,0,W,220);
+  x.fillStyle=C.ink;x.fillRect(0,220,W,10);x.fillStyle='#d6dbe0';x.fillRect(0,230,W,8);
+  for(let i=0;i<27;i++){x.fillStyle='#fff6c2';x.beginPath();x.arc(20+i*40.8,198,7,0,Math.PI*2);x.fill()}
+  x.textAlign='center';x.textBaseline='alphabetic';
+  fit('CORVETTE',f=>`${f}px GS, 'Arial Black', sans-serif`,128,W-140);x.fillStyle=C.ink;x.fillText('CORVETTE',W/2+6,122);x.fillStyle='#fff';x.fillText('CORVETTE',W/2,116);
+  x.font="52px GS, 'Arial Black', sans-serif";x.letterSpacing='18px';x.fillStyle=C.ink;x.fillText('SCHOOL',W/2+13,178);x.fillStyle=C.gold;x.fillText('SCHOOL',W/2+9,175);x.letterSpacing='0px';
+  /* paper card */
+  const cx=70,cy=290,cw=W-140,ch=560,r=26,rr=(ox,oy)=>{x.beginPath();x.roundRect?x.roundRect(cx+ox,cy+oy,cw,ch,r):x.rect(cx+ox,cy+oy,cw,ch)};
+  x.fillStyle=C.ink;rr(16,16);x.fill();x.fillStyle=C.paper;rr(0,0);x.fill();x.lineWidth=8;x.strokeStyle=C.ink;rr(0,0);x.stroke();
+  for(let i=0;i<cw/28-1;i++)for(let j=0;j<2;j++){x.fillStyle=(i+j)%2?C.paper:C.ink;x.fillRect(cx+14+i*28,cy+14+j*14,28,14)}
+  fit(name,f=>`${f}px Bungee, sans-serif`,84,cw-90,40);x.fillStyle=C.ink;x.fillText(name,W/2,cy+140);
+  fit(kicker.toUpperCase(),f=>`${f}px Bungee, sans-serif`,52,cw-90,28);x.fillStyle=tone==='tow'?'#5d4f4c':C.red;x.fillText(kicker.toUpperCase(),W/2,cy+215);
+  fit(big,f=>`${f}px Bungee, sans-serif`,250,cw-160,120);x.fillStyle=C.ink;x.fillText(big,W/2+10,cy+445);x.fillStyle=tone==='tow'?C.red:C.gold;x.fillText(big,W/2,cy+435);
+  x.lineWidth=5;x.strokeStyle=C.ink;x.strokeText(big,W/2,cy+435);
+  fit(sub,f=>`800 ${f}px Archivo, sans-serif`,54,cw-90,30);x.fillStyle=C.ink;x.fillText(sub,W/2,cy+520);
+  /* date + site */
+  const date=(day?new Date(dnum(day)*864e5):new Date()).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',...(day?{timeZone:'UTC'}:{})});
+  x.font='600 40px Archivo, sans-serif';x.fillStyle=C.soft;x.fillText(date,W/2,945);
+  x.font='58px Bungee, sans-serif';x.fillStyle=C.ink;x.fillText(C.site,W/2+5,1025);x.fillStyle=C.gold;x.fillText(C.site,W/2,1020);
+  for(let i=0;i<W/30;i++){x.fillStyle=i%2?'#fff':C.ink;x.fillRect(i*30,1056,30,12);x.fillStyle=i%2?C.ink:'#fff';x.fillRect(i*30,1068,30,12)}
 }
-function shareFallback(text){
+let cardFile=null,cardCv=null;
+function prepCard(info){cardFile=null;const cv=cardCv=document.createElement('canvas');cv.width=cv.height=1080;
+  const draw=()=>{if(cv!==cardCv)return;drawCard(cv,info);try{cv.toBlob(b=>{if(b&&cv===cardCv)cardFile=new File([b],`corvette-school-${info.file||'card'}.png`,{type:'image/png'})},'image/png')}catch(e){}};
+  draw();document.fonts.ready.then(()=>Promise.all(['40px GS','40px Bungee','800 40px Archivo'].map(f=>document.fonts.load(f)))).then(draw,draw)}
+async function shareCard(info,text){
+  const msg=document.getElementById('msg');if(!S.name){go('signin');return}
+  sfx.click();
+  try{if(cardFile&&navigator.canShare&&navigator.canShare({files:[cardFile]})){await navigator.share({files:[cardFile],text,title:'Corvette School'});if(msg)msg.textContent='Shared. The club has been notified.';return}}
+  catch(e){if(e&&e.name==='AbortError'){if(msg)msg.textContent='Share cancelled.';return}}
+  /* fallback 1: download the image; fallback 2: copy the link */
+  const fn=`Corvette School card - ${(S.name||'Owner').replace(/[^\w .-]/g,'')}.png`;let saved=false;
+  try{const u=(cardCv||document.createElement('canvas')).toDataURL('image/png'),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();saved=true}catch(e){}
+  shareFallback(text,saved);
+}
+function shareFallback(text,saved){
   const box=document.getElementById('shr');if(!box)return;
-  box.innerHTML=`<div class="sharebox"><b>Your share menu isn’t available here.</b><p>Save the certificate above, then post it with this caption:</p>
-    <textarea id="cap" readonly rows="4">${esc(text)}</textarea>
-    <div class="row"><button class="btn alt" id="cp">Copy caption</button><a class="btn ghost" id="sms" href="sms:?&body=${encodeURIComponent(text)}">Text it</a></div><p class="note" id="cpm"></p></div>`;
-  const cap=document.getElementById('cap'),cpm=document.getElementById('cpm');
-  document.getElementById('cp').onclick=async()=>{sfx.click();try{await navigator.clipboard.writeText(text);cpm.textContent='Copied. Paste it anywhere.'}catch(e){cap.focus();cap.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}cpm.textContent=ok?'Copied. Paste it anywhere.':'Press and hold the caption to copy it.'}};
+  box.innerHTML=`<div class="sharebox"><b>${saved?'Your card is in your downloads.':'Your share menu isn’t available here.'}</b><p>Post the picture, and send the link so friends can play:</p>
+    <div class="row"><button class="btn alt" id="cp">Copy link</button><a class="btn ghost" id="sms" href="sms:?&body=${encodeURIComponent(text)}">Text it</a></div><p class="note" id="cpm"></p></div>`;
+  const cpm=document.getElementById('cpm');
+  document.getElementById('cp').onclick=async()=>{sfx.click();try{await navigator.clipboard.writeText(text);cpm.textContent='Copied. Paste it anywhere.'}catch(e){cpm.textContent='Copy this: '+SITE}};
   box.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});
 }
-function phoneShare(){try{return matchMedia('(pointer:coarse)').matches&&!!navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'t.png',{type:'image/png'})]})}catch(e){return false}}
 async function save(L){
   const msg=document.getElementById('msg'),cv=document.getElementById('cv');
   if(!S.name){go('signin');return}
@@ -1498,6 +1621,7 @@ function ask(title,body,stay,leave,onLeave){
 function goHome(){
   if(document.querySelector('.ask'))return;
   const leave=()=>{dT.forEach(clearTimeout);go(S.name?'home':'signin')};
+  if(S.view==='quiz'&&S.quiz.length&&S.daily)return ask('Leave the cruise?',S.daily.practice?'This is a practice round with no score. Head home and it ends.':`You’re on question ${S.i+1} of ${S.quiz.length}. Your answers are saved, so you can finish today’s cruise from the home screen.`,'Keep playing','Go home',leave);
   if(S.view==='quiz'&&S.quiz.length)return ask('Leave the quiz?',`You’re on question ${S.i+1} of ${S.quiz.length} at ${esc(LV[S.lv].the)}. If you head home now, this round starts over with fresh questions.`,'Keep playing','Go home',leave);
   sfx.click();leave();
 }
@@ -1558,11 +1682,12 @@ function pvGo(id){
   if(a==='dn'){S.lv=UP[k];S.trip={to:k,up:false};return go('trip')}
   if(a==='pass'||a==='fail'){const need=LV[k].need;S.lv=k;S.quiz=build(k);const hit=a==='pass'?S.quiz.length:need-1;S.ans=S.quiz.map((q,i)=>i<hit);return go('result')}
 }
+window.CSDBG={get S(){return S},set S(v){S=v},go:v=>go(v),render:()=>render(),drawCard:(c,i)=>drawCard(c,i),dailyIds:d=>dailyIds(d),today:()=>today()};
 let pvTaps=[];
 document.getElementById('home').onclick=()=>{const t=Date.now();pvTaps=pvTaps.filter(x=>t-x<2500);pvTaps.push(t);if(pvTaps.length>=5){pvTaps=[];sfx.click();return pvEnter()}goHome()};hb.onclick=goHome;
 
 window.claude?.hot?.snapshot?.(()=>({S:{...S,view:S.view==='drag'?'result':S.view}}));
-const start=d=>{if(d&&d.S&&d.S.view&&LV[d.S.lv]){S=d.S}else if(S.name){const sv=store.get('cs-state',null);if(sv&&sv.view&&LV[sv.lv]&&!['signin','keys','welcome'].includes(sv.view)){S.saved=sv;S.view='welcome'}}if(/preview/i.test(location.search+location.hash))return pvEnter();render()};
+const start=d=>{if(d&&d.S&&d.S.view&&LV[d.S.lv]){S=d.S}else if(S.name){const sv=store.get('cs-state',null);if(sv&&sv.view&&LV[sv.lv]&&!['signin','keys','welcome'].includes(sv.view)&&!(sv.daily&&sv.view!=='quiz')){S.saved=sv;S.view='welcome'}}if(/preview/i.test(location.search+location.hash))return pvEnter();render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
