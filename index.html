@@ -133,7 +133,7 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .recap{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
 .recap li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:15px}
 .recap span{font-weight:800}.recap b{display:block;font-weight:700}.recap em{display:block;font-style:normal;color:var(--gold);font-weight:700;margin-top:2px}.recap small{display:block;font-size:14px;color:var(--soft);margin-top:2px}
-.ddots{display:flex;gap:8px}.ddots i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);font:800 20px/1 Archivo,sans-serif;font-style:normal;box-shadow:2px 2px 0 var(--ink)}.ddots .y{background:var(--good);color:#fff}.ddots .n{background:#5d4f4c;color:#fff}
+.ddots{display:flex;gap:8px;margin:0 0 10px}.ddots i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);font:800 20px/1 Archivo,sans-serif;font-style:normal;box-shadow:2px 2px 0 var(--ink)}.ddots .y{background:var(--good);color:#fff}.ddots .n{background:#5d4f4c;color:#fff}
 .recap .y{color:#6fe39a}.recap .n{color:#ff8a8a}.recap .s{color:#8f8280}
 .pvpill{position:fixed;top:86px;left:10px;z-index:60;font:400 13px/1 Bungee,sans-serif;padding:9px 14px;border-radius:999px;border:3px solid var(--ink);background:#f6b21b;color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
 .pv h3{margin:18px 0 8px}.pvg{display:flex;flex-wrap:wrap;gap:10px}.pvb{font-size:14px;min-height:46px;padding:0 16px;box-shadow:3px 3px 0 var(--ink)}
@@ -218,7 +218,7 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .card.miss{animation:shake .45s;outline:6px solid var(--red);outline-offset:4px}
 .cert-wrap{position:relative}
 .cert.drop{animation:drop .8s cubic-bezier(.2,.9,.3,1.15)}
-.stamp{overflow:hidden;letter-spacing:-.04em;position:absolute;left:-10px;top:-8px;width:clamp(58px,12%,120px);aspect-ratio:1;border-radius:50%;border:6px double var(--red);color:var(--red);display:grid;place-items:center;text-align:center;font:400 clamp(10px,1.7vw,17px)/1.05 Bungee,sans-serif;transform:rotate(-14deg);background:#ffffffe0;animation:stamp .35s 1s backwards cubic-bezier(.3,1.6,.5,1)}
+.stamp{overflow:hidden;letter-spacing:-.04em;position:absolute;left:5%;top:7%;width:clamp(58px,12%,120px);aspect-ratio:1;border-radius:50%;border:6px double var(--red);color:var(--red);display:grid;place-items:center;text-align:center;font:400 clamp(10px,1.7vw,17px)/1.05 Bungee,sans-serif;transform:rotate(-14deg);background:#ffffffe0;animation:stamp .35s 1s backwards cubic-bezier(.3,1.6,.5,1)}
 .stamp.big{position:relative;left:auto;top:auto;display:inline-grid;width:132px;margin:4px 0 14px;font-size:19px;text-shadow:none}
 .scorerow{display:flex;align-items:center;gap:18px}
 .scorerow .big{flex:none}
@@ -1562,12 +1562,12 @@ function dailyResult(){
   const out=pr?(S.timedOut?'pulled':ok?'right':'missed'):(d.out||(ok?'right':'missed')),ans=correctSet(q).map(i=>q.o[i]).join(' and ');
   hdr.textContent=pr?'Practice cruise':'Daily Cruise';
   const of=pr?'':` ${sc} of ${DQN} right.`;
-  const W={right:[pr?'NAILED IT':`${sc} OF ${DQN}`,'win',pr?'Right! Nice practice lap.':'You passed today’s cruise.'],missed:['MISSED','',pr?'Missed that practice one.':'Not today.'],pulled:['PULLED OVER','cop',pr?'Out of time on the practice lap.':'Pulled over.']}[out];
+  const W={right:[pr?'NAILED IT':`${sc} OF ${DQN}`,'win',pr?'Right! Nice practice lap.':'You passed today’s cruise.'],missed:['MISSED','',pr?'Missed that practice one.':'Not today.'],pulled:['PULLED OVER','cop',pr?'Out of time on the practice lap.':'The clock beat you today.']}[out];
   const dots=pr?'':`<div class="ddots" aria-label="${sc} of ${DQN} right">${S.quiz.map((x,i)=>`<i class="${S.ans[i]?'y':'n'}">${S.ans[i]?'✓':'✗'}</i>`).join('')}</div>`;
   const recap=pr?'':`<details><summary>Review today’s questions</summary><ul class="recap">${S.quiz.map((x,i)=>S.ans[i]==null?'':`<li><span class="${S.ans[i]?'y':'n'}">${S.ans[i]?'✓':'✗'}</span><div><b>${esc(x.q)}</b><em>Answer: ${esc(correctSet(x).map(k=>x.o[k]).join(', '))}</em><small>${esc(x.w)}</small></div></li>`).join('')}</ul></details>`;
   const more=pr?((out==='right'?'':`The answer: <b>${esc(ans)}</b>. `)+`No score for practice.${d.done===today()?'':' Today’s real cruise is still waiting.'}`)
     :(out==='right'?`${of} Come back tomorrow to keep it going.`:`${of} You needed ${DNEED}. Your streak resets. New questions tomorrow.`);
-  app.innerHTML=`<div class="res dres">`+mini(sCC())+`<div class="wrap docked"><div class="scorerow"><div class="big word ${W[1]}" id="sc">${W[0]}</div>${dots}</div><h2>${W[2]}</h2>
+  app.innerHTML=`<div class="res dres">`+mini(sCC())+`<div class="wrap docked"><div class="scorerow"><div class="big word ${W[1]}" id="sc">${W[0]}</div></div>${dots}<h2>${W[2]}</h2>
     <p class="lede">${more}${pr?'':` <b class="dstreak">${st?`${st}-day streak${st>1&&st>=(d.best||0)?', your best yet':''}.`:'Streak: 0.'}</b>`}${!pr&&d.taken===t?' <span class="warn">Someone named '+esc(S.name)+' already posted today, so this result stays on your phone.</span>':''}</p>${pr?'':`<div class="cardpv brd" id="cpv"></div>`}
     <div class="row acts dacts">${pr?'':`<button class="btn share" id="share">${shareIcon}Share your card</button>`}<button class="btn ghost" id="prac">Practice question (no score)</button></div>
     <p class="note" id="msg" aria-live="polite"></p><div id="shr"></div>${recap}${cta('<button class="btn pulse" id="hm">Pick a road</button>')}</div></div>`;
@@ -1606,7 +1606,7 @@ async function loadStreaks(){if(!online())return null;const t=today(),y=dstr(dnu
 async function dSubmit(){const d=dget(),p=d.pend;if(!p||DEMO||!SB.url||!SB.key)return;
   if(dnum(today())-dnum(p.day)>1){delete d.pend;store.set('cs-daily',d);return}
   const r=await sb('daily_results',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(p)});if(!r)return;
-  const d2=dget();delete d2.pend;if(r.err===409)d2.taken=p.day;else if(r.data&&r.data[0]){d2.srv=r.data[0].streak;d2.srvDay=p.day;if(d2.srv>(d2.streak||0)&&d2.last===p.day){d2.streak=d2.srv;d2.best=Math.max(d2.best||0,d2.srv)}}store.set('cs-daily',d2);dTodayC=null;dStrC=null}
+  const d2=dget();delete d2.pend;if(r.err===409)d2.taken=p.day;else if(r.data&&r.data[0]){d2.srv=r.data[0].streak;d2.srvDay=p.day;if(d2.srv>(d2.streak||0)&&d2.last===p.day&&d2.out==='right'){d2.streak=d2.srv;d2.best=Math.max(d2.best||0,d2.srv)}}store.set('cs-daily',d2);dTodayC=null;dStrC=null}
 const pct=(rows,i)=>rows&&rows.length?Math.round(rows.filter(x=>x.answers&&x.answers[i]).length*100/rows.length):null;
 function crowdLine(i){if(!S.daily||S.daily.practice||!dTodayC||dTodayC.day!==S.daily.date)return '';const rows=dTodayC.rows.filter(x=>!x.me);
   if(!rows.length)return `<span class="crowd">You’re one of the first owners out today.</span>`;
