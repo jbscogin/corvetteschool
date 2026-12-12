@@ -51,7 +51,8 @@ p{margin:0 0 14px}
 .ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:30px 0 0;padding:0;list-style:none}
 .rung{position:relative;border:4px solid var(--ink);border-radius:8px;box-shadow:5px 5px 0 var(--ink);padding:12px;color:#fff;transition:transform .12s}
 .rung:hover{transform:translate(-2px,-3px) rotate(-1deg)}
-.rung b{display:block;font:400 15px/1.15 Bungee,sans-serif;margin-bottom:4px}
+.rung b{display:block;font:400 15px/1.15 Bungee,sans-serif;margin-bottom:4px;padding-right:14px}
+.rung{cursor:pointer}.lmsg{margin:10px 0 0;min-height:0;font-size:16px;font-weight:700;color:var(--gold);text-align:center}.lmsg:empty{display:none}.lmsg.on{animation:rise .3s}
 .rung span{font-size:14px;line-height:1.35;display:block}
 .rung.here{outline:4px solid var(--gold);outline-offset:3px}
 .rung .st{position:absolute;top:-12px;right:-8px;width:28px;height:28px;border-radius:50%;border:3px solid var(--ink);box-shadow:2px 2px 0 var(--ink);display:grid;place-items:center;background:#2b2a30;color:var(--chrome)}
@@ -131,7 +132,8 @@ details{margin-top:22px}
 summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .recap{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
 .recap li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:15px}
-.recap span{font-weight:800}
+.recap span{font-weight:800}.recap b{display:block;font-weight:700}.recap em{display:block;font-style:normal;color:var(--gold);font-weight:700;margin-top:2px}.recap small{display:block;font-size:14px;color:var(--soft);margin-top:2px}
+.ddots{display:flex;gap:8px}.ddots i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);font:800 20px/1 Archivo,sans-serif;font-style:normal;box-shadow:2px 2px 0 var(--ink)}.ddots .y{background:var(--good);color:#fff}.ddots .n{background:#5d4f4c;color:#fff}
 .recap .y{color:#6fe39a}.recap .n{color:#ff8a8a}.recap .s{color:#8f8280}
 .pvpill{position:fixed;top:86px;left:10px;z-index:60;font:400 13px/1 Bungee,sans-serif;padding:9px 14px;border-radius:999px;border:3px solid var(--ink);background:#f6b21b;color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
 .pv h3{margin:18px 0 8px}.pvg{display:flex;flex-wrap:wrap;gap:10px}.pvb{font-size:14px;min-height:46px;padding:0 16px;box-shadow:3px 3px 0 var(--ink)}
@@ -210,7 +212,7 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .card.enter{animation:slidein .45s cubic-bezier(.2,.8,.3,1.15)}
 .enter .q{animation:rise .45s .05s backwards}
 .enter .opt{animation:rise .4s backwards}
-.enter .opt:nth-child(1){animation-delay:.1s}.enter .opt:nth-child(2){animation-delay:.16s}.enter .opt:nth-child(3){animation-delay:.22s}.enter .opt:nth-child(4){animation-delay:.28s}
+.enter .opt{animation-duration:.3s}
 .card.out{animation:slideout .22s forwards}
 .card.hit{outline:6px solid var(--good);outline-offset:4px}
 .card.miss{animation:shake .45s;outline:6px solid var(--red);outline-offset:4px}
@@ -275,6 +277,8 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .title-doc::before{content:"";position:absolute;inset:6px;border:2px solid #c9b48a;border-radius:4px;pointer-events:none}
 .title-doc h1{color:var(--red);text-shadow:none;font-size:clamp(24px,7vw,34px);margin:0 0 4px;text-align:center}
 .title-doc .tsub{font:400 12px/1.2 Bungee,sans-serif;color:#7d6a55;text-align:center;letter-spacing:.08em;margin-bottom:10px}
+.what{margin:14px 0 0;font:700 17px/1.35 Archivo,sans-serif;color:#fff;text-align:center;text-shadow:2px 2px 0 var(--ink)}
+.kskip{position:fixed;right:max(4vw,14px);bottom:calc(16px + env(safe-area-inset-bottom));z-index:62;font:400 15px/1 Bungee,sans-serif;color:var(--ink);background:var(--chrome);border:3px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);padding:12px 18px;cursor:pointer;animation:rise .4s 2s backwards}
 .sinfo{font-size:17px;line-height:1.45;color:#3a2f2c;margin:0 0 10px}
 .title-doc label{display:block;font:400 12px/1 Bungee,sans-serif;color:#7d6a55;letter-spacing:.06em;margin-top:6px}
 .title-doc input{width:100%;font:400 clamp(30px,8vw,40px)/1.2 Yellowtail,cursive;padding:6px 4px 2px;border:0;border-bottom:3px solid var(--ink);background:transparent;color:#1d2f6b;margin-top:2px;text-align:center}
@@ -283,8 +287,8 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .signin .note{min-height:1.2em;margin:0;color:var(--gold);text-align:center}
 .linkish{background:none;border:0;padding:0;color:var(--gold);text-decoration:underline;font:inherit;cursor:pointer}
 .promo{font-size:clamp(16px,5vw,28px)!important}
-.reset{text-align:center;margin:40px 0 8px;font-size:12px;opacity:.45}
-.reset .linkish{color:#b5a9a6}
+.reset{text-align:center;margin:40px 0 8px;font-size:15px}
+.reset .linkish{color:#d9c9c4}
 .wbrow{justify-content:center;margin-top:8px}
 .howto{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
 .howto li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:start}
@@ -416,7 +420,7 @@ body.story footer,body.quizzing footer{display:none}
  .home .contract{display:none}
  .ladder{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:10px 0 0}
  .rung{padding:6px 3px;border-width:3px;box-shadow:3px 3px 0 var(--ink);text-align:center}
- .rung b{font-size:10.5px;margin:0}
+ .rung b{font-size:10.5px;margin:0;padding:0}.rung{padding-top:11px}.rung .st{right:50%;transform:translateX(50%);top:-13px;width:24px;height:24px}
  .rung span{display:none}
  .rung.here{outline-width:3px;outline-offset:2px}
  .rung .st{top:-11px;right:-5px;width:22px;height:22px;border-width:2px}
@@ -638,10 +642,10 @@ body.quizzing .wrap:has(.dock.inl){padding-bottom:18px}
 
 body.gar-v main{display:flex;flex-direction:column}
 .garpg{flex:1;display:flex;flex-direction:column;width:100%;max-width:1180px;margin:0 auto;padding:14px max(3vw,12px) calc(96px + env(safe-area-inset-bottom));gap:10px;min-height:0}
-.gstage{position:relative;flex:1 1 auto;min-height:170px;border:4px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;background:#3a2c2e}
+.gstage{position:relative;flex:1 1 auto;min-height:170px;display:flex;flex-direction:column;align-items:center;padding:8px 8px 6px;border:4px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;background:#3a2c2e}
 .gbg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.gname{position:absolute;left:50%;top:10px;transform:translateX(-50%) rotate(-1.5deg);max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 15px/1 Bungee,sans-serif;color:var(--ink);background:var(--gold);border:3px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--ink);padding:7px 11px 6px}
-.gcarw{position:absolute;left:4%;right:4%;bottom:12%;display:flex;justify-content:center;align-items:flex-end;height:62%}
+.gname{position:relative;flex:none;transform:rotate(-1.5deg);max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 15px/1 Bungee,sans-serif;color:var(--ink);background:var(--gold);border:3px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--ink);padding:7px 11px 6px}
+.gcarw{position:relative;flex:1 1 0;min-height:0;width:94%;display:flex;justify-content:center;align-items:flex-end;padding-top:4px}
 .gcar{width:100%;height:100%;display:block;overflow:visible}
 .gcar.drive{animation:gdrive .75s cubic-bezier(.2,.8,.25,1)}
 .gcar.bob{animation:gbob .45s ease}
@@ -649,7 +653,7 @@ body.gar-v main{display:flex;flex-direction:column}
 @keyframes gdrive{0%{transform:translateX(-115%)}75%{transform:translateX(3%)}100%{transform:none}}
 @keyframes gbob{0%,100%{transform:none}35%{transform:translateY(4%) scaleY(.97)}65%{transform:translateY(-3%)}}
 @keyframes gspray{0%{filter:brightness(2.2) saturate(0)}100%{filter:none}}
-.gplqw{position:absolute;right:8px;bottom:6px;left:8px;text-align:center}
+.gplqw{position:relative;flex:none;text-align:center;width:100%}
 .gplq{display:inline-block;font:700 13px/1.25 Archivo,sans-serif;color:#efe5e1;background:#1b1416e0;border:2px solid var(--ink);border-radius:6px;padding:3px 9px}
 .gplq.on{font:400 13px/1.2 Bungee,sans-serif;color:var(--ink);background:linear-gradient(#fbe28a,#d9a21a);box-shadow:2px 2px 0 var(--ink)}
 .gctl{flex:none;display:flex;flex-direction:column;gap:9px}
@@ -657,6 +661,24 @@ body.gar-v main{display:flex;flex-direction:column}
 .gbay{position:relative;font:400 16px/1 Bungee,sans-serif;min-height:46px;padding:0;border:3px solid var(--ink);border-radius:8px;background:#2b2a30;color:#fff;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
 .gbay.on{background:var(--red);outline:3px solid var(--gold);outline-offset:1px}
 .gbay.won::after{content:"★";position:absolute;top:-9px;right:-6px;width:19px;height:19px;border-radius:50%;background:var(--gold);color:var(--ink);border:2px solid var(--ink);font:12px/15px Archivo,sans-serif;text-align:center}
+.gchips{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}
+.gchip{display:flex;align-items:center;gap:8px;min-height:38px;padding:3px 10px 3px 4px;font:700 15px/1.1 Archivo,sans-serif;color:var(--ink);text-align:left;background:#fff;border:3px solid var(--ink);border-radius:999px;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+.gchip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gchip i{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:radial-gradient(circle at 35% 30%,#ffffff90 0 12%,transparent 34%),var(--pc)}
+.gchip svg{flex:none;width:30px;height:30px}
+.gchip.on{background:var(--gold);outline:3px solid var(--red);outline-offset:1px}
+.gpaints.many{gap:5px 8px}.gpaints.many .gchip{min-height:30px;font-size:13.5px;padding:1px 8px 1px 3px;border-width:2px}.gpaints.many .gchip i{width:22px;height:22px}
+@media(max-width:700px) and (max-height:660px){.gchips{gap:4px 6px}.gchip{min-height:34px}.gpaints.many .gchip{min-height:27px;font-size:12.5px;letter-spacing:-.01em}.gstage{min-height:150px}.gpanel{padding:7px 9px}.gname{font-size:12px;padding:5px 9px 4px}}
+@media(min-width:701px){.gfact{font-size:15.5px}body.home-v .reset{margin:6px 0 0}body.home-v .note{margin-top:8px}}
+@media(max-width:700px){.gplq:not(.on){display:none}.gplq{font-size:12px;padding:2px 8px}.gchip{font-size:14px}}
+.gwheels .gchip{min-height:46px}.gwheels .gchip svg{width:38px;height:38px}
+.gtrims{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.gtrim{font:400 14px/1 Bungee,sans-serif;min-height:40px;padding:0 12px;border:3px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+.gtrim.on{background:var(--ink);color:var(--gold)}
+.gtog:disabled{opacity:.35;cursor:default}
+.gfact{margin:0 auto 4px;max-width:46ch;font:600 13.5px/1.25 Archivo,sans-serif;color:#fff;text-shadow:1px 1px 0 var(--ink),0 0 6px #000}
+.gtoast{position:absolute;left:50%;top:44px;transform:translate(-50%,-8px);width:max-content;max-width:calc(100% - 24px);font:700 14px/1.3 Archivo,sans-serif;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--ink);padding:6px 10px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+.gtoast.on{opacity:1;transform:translate(-50%,0)}
 .gtabs{margin:0;flex-wrap:nowrap}.gtabs .tab{flex:1 1 0;font-size:14px;min-height:44px;padding:8px 6px}
 .gpanel{background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);padding:10px 12px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
 .gbody{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -666,24 +688,16 @@ body.gar-v main{display:flex;flex-direction:column}
 .gyr b{font:400 30px/1 Bungee,sans-serif;min-width:4ch;text-align:center}
 .gstep{width:52px;height:46px;font:400 28px/1 Bungee,sans-serif;border:3px solid var(--ink);border-radius:10px;background:var(--chrome);color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
 .gstep:disabled{opacity:.35;cursor:default}
-.gtog:active,.gstep:active,.gbay:active,.gpaint:active,.gwheel:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.gfact{margin:0;font-size:15px;line-height:1.3;text-align:center;color:#4a3d3a}
-.gsw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;justify-items:center}
-.gpaint{width:100%;max-width:58px;aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);background:radial-gradient(circle at 35% 30%,#ffffff90 0 12%,transparent 34%),var(--pc);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
-.gpaint.on,.gwheel.on{outline:4px solid var(--red);outline-offset:3px}
-.gwh{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;justify-items:center}
-.gwheel{width:100%;max-width:58px;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
-.gwheel svg{width:100%;height:100%;display:block}
-.gnm{margin:0;text-align:center;font:400 17px/1 Bungee,sans-serif}
+.gtog:active,.gstep:active,.gbay:active,.gchip:active,.gtrim:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .gmsg{margin:0;min-height:0}.gmsg:empty{display:none}
 .gshr:empty{display:none}
 .gshr{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,520px);z-index:45}
 .gshr .sharebox{background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--ink);padding:14px}
-@media(max-width:700px){.gwh{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.gwheel{max-width:50px}.gname{font-size:13px}.garpg{padding-top:10px;gap:9px}}
-@media(max-width:700px) and (max-height:700px){.gpanel{min-height:136px;padding:8px 10px;gap:6px}.gfact{font-size:14px}.gpaint{max-width:48px}.gtabs .tab{min-height:42px}.gbay{min-height:42px}}
+@media(max-width:700px){.gname{font-size:13px}.garpg{padding-top:10px;gap:9px}}
+@media(max-width:700px) and (max-height:700px){.gpanel{min-height:136px;padding:8px 10px;gap:6px}.gtabs .tab{min-height:42px}.gbay{min-height:42px}}
 @media(min-width:701px){.garpg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(360px,1fr);align-content:center;grid-template-rows:minmax(0,1fr);column-gap:24px;align-items:stretch;padding-top:18px}
  .gstage{align-self:center;width:100%;aspect-ratio:16/10;max-height:100%}.gctl{justify-content:center;gap:12px}.gname{font-size:19px}.gplq{font-size:15px}
- .gwh{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.gwheel{max-width:62px}.gbay{min-height:52px;font-size:17px}.gtabs .tab{min-height:48px;font-size:15px}.gpanel{min-height:190px}}
+ .gbay{min-height:52px;font-size:17px}.gtabs .tab{min-height:48px;font-size:15px}.gpanel{min-height:190px}}
 @media(prefers-reduced-motion:reduce){.mo{display:none}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1180,13 +1194,13 @@ function fxStep(){const d=window.devicePixelRatio||1;fc.clearRect(0,0,fx.width,f
   fxRaf=parts.length?requestAnimationFrame(fxStep):0}
 function fireworks(cols,times=5){for(let i=0;i<times;i++)setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.35),60,cols,11),i*260)}
 function pop(text,cls=''){if(RM)return;const el=document.createElement('div');el.className='pop '+cls;el.textContent=text;document.body.appendChild(el);
-  const c=S.view==='quiz'&&app.querySelector('.card');if(c){const h=el.offsetHeight,t=c.getBoundingClientRect().top;el.style.top=Math.max(h/2+6,t-h/2-8)+'px'}
+  const sc=S.view==='quiz'&&app.querySelector('.scene');if(sc){const h=el.offsetHeight,r=sc.getBoundingClientRect();el.style.top=Math.max(h/2+6,r.top+r.height/2)+'px'}
   const a=el.animate([{transform:'translate(-50%,-50%) scale(.2) rotate(-8deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.15) rotate(-3deg)',opacity:1,offset:.3},{transform:'translate(-50%,-50%) scale(1) rotate(-3deg)',opacity:1,offset:.7},{transform:'translate(-50%,-90%) scale(1) rotate(-3deg)',opacity:0}],{duration:1150,easing:'ease-out'});a.onfinish=()=>el.remove()}
 function flash(col){if(RM)return;const el=document.createElement('div');el.className='flash';el.style.background=`radial-gradient(ellipse at center,transparent 35%,${col} 100%)`;document.body.appendChild(el);el.animate([{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:650}).onfinish=()=>el.remove()}
 function flagFly(x,y){if(RM)return;const b=document.createElement('div');b.className='flagfly';b.style.left=x+'px';b.style.top=y+'px';document.body.appendChild(b);const dx=innerWidth-x+80,dy=-y-100;
   b.animate([{transform:'translate(0,0) rotate(0) scale(1)'},{transform:`translate(${dx*.45}px,${dy*1.1}px) rotate(-200deg) scale(1.5)`,offset:.5},{transform:`translate(${dx}px,${dy}px) rotate(-420deg) scale(.6)`}],{duration:950,easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish=()=>b.remove()}
 const center=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
-function countUp(el,to){if(RM||!to){el.textContent=el.dataset.final;return}let n=0;const step=Math.max(45,900/to),t=setInterval(()=>{n++;el.textContent=n+el.dataset.rest;sfx.tick();if(n>=to){clearInterval(t);el.textContent=el.dataset.final}},step)}
+function countUp(el,to){el.textContent=el.dataset.final;if(RM)return;el.animate([{transform:'scale(.6)',opacity:.2},{transform:'scale(1.12)',opacity:1,offset:.6},{transform:'scale(1)'}],{duration:500,easing:'ease-out'});if(to)sfx.tick()}
 function afterScore(win){const el=document.getElementById('sc');if(el)countUp(el,parseInt(el.dataset.final,10));
   setTimeout(()=>{if(win){(S.lv==='lm'?sfx.grad:sfx.promote)();fireworks(FXC[S.lv],6)}else{sfx.wrong();setTimeout(sfx.down,500)}},RM?0:950);setTimeout(()=>sfx.stamp(),1150)}
 
@@ -1232,6 +1246,10 @@ function wheel(cx,kind,cy=46){
   if(kind==='spin')return t+`<circle cx="${cx}" cy="${cy}" r="7.6" fill="#c9cfd5" stroke="${INK}" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="5" fill="none" stroke="#8a9097" stroke-width="1.4" stroke-dasharray="1.6 1.6"/><path d="M${cx} ${cy-4.6}V${cy} L${cx-4} ${cy+2.4} M${cx} ${cy} L${cx+4} ${cy+2.4}" stroke="${INK}" stroke-width="2" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="1.5" fill="#f4f6f8"/>`;
   if(kind==='rally')return t+`<circle cx="${cx}" cy="${cy}" r="8" fill="#c9cfd5" stroke="${INK}" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="5.7" fill="#3a3a40"/><circle cx="${cx}" cy="${cy}" r="5.7" fill="none" stroke="#c9cfd5" stroke-width="1.6" stroke-dasharray="2.2 1.4"/><circle cx="${cx}" cy="${cy}" r="2.6" fill="#e6eaee" stroke="${INK}" stroke-width=".8"/>`;
   const P=(a,r)=>(cx+Math.cos(a)*r).toFixed(1)+' '+(cy+Math.sin(a)*r).toFixed(1),T=Math.PI*2,sk=(n,r0,r1,o0=0,o1=0)=>{let p='';for(let i=0;i<n;i++){const a=i/n*T-T/4;p+=`M${P(a+o0,r0)} L${P(a+o1,r1)} `}return p};
+  if(kind==='cap')return t+`<circle cx="${cx}" cy="${cy}" r="8.9" fill="#e6eaee" stroke="${INK}" stroke-width="1"/><path d="${sk(18,6.3,8.1)}" stroke="#5d636a" stroke-width=".9"/><circle cx="${cx}" cy="${cy}" r="5.5" fill="#c3c9cf" stroke="#8a9097" stroke-width=".8"/><path d="M${cx-7.2} ${cy-.9} L${cx-2} ${cy-1.3} H${cx+2} L${cx+7.2} ${cy-.9} V${cy+.9} L${cx+2} ${cy+1.3} H${cx-2} L${cx-7.2} ${cy+.9}Z" fill="#f4f6f8" stroke="${INK}" stroke-width=".8" stroke-linejoin="round"/><circle cx="${cx}" cy="${cy}" r="2.3" fill="#f4f6f8" stroke="${INK}" stroke-width=".8"/>`;
+  if(kind==='slot'){let h='';for(let i=0;i<8;i++){const a=(i+.5)/8*T;h+=`M${P(a-.2,5.3)} L${P(a-.2,7.5)} L${P(a+.2,7.5)} L${P(a+.2,5.3)}Z `}
+    return t+`<circle cx="${cx}" cy="${cy}" r="9" fill="#dfe3e7" stroke="${INK}" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="8.2" fill="none" stroke="#f8fafb" stroke-width=".8"/><path d="${h}" fill="#2b2a30" stroke="#2b2a30" stroke-width=".5" stroke-linejoin="round"/><circle cx="${cx}" cy="${cy}" r="3.3" fill="#2b2a30" stroke="#aab0b7" stroke-width=".8"/><circle cx="${cx}" cy="${cy}" r="1.1" fill="#c9cfd5"/>`}
+  if(kind==='saw')return t+`<circle cx="${cx}" cy="${cy}" r="9" fill="#d3d8dd" stroke="${INK}" stroke-width="1"/><path d="${sk(14,4.3,8.3,0,.42)}" stroke="#2b2a30" stroke-width="1.25" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="3.7" fill="#eef1f4" stroke="#8a9097" stroke-width=".8"/><circle cx="${cx}" cy="${cy}" r="1.3" fill="#2b2a30"/>`;
   if(kind==='dial'){let h='';for(let i=0;i<8;i++)h+=`<circle cx="${(cx+Math.cos(i/8*T)*5.9).toFixed(1)}" cy="${(cy+Math.sin(i/8*T)*5.9).toFixed(1)}" r="1.45" fill="#2b2a30"/>`;
     return t+`<circle cx="${cx}" cy="${cy}" r="9" fill="#dfe3e7" stroke="${INK}" stroke-width="1"/>${h}<circle cx="${cx}" cy="${cy}" r="2.7" fill="#aab0b7" stroke="${INK}" stroke-width=".8"/>`}
   if(kind==='split')return t+`<circle cx="${cx}" cy="${cy}" r="8.9" fill="#17161a" stroke="#eef1f4" stroke-width="1.9"/><path d="${sk(5,2.2,8.4,.6,.15)}${sk(5,2.2,8.4,-.6,-.15)}" stroke="#eef1f4" stroke-width="1.3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="2.3" fill="#eef1f4" stroke="${INK}" stroke-width=".7"/>`;
@@ -1241,9 +1259,12 @@ function wheel(cx,kind,cy=46){
   let sp='';for(let i=0;i<5;i++){const a=i/5*Math.PI*2-Math.PI/2;sp+=`M${cx} ${cy} L${(cx+Math.cos(a)*8.4).toFixed(1)} ${(cy+Math.sin(a)*8.4).toFixed(1)} `}
   return t+`<circle cx="${cx}" cy="${cy}" r="9" fill="#2b2a30" stroke="#c9cfd5" stroke-width="1.3"/><path d="${sp}" stroke="#c9cfd5" stroke-width="2.3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="2.2" fill="${INK}"/>`;
 }
-const WHEELS=[{k:'ww',name:'Whitewall'},{k:'spin',name:'Knock-off'},{k:'rally',name:'Rally'},{k:'dial',name:'Phone Dial'},{k:'thin',name:'Thin-Spoke'},{k:'five',name:'Five-Spoke'},{k:'split',name:'Split-Spoke'},{k:'black',name:'Black Spider'},{k:'gold',name:'Gold Mesh'}];
-/* o.body: 'coupe' | 'conv' (c1 defaults to its roadster; c1 'coupe' = lift-off hardtop) · o.split: c2 coupe split rear window · o.wheel: any WHEELS key · o.top: c1 hardtop color */
-function car(x,y,s,col,o={}){const{flip=false,cover=false,lights=false,beam=lights,shade='#00000030',era='c7',race=false,num='53',shadow=true}=o,e=ERAS[era]?era:'c7',E=ERAS[e],cv=(o.body||(e==='c1'?'conv':'coupe'))==='conv',wk=o.wheel||E.wheel,top=cv&&E.ctop||E.top,hi=cv&&E.chi||E.hi;
+const WHEELS=[{k:'ww',name:'Whitewall'},{k:'cap',name:'Spinner Cover'},{k:'spin',name:'Knock-off'},{k:'rally',name:'Rally'},{k:'slot',name:'Slotted Aluminum'},{k:'dial',name:'Phone Dial'},{k:'saw',name:'Sawblade'},{k:'thin',name:'Thin-Spoke'},{k:'five',name:'Five-Spoke'},{k:'split',name:'Split-Spoke'},{k:'black',name:'Black Spider'}];
+/* o.body: 'coupe' | 'conv' (c1 defaults to its roadster; c1 'coupe' = lift-off hardtop) · o.split: c2 coupe split rear window · o.wheel: any WHEELS key · o.top: c1 hardtop color
+   o.year: model year (changes c1/c2/c3/c4 details that differ in profile) · o.pkg: 'fuelie'|'bb'|'zr1'|'z06'|'gs'|'pace'|'eray'|'ce' package cues (unknown values ignored) */
+function car(x,y,s,col,o={}){const{flip=false,cover=false,lights=false,beam=lights,shade='#00000030',era='c7',race=false,num='53',shadow=true}=o,e=ERAS[era]?era:'c7',E=ERAS[e],cv=(o.body||(e==='c1'?'conv':'coupe'))==='conv',wk=o.wheel||E.wheel,pk=o.pkg||'',yr=+o.year||{pace:1978,ce:1982}[pk]||0;
+  let top=cv&&E.ctop||E.top,hi=cv&&E.chi||E.hi,und=E.under,belt=E.belt,low='',post='';
+  if(e==='c3'&&pk==='pace')col='#19171c';
   const lamp=lights?'#fff6c8':'#e8e2c8',light=/^#(f|e|d)/i.test(col),trim=o.trim||(light?'#c8102e':'#f2ead2');
   const ink=(d,w=1.4,op=.55)=>`<path d="${d}" stroke="${INK}" stroke-width="${w}" stroke-opacity="${op}" fill="none" stroke-linecap="round"/>`;
   const chrome=d=>`<path d="${d}" fill="${CHROME}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>`;
@@ -1258,56 +1279,97 @@ function car(x,y,s,col,o={}){const{flip=false,cover=false,lights=false,beam=ligh
    <path d="M3 44.6 Q14 47.6 26 45.2 Q44 47.6 70 45.2 Q96 48 124 45.2 Q150 47.6 174 45.2 Q188 48 200.6 45" stroke="#b9b1a3" stroke-width="1.2" fill="none" stroke-dasharray="3 2.4"/></g>`;
   const mirror=dx=>`<path d="M${111+dx} 21.4 L${117.4+dx} 20 L${118+dx} 22.6 L${112+dx} 23.4Z" fill="${col}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>`,rocker=`<path d="M57 44.4 H145 V47 H57Z" fill="${TIRE}"/>`;
   let pre='',d='';
-  if(e==='c1'){
+  const W=(dd,w=1.6,op=.6)=>`<path d="${dd}" stroke="#fff" stroke-opacity="${op}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`,blk=(dd,w=1.1)=>`<path d="${dd}" fill="${TIRE}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round"/>`,body=(dd,w=1.4)=>`<path d="${dd}" fill="${col}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  const flare=cx=>`<path d="M${cx-17.4} 46 A17.4 17.4 0 0 1 ${cx+17.4} 46 L${cx+14.4} 46 A14.5 14.5 0 0 0 ${cx-14.4} 46Z" fill="${col}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/><path d="M${cx-13.6} 37.6 A16 16 0 0 1 ${cx+13.6} 37.6" stroke="#fff" stroke-opacity=".55" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+  const hash=(x0,y0,c,h=5.4)=>`<path d="M${x0} ${y0+h} L${x0+2.4} ${y0} M${x0+4.4} ${y0+h} L${x0+6.8} ${y0}" stroke="${INK}" stroke-width="3.6"/><path d="M${x0} ${y0+h} L${x0+2.4} ${y0} M${x0+4.4} ${y0+h} L${x0+6.8} ${y0}" stroke="${c}" stroke-width="2.3"/>`;
+  const wing=(x0,y0,dk)=>`<path d="M${x0+10} ${dk} L${x0+9} ${y0+3} M${x0+17.4} ${dk+.6} L${x0+16.4} ${y0+3}" stroke="${INK}" stroke-width="2.6"/><path d="M${x0-1} ${y0} H${x0+24} L${x0+25.4} ${y0+3.6} H${x0-1}Z" fill="${TIRE}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M${x0-2.4} ${y0-2.4} H${x0+3.6} V${y0+7.4} H${x0-2.4}Z" fill="${col}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`;
+  const split_=(y,ag)=>blk(`M184 ${y+1.6} L196 ${y} L${ag?203.4:201.4} ${y+.2} L${ag?203.4:201.4} ${y+2} L186 ${y+3.8}Z`,.9)+(ag?blk(`M199.6 ${y-3.4} L203.4 ${y-2.6} L203.4 ${y+2} H199.6Z`,.9):''),skirt=blk('M56.4 45 H145.6 V48 H56.4Z',.8);
+  if(e==='c1'){const y=yr||1956,cove=y>=1956,quad=y>=1958,duck=y>=1961;
+    if(duck){top=top.replace('M3 33 Q2 27 9 25.5 L22 24.2 Q44 21.6 66 23.4','M1.6 30.4 Q9 27 22 24.4 Q44 21.8 66 23.4');und=und.replace('L12 46 Q4 44 3 33','L17 46 Q8 42 1.6 30.4');belt='M1.6 30.4 Q60 31.8 199.5 33';hi=hi.replace('M12 27 Q42 23.4 66 25','M15 28.2 Q40 23.8 66 25')}
     pre=`<path d="M76 24.6 Q77 16.6 85.6 17 Q92.4 17.6 93.4 25.4Z" fill="${trim}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M104.6 25 Q102.6 16.4 110.4 17.6" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M118.4 24.6 L107 9.6 L111 8.8 L124.6 24Z" fill="#cfe6f0" fill-opacity=".72" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/><path d="M107.6 9.2 L119.4 24.4" stroke="${CHROME}" stroke-width="1.4"/>`;
     if(!cv)pre=`<path d="M65 25 Q66 14 79 10.6 Q94 7.6 109 8.6 L111.6 9 L125 24.4Z" fill="${o.top||'#f4efe3'}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`+glass('M86 12.4 Q96 11 106.4 11.6 L117.4 24 L85 24Z')+glass('M70.4 23.6 Q71 15.6 80.4 13.2 L81 23.8Z')+`<path d="M70 21 Q74 12.6 90 10.4" stroke="#fff" stroke-opacity=".7" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M108 10.6 L119.6 24" stroke="${CHROME}" stroke-width="1.4"/>`;
-    d=`<path d="M146.4 27.4 Q150.4 34 145 41.4 L96 37.6 Q84 35.6 77 33.4 Q90 29.8 110 28.4Z" fill="${trim}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/><path d="M143.6 29.6 Q146 34 142.6 39 L97 35.8" stroke="${CHROME}" stroke-width="1.1" fill="none" stroke-opacity=".9"/>`
-     +ink('M120 25 Q122 36 120 46.4 M74 25 Q71 36 74 46.4',1.2,.4)+chrome('M189 36.6 Q198 35.4 200.6 37.6 Q201 40.4 196.4 41 L189 39.8Z')+chrome('M1.4 35.4 Q.8 38.8 5 39.8 L14 39.4 L14 36.4Z')
-     +tail('M3.4 28 Q6 26 9.4 27 L9 31 H4.2Z')+`<circle cx="192.6" cy="27.6" r="4" fill="${lamp}" stroke="${INK}" stroke-width="1.3"/><circle cx="192.6" cy="27.6" r="2.3" fill="none" stroke="${CHROME}" stroke-width="1"/>`;
-  }else if(e==='c2'){
+    const cp='M146.4 27.4 Q150.4 34 145 41.4 L96 37.6 Q84 35.6 77 33.4 Q90 29.8 110 28.4Z';
+    d=(!cove?`<path d="M60 33.4 H148" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><path d="M60 33.4 H148" stroke="${CHROME}" stroke-width="1.3" stroke-linecap="round"/>`
+      :y===1962?`<path d="${cp}" fill="${col}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/><path d="${cp}" fill="#000" fill-opacity=".14"/><path d="M58 44.9 H144" stroke="${CHROME}" stroke-width="2" stroke-linecap="round"/>`
+      :`<path d="M146.4 27.4 Q150.4 34 145 41.4 L96 37.6 Q84 35.6 77 33.4 Q90 29.8 110 28.4Z" fill="${trim}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/><path d="M143.6 29.6 Q146 34 142.6 39 L97 35.8" stroke="${CHROME}" stroke-width="1.1" fill="none" stroke-opacity=".9"/>`
+       +(quad?`<path d="M128 31.4 H142.6 M127 34 H143.4 M128 36.6 H142" stroke="${INK}" stroke-width="1.9" stroke-linecap="round"/><path d="M128 31.4 H142.6 M127 34 H143.4 M128 36.6 H142" stroke="${CHROME}" stroke-width="1" stroke-linecap="round"/>`:''))
+     +ink('M120 25 Q122 36 120 46.4 M74 25 Q71 36 74 46.4',1.2,.4)+chrome('M189 36.6 Q198 35.4 200.6 37.6 Q201 40.4 196.4 41 L189 39.8Z')+(duck?chrome('M2.4 33.4 L13.4 35 L13 38.2 L5 37.2Z'):chrome('M1.4 35.4 Q.8 38.8 5 39.8 L14 39.4 L14 36.4Z'))
+     +(duck?`<circle cx="8.6" cy="29.8" r="1.9" fill="#ff3b3b" stroke="${INK}" stroke-width=".8"/>`:!cove?body('M9 25.4 L4 22.2 L15 24.6Z',1.3)+`<path d="M.6 24.4 Q4.6 21.4 8.6 23.6 L8 26.4 Q4 27 .6 24.4Z" fill="#ff3b3b" stroke="${INK}" stroke-width=".9" stroke-linejoin="round"/>`:tail('M3.4 28 Q6 26 9.4 27 L9 31 H4.2Z'))
+     +(quad?`<path d="M187.4 26.6 L193.2 28.2" stroke="${INK}" stroke-width="8.6" stroke-linecap="round"/><path d="M187.4 26.6 L193.2 28.2" stroke="${CHROME}" stroke-width="6.6" stroke-linecap="round"/><circle cx="187" cy="26.5" r="2.4" fill="${lamp}" stroke="${INK}" stroke-width=".9"/><circle cx="193.4" cy="28.3" r="2.4" fill="${lamp}" stroke="${INK}" stroke-width=".9"/>`
+      :`<circle cx="192.6" cy="27.6" r="4" fill="${lamp}" stroke="${INK}" stroke-width="1.3"/><circle cx="192.6" cy="27.6" r="2.3" fill="none" stroke="${CHROME}" stroke-width="1"/>`+(!cove?`<path d="M189.4 25.6 L195.8 29.6 M189.4 29.6 L195.8 25.6 M192.6 23.8 V31.4" stroke="${CHROME}" stroke-width=".8"/>`:''))
+     +(pk==='fuelie'&&y>=1957?`<path d="M126 25.2 L143 24.2 L145 25 L126 26.6Z" fill="${CHROME}" stroke="${INK}" stroke-width=".9" stroke-linejoin="round"/>`:'');
+  }else if(e==='c2'){const y=yr||1965,sp=o.split||y===1963,stg=light?'#19171c':'#f4efe3';
     d=(cv?'':glass('M86 11.6 L103 11.6 Q110 13 120.4 23.6 L84 23.6Z')+ink('M107.6 13.4 L109.6 23.4',1.5,.9)+glass('M36 21.6 Q58 13.4 80.4 11.2 L80 14.6 Q60 17.4 42.6 23.2Z')+`<path d="M39 22 Q59 15 80 12.8" stroke="${col}" stroke-width="1.6" fill="none"/>`
-     +(o.split?glass('M34 22.4 Q58 13.2 80.6 11 L80 17.4 Q62 19.6 46 24.6Z')+`<path d="M38 22.6 Q60 15.6 80.4 13.9" stroke="${INK}" stroke-width="3.6" fill="none"/><path d="M37 23 Q60 15.6 81 13.85" stroke="${col}" stroke-width="1.7" fill="none"/>`:''))
-     +ink('M122 24.6 Q124 36 121.6 46.4 M82 24.4 Q78 36 81 46.4',1.2,.4)+ink('M128.6 31.6 L127 39 M132.6 31.4 L131 39 M136.6 31.2 L135 39',1.8,.9)
+     +(sp?glass('M34 22.4 Q58 13.2 80.6 11 L80 17.4 Q62 19.6 46 24.6Z')+`<path d="M38 22.6 Q60 15.6 80.4 13.9" stroke="${INK}" stroke-width="3.6" fill="none"/><path d="M37 23 Q60 15.6 81 13.85" stroke="${col}" stroke-width="1.7" fill="none"/>`:''))
+     +ink('M122 24.6 Q124 36 121.6 46.4 M82 24.4 Q78 36 81 46.4',1.2,.4)+(y<=1964?ink('M127 32.6 H140 M127 36.6 H140',1.7,.9)+`<path d="M127 33.9 H140 M127 37.9 H140" stroke="${CHROME}" stroke-width=".9" stroke-linecap="round"/>`:y>=1967?ink('M128.2 31.6 L125.8 38.6 M131.4 31.5 L129 38.6 M134.6 31.4 L132.2 38.6 M137.8 31.3 L135.4 38.6 M141 31.2 L138.6 38.6',1.3,.95):ink('M128.6 31.6 L127 39 M132.6 31.4 L131 39 M136.6 31.2 L135 39',1.8,.9))
      +chrome('M187 32.6 L199.8 31.4 L199.4 34.4 L188 36Z')+chrome('M1.2 31.6 L13.4 33 L13 36 L2.8 34.6Z')+`<path d="M58.4 45.2 H143.6" stroke="${CHROME}" stroke-width="2.2" stroke-linecap="round"/>`+ink('M58.4 46.6 H143.6',.8,.7)
-     +`<circle cx="7.4" cy="28.4" r="1.9" fill="#ff3b3b" stroke="${INK}" stroke-width=".8"/><path d="M186 26.4 L195 29.6" stroke="${INK}" stroke-width="1.1" stroke-opacity=".5"/><circle cx="115" cy="21.6" r="2.3" fill="${CHROME}" stroke="${INK}" stroke-width=".9"/>`;
-  }else if(e==='c3'){
-    d=(cv?'':glass('M84.6 11.6 L101 12 Q108 13 119.4 24.6 L80.6 24.6 Q80.6 16 84.6 11.6Z')+ink('M93 9.4 V12',1.4,.8))
-     +ink('M121.6 25.4 Q124 36 121 46.4 M79 25.4 Q76 36 79 46.4',1.2,.4)+ink('M130 30.6 V39.4 M133.6 30.4 V39.4 M137.2 30.2 V39.4 M140.8 30 V39.4',1.7,.9)
-     +chrome('M187.4 31.4 L199.4 31.6 Q201 33.6 199.4 35.4 L188 34.6Z')+chrome('M2.6 28 H13 V31.6 H3.6Z')+chrome('M60 43.6 H141 Q143.6 45.4 141 47.2 H60Z')+ink('M68 45.4 H132',1,.5)
-     +`<circle cx="6.8" cy="24.8" r="1.8" fill="#ff3b3b" stroke="${INK}" stroke-width=".8"/><path d="M176 21.6 Q184 24 190 28.4" stroke="${INK}" stroke-width="1.1" stroke-opacity=".45" fill="none"/><circle cx="115" cy="22.4" r="2.2" fill="${CHROME}" stroke="${INK}" stroke-width=".9"/>`;
-  }else if(e==='c4'){
+     +`<circle cx="7.4" cy="28.4" r="1.9" fill="#ff3b3b" stroke="${INK}" stroke-width=".8"/><path d="M186 26.4 L195 29.6" stroke="${INK}" stroke-width="1.1" stroke-opacity=".5"/><circle cx="115" cy="21.6" r="2.3" fill="${CHROME}" stroke="${INK}" stroke-width=".9"/>`
+     +(pk==='fuelie'&&y<=1965?`<path d="M126.6 27 L140 26.2 L142 27 L126.6 28.4Z" fill="${CHROME}" stroke="${INK}" stroke-width=".9" stroke-linejoin="round"/>`:'')
+     +(pk==='bb'&&y>=1965?(y>=1967?`<path d="M131 24 L133 18 Q152 15.6 181 22 Q158 20.6 142 22.6Z" fill="${stg}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`
+       :`<path d="M127 24.6 Q132 17.4 146 16.6 Q164 16.2 180 21.8 Q158 21.2 142 23Z" fill="${col}"/><path d="M127 23.8 Q132 17.4 146 16.6 Q164 16.2 180 21.8" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`+W('M134 20.4 Q146 18.4 164 19.4',1.6)):'');
+  }else if(e==='c3'){const y=yr||1968,un=y>=1973,ut=y>=1974,fb=y>=1978&&!cv,lip=y>=1980||pk==='pace',dam=lip||pk==='zr1';
+    if(un){top=top.replace('Q184 20 199 33','Q184 20 199.8 32');und=und.replace('Q198 37 193 39.5','Q200.6 36.6 194 39.8');belt=belt.replace('199 33','199.8 32')}
+    if(ut){top=top.replace('M5 30 L3.6 21 Q15 23.4 26 20',lip?'M5.4 31 Q3.6 26 2.6 19.6 Q14 23.4 26 20':'M5.4 31 Q2.2 26.6 5.6 22 Q15 22.6 26 20');und=und.replace('Q7 43 5 30','Q7 43.6 5.4 31');belt=belt.replace('M5 30',lip?'M4.8 29':'M4.3 28.6')}
+    if(fb){top=top.replace('Q38 16.4 50 18.4 L58 19.6 Q70 10 84 9','Q30 18.6 35 17.6 Q60 10.6 84 9');hi=hi.replace('M22 22.6 Q38 18 54 20.6','M22 22.6 Q30 20 37 19.4')}
+    if(pk==='pace')low=`<path d="${belt} ${und}Z" fill="#d3d8dd"/>`;
+    if(pk==='ce')low=`<path d="${belt} ${und}Z" fill="#8a7458" fill-opacity=".62"/><path d="M5 27.6 Q24 24.6 44 25.1 Q84 30 124 28.1 Q164 24.6 197 30" stroke="#8a7458" stroke-opacity=".4" stroke-width="3.4" fill="none"/>`;
+    d=(cv?'':glass('M84.6 11.6 L101 12 Q108 13 119.4 24.6 L80.6 24.6 Q80.6 16 84.6 11.6Z')+ink('M93 9.4 V12',1.4,.8)
+      +(fb?glass('M38.6 18.6 Q58 12.6 74.6 11.5 L75.4 21.4 Q62 20.2 52 20.4Z')+W('M45 18.4 Q58 14.6 71 13.6',1.2,.35)+ink('M28 20.6 Q38 17.6 50 19.4',1.2,.5):''))
+     +ink('M121.6 25.4 Q124 36 121 46.4 M79 25.4 Q76 36 79 46.4',1.2,.4)
+     +(y>=1973?`<path d="M131.6 30.4 L140.8 30 V39.4 H134 Q130.6 35 131.6 30.4Z" fill="${TIRE}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>`:y>=1970?`<path d="M129.6 30.4 L141.2 30 V39.4 H129.6Z" fill="${TIRE}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/><path d="M129.6 33.4 H141.2 M129.6 36.4 H141.2 M133.4 30.3 V39.4 M137.3 30.2 V39.4" stroke="${CHROME}" stroke-width=".8"/>`:ink('M130 30.6 V39.4 M133.6 30.4 V39.4 M137.2 30.2 V39.4 M140.8 30 V39.4',1.7,.9))
+     +(un?ink('M186.6 24.4 Q189.6 31 187.4 39',1.1,.45)+W('M190.6 31.6 Q195 32 197.6 33.4',1.3,.5):chrome('M187.4 31.4 L199.4 31.6 Q201 33.6 199.4 35.4 L188 34.6Z'))+(ut?ink('M14.6 22.6 Q12.6 31 15.4 41',1.1,.45):chrome('M2.6 28 H13 V31.6 H3.6Z'))+chrome('M60 43.6 H141 Q143.6 45.4 141 47.2 H60Z')+ink('M68 45.4 H132',1,.5)
+     +(pk==='pace'?`<path d="${belt}" stroke="#e8112d" stroke-width="1.7" fill="none"/>`:'')
+     +`<circle cx="${ut?8.4:6.8}" cy="${ut?25.6:24.8}" r="1.8" fill="#ff3b3b" stroke="${INK}" stroke-width=".8"/><path d="M176 21.6 Q184 24 190 28.4" stroke="${INK}" stroke-width="1.1" stroke-opacity=".45" fill="none"/><circle cx="115" cy="22.4" r="2.2" fill="${CHROME}" stroke="${INK}" stroke-width=".9"/>`
+     +(pk==='bb'&&y<=1974?`<path d="M124 25.6 Q127 19 135 18.6 Q144 18.6 150 17.4 L147 19.8 Q140 23.6 133 25.2Z" fill="${col}"/><path d="M124.6 24.2 Q127 19 135 18.6 Q144 18.6 149 17.2" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`+W('M128.6 21.6 Q134 20.4 141 20.4',1.4):'')
+     +(dam?blk(un?'M185.4 45.8 L193.6 40 L196.6 40.6 L190.6 48.4 L185.4 48.4Z':'M185.4 45.6 L192.4 39.8 L195 40.6 L189.6 48 L185.4 48Z',1):'');
+  }else if(e==='c4'){const y=yr||1984,z=pk==='zr1',cx4=z||y>=1991;
+    if(cx4){top=top.replace('M4.4 31 L2.6 19 L16 20.4','M4.8 31 Q.2 26 2.6 19 L16 20.4');und=und.replace('Q6 44 4.4 31','Q6 44 4.8 31')}
     d=(cv?'':glass('M88 12 L96.6 12 Q102 12.7 122.4 23.5 L84.6 23.5Z')+glass('M27 20.9 Q50 15.4 74.4 11.9 L78 11.9 L78.8 22 Q52 20.6 27 20.9Z')+ink('M86 9.6 L86.4 12',1.3,.7))
      +ink('M125.6 24 Q128 36 125.6 46.4 M82 24.4 Q79 36 82 46.4',1.2,.4)+ink('M131 23.6 Q132.4 26.6 131.6 29.4',1.2,.55)+ink('M179 28.2 L179.6 30.6',1,.45)
-     +`<path d="M4.8 31 Q100 29.6 198.8 33.9" stroke="#9aa0a7" stroke-width="2.5" fill="none"/><path d="M4.8 31 Q100 29.6 198.8 33.9" stroke="${TIRE}" stroke-width="1.5" fill="none"/>`+`<path d="M134.6 34.6 L132.6 41.4 M139.4 34.6 L137.4 41.4" stroke="#9aa0a7" stroke-width="2.9" fill="none" stroke-linecap="round"/><path d="M134.6 34.6 L132.6 41.4 M139.4 34.6 L137.4 41.4" stroke="${TIRE}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`+rocker
-     +`<path d="M184.4 36 L196.4 36.4 L194.8 38.4 L185 38Z" fill="${lamp}" stroke="${INK}" stroke-width=".9" stroke-linejoin="round"/>`+tail('M3.5 22.6 H7.8 V27.6 H4.2Z')+mirror(5);
-  }else if(e==='c5'){
-    d=(cv?'':glass('M82 11.4 L94.6 11.5 Q106 12.7 127 23.7 L78 23.8 Q78 15 82 11.4Z')+glass('M30 17.8 Q52 14.6 70 12.3 Q73.6 12 73.4 15 L73 19.6 Q72.8 21.8 69 21.6 Q48 20.6 30 17.8Z'))
+     +`<path d="M4.8 31 Q100 29.6 198.8 33.9" stroke="#9aa0a7" stroke-width="2.5" fill="none"/><path d="M4.8 31 Q100 29.6 198.8 33.9" stroke="${TIRE}" stroke-width="1.5" fill="none"/>`+(y>=1991&&y<=1994?`<path d="M131.6 35.4 H141.6 M131 38.2 H141 M130.4 41 H140.4" stroke="#9aa0a7" stroke-width="2.3" fill="none" stroke-linecap="round"/><path d="M131.6 35.4 H141.6 M131 38.2 H141 M130.4 41 H140.4" stroke="${TIRE}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`:`<path d="M134.6 34.6 L132.6 41.4 M139.4 34.6 L137.4 41.4" stroke="#9aa0a7" stroke-width="2.9" fill="none" stroke-linecap="round"/><path d="M134.6 34.6 L132.6 41.4 M139.4 34.6 L137.4 41.4" stroke="${TIRE}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`)+rocker
+     +`<path d="M184.4 36 L196.4 36.4 L194.8 38.4 L185 38Z" fill="${lamp}" stroke="${INK}" stroke-width=".9" stroke-linejoin="round"/>`+(z?tail('M1.9 21.4 H9.4 V28 H2.3Z')+ink('M5.6 21.4 V28',1,.8):cx4?tail('M2.4 22.2 H8.2 V27.6 H2.8Z'):tail('M3.5 22.6 H7.8 V27.6 H4.2Z'))+mirror(5)
+     +(pk==='gs'?`<path d="M134 25.9 Q165 28.2 192.6 32.6" stroke="#fff" stroke-width="2.6" fill="none"/><path d="M6.4 21.6 L17.4 22.6 Q22 22.4 26 21.2" stroke="#fff" stroke-width="2.4" fill="none"/>`+(cv?'':`<path d="M77 11.3 L96.4 11.2" stroke="#fff" stroke-width="1.6"/>`)+hash(144,24.6,'#e8112d',4.6):'');
+    if(z)post=flare(42);
+  }else if(e==='c5'){const z=pk==='z06',frc=z&&!cv;
+    if(frc){top=top.replace('Q8.6 16.8 18 17 Q44 13.2 66 10 Q82 8 95 9','Q8.6 16.8 18 17 L49 17.8 Q57 17.4 62 12.8 Q66 9.2 78 8.8 Q88 8.4 95 9');hi+=' M24 19.4 L46 19.8'}
+    d=(cv?'':frc?glass('M77 11.4 L94.6 11.5 Q106 12.7 127 23.7 L71 23.8 Q71.4 15.4 77 11.4Z')+glass('M56.4 19 Q62 17 65.4 12.6 L67.4 13.4 Q65.6 18.6 62 20.4Z'):glass('M82 11.4 L94.6 11.5 Q106 12.7 127 23.7 L78 23.8 Q78 15 82 11.4Z')+glass('M30 17.8 Q52 14.6 70 12.3 Q73.6 12 73.4 15 L73 19.6 Q72.8 21.8 69 21.6 Q48 20.6 30 17.8Z'))
      +ink('M129.4 24.4 Q132 36 129.4 46.4 M79 24.4 Q76 36 79 46.4',1.2,.4)+`<path d="M148.6 31.4 Q138 31 130.6 35.4 Q138 37.6 147 39.2 Q145.4 35 148.6 31.4Z" fill="${TIRE}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>`+ink('M130.6 35.4 Q118 36.4 106 36.2',1.2,.5)
-     +rocker+`<ellipse cx="190.4" cy="36" rx="4.4" ry="2" fill="${lamp}" stroke="${INK}" stroke-width=".9"/><ellipse cx="6.4" cy="24.6" rx="2.2" ry="3.1" fill="#ff3b3b" stroke="${INK}" stroke-width=".9"/>`+mirror(9);
-  }else if(e==='c6'){
+     +rocker+`<ellipse cx="190.4" cy="36" rx="4.4" ry="2" fill="${lamp}" stroke="${INK}" stroke-width=".9"/><ellipse cx="6.4" cy="24.6" rx="2.2" ry="3.1" fill="#ff3b3b" stroke="${INK}" stroke-width=".9"/>`+mirror(9)+(z?blk('M59.6 33.4 L66.4 34.6 L65.6 41.4 L59.6 42Z')+ink('M66.4 34.6 Q74 34.4 80 35',1.1,.5):'');
+  }else if(e==='c6'){const z=pk==='z06',zr=pk==='zr1',gs=pk==='gs',wide=z||zr||gs;
     d=(cv?'':glass('M68 14.6 Q82 11 93 11.4 Q103 12.2 119.4 23.6 L63 23.6Z')+ink('M82 11.6 L79 23.6',1.6,.9)+glass('M33 19.2 Q48 16.6 62 13.6 L59 17.6 Q48 19.8 40 21.2Z'))
      +ink('M121.4 24.6 Q124 36 120.6 46.4 M76 24.6 Q72 36 75.4 46.4',1.2,.4)+`<path d="M143.4 27.6 Q146.4 33 144 39.4 L138.4 38.6 Q140.4 33 138.6 28.2Z" fill="${TIRE}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>`+ink('M138 33.4 L108 35.2',1.2,.5)+rocker
-     +`<path d="M174.6 24.4 Q184 26 191.4 30.6 Q184 32 178 29.8 Q175.4 27.6 174.6 24.4Z" fill="#e4eef2" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/><circle cx="179.6" cy="27.6" r="1.5" fill="${lamp}" stroke="${INK}" stroke-width=".6"/><circle cx="184.4" cy="29.2" r="1.3" fill="${lamp}" stroke="${INK}" stroke-width=".6"/><circle cx="10.4" cy="24.2" r="2.3" fill="#ff3b3b" stroke="${INK}" stroke-width=".9"/>`+mirror(1);
+     +`<path d="M174.6 24.4 Q184 26 191.4 30.6 Q184 32 178 29.8 Q175.4 27.6 174.6 24.4Z" fill="#e4eef2" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/><circle cx="179.6" cy="27.6" r="1.5" fill="${lamp}" stroke="${INK}" stroke-width=".6"/><circle cx="184.4" cy="29.2" r="1.3" fill="${lamp}" stroke="${INK}" stroke-width=".6"/><circle cx="10.4" cy="24.2" r="2.3" fill="#ff3b3b" stroke="${INK}" stroke-width=".9"/>`+mirror(1)
+     +(zr?`<path d="M133 22.6 Q138 17.4 148 17 Q158 17.2 164 20.8 Q150 20.2 140 22Z" fill="${col}"/><path d="M133 22 Q138 17.4 148 17 Q158 17.2 164 20.4" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/><path d="M138.6 20.9 Q142 18.9 148 18.7 Q154 18.8 158.6 20.5 Q148 20.1 138.6 20.9Z" fill="#cfe6f0" stroke="${INK}" stroke-width=".9" stroke-linejoin="round"/>`:'')
+     +(gs?hash(147,22.4,trim,5):'');
+    if(wide)post=flare(42)+flare(160)+blk('M61 33.6 L66.6 34.6 L66 41 L61 41.6Z')+split_(44.4,zr)+(zr?skirt:'')+body(zr?'M6.6 20.2 L5 15.6 L16 16.4 L20.4 18.9Z':'M6.8 20 L6 17 L16 17.4 L19.6 18.9Z',1.5);
   }else if(e==='c8'){
     d=(cv?'':glass('M92 12 L108 12 Q120 13.4 142 24.6 L84 24.6 Q86 16 92 12Z')+glass('M65 18.2 Q76 14.6 86.4 12.8 L79.4 23.4 L63 23.6Z'))
      +`<path d="M89 26 L70 27.6 Q62.6 34 63.6 43.4 L72.4 43.4 Q72.4 34 89 29.4Z" fill="${TIRE}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`+ink('M140 25.6 Q143 36 139.4 46.4',1.2,.4)
      +`<path d="M57 44.4 H145 V47 H57Z M186 46.4 L196 44 L199 38 L200.6 38.6 L197.6 45.4 L187 48.4Z" fill="${TIRE}"/><path d="M179 27.6 L196 33.4 L188 33.4 L178.4 30Z" fill="${race?'#ffe14a':lamp}" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/>`+tail('M3.4 19.4 H7.6 V25 H4.2Z')
      +`<path d="M118 22.4 L124.4 21 L125 23.6 L119 24.4Z" fill="${col}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>`;
+    {const z=pk==='z06',zr=pk==='zr1',wide=z||zr||pk==='eray';
+    if(wide){d+=blk('M93 24.8 L68 26.6 Q59.6 34 60.6 43.8 L75.6 43.8 Q76 35.4 93 31Z',1.5)+`<path d="M88 27.6 L71 29.2 Q65.6 35 66 41" stroke="${col}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;post=flare(42)+flare(160)+skirt}
+    if(z||zr)post+=split_(44.6,zr);
+    if(z)post+=blk('M2.4 17.8 L1.4 13.2 L9 13 L21 18.6 L19 19.4 L8.4 16.6Z',1.4);
+    if(zr){d+=blk('M64 14.4 L79 7.4 L88 7.8 L86 11.8 L70 16Z',1.4)+blk('M157 23.2 L177 25.4 L172.6 27.4 L158 25.6Z',1)+blk('M186 37 L196.6 39.6 L195.8 41.4 L186 39.2Z',.9);if(!race)pre+=wing(0,3.4,18.4)}}
     if(race){pre=`<path d="M10 19 V6 M17 19.6 V6" stroke="${INK}" stroke-width="2.6"/><path d="M-2 2.6 H25 L26 6.6 H-2Z" fill="${TIRE}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M-3 .4 H3 V10 H-3Z" fill="${col}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`;
       d+=`<path d="M24 23.4 Q60 26.6 70 30.6 L138 33.6 Q170 33 197 37.6" stroke="#f6b21b" stroke-width="2" fill="none"/><circle cx="112" cy="35.6" r="8.6" fill="#fff" stroke="${INK}" stroke-width="1.8"/><text x="112" y="39.6" text-anchor="middle" font-family="Bungee, sans-serif" font-size="10.5" fill="${INK}">${num}</text><path d="M176 40 L190 37.4 L190 39.4 L177 42Z" fill="${TIRE}"/>`}
-  }else{
+  }else{const z=pk==='z06',zr=pk==='zr1',gs=pk==='gs',wide=z||zr||gs;
     d=(cv?'':glass('M64 15.4 Q80 11 93 11.4 Q104 12.2 118.4 23.6 L59 23.6Z')+ink('M79 11.8 L75.4 23.6',1.6,.9)+glass('M30 19.6 Q46 16.6 59 14 L56.4 17.4 Q46 19.4 37 21Z')+`<path d="M44 22 L57 20.4 L54 24.6 L45 25Z" fill="${TIRE}" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/>`)
      +ink('M120.4 24.6 Q123 36 119.6 46.4 M74 24.6 Q70 36 73.4 46.4',1.2,.4)+`<path d="M129 26.6 L141 25.6 L138.6 35.4 L131 35.4Z" fill="${TIRE}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/><path d="M57 44.4 H145 V47 H57Z M186 46.2 L196 43 L199 37 L200.4 37.6 L197.4 44.4 L187 48Z" fill="${TIRE}"/>`
      +`<path d="M175 24.6 L194 30.6 L186 30.8 L174.6 27.4Z" fill="${lamp}" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/>`+tail('M3.4 21.6 H8 V26.6 H4.4Z')
      +`<path d="M111 21.4 L117.4 20 L118 22.6 L112 23.4Z" fill="${col}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>`;
+    if(wide){d+=blk(cv?'M39 22.6 L58 21 L54 27.4 L41.6 27.8Z':'M38 22.8 L59.6 19.6 L55 27.2 L40.6 27.8Z',1.2)+blk('M127.6 26.4 L143 25 L140 37 L130 37Z',1.2)+(gs?hash(148,21.8,trim,5):'')
+      +(zr?blk('M132 22.8 Q137 16.6 148 16.2 Q160 16.4 169 21.6 Q150 20.4 138 22.4Z',1.6)+ink('M140 19.6 H160',1,.9):'');
+     post=flare(42)+flare(160)+skirt+split_(44.4,z||zr)+(zr?'':blk('M2 19.8 L1.2 15.8 L5 15.6 L15.4 18.6 L17 20Z',1.4));if(zr)pre+=wing(0,5.6,19.4)}
   }
   if(cv&&E.cab){const[sx,bx,by,tx,ty,fr]=E.cab;d+=ink(E.cs,1.2,.45);
     const hr=`M${sx} ${by+1.4} Q${sx-.6} ${by-8.6} ${sx+7} ${by-8.8} Q${sx+12.6} ${by-8.6} ${sx+15.4} ${by+1.6}Z`;
     pre+=`<g transform="translate(-5.4 1.5)"><path d="${hr}" fill="${trim}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="${hr}" fill="#000" fill-opacity=".3"/></g><path d="M${sx} ${by+1.4} Q${sx-.6} ${by-8.6} ${sx+7} ${by-8.8} Q${sx+12.6} ${by-8.6} ${sx+15.4} ${by+1.6}Z" fill="${trim}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M${bx-20} ${by+1} Q${bx-22} ${by-7.6} ${bx-14.2} ${by-6.4}" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
      +`<path d="M${bx-6.4} ${by+.8} L${tx-3.6} ${ty+.9} L${tx} ${ty} L${bx} ${by}Z" fill="#cfe6f0" fill-opacity=".72" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`+(fr?`<path d="M${tx-2.2} ${ty+.5} L${tx} ${ty} L${bx} ${by} L${bx-3} ${by+.3}Z" fill="${fr>1?col:TIRE}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>`:`<path d="M${tx-1.2} ${ty+.6} L${bx-1.4} ${by}" stroke="${CHROME}" stroke-width="1.7"/>`)}
-  return g0+pre+`<path d="${top} ${E.under}Z" fill="${col}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="${E.belt} ${E.under}Z" fill="${shade}"/>
-   <path d="${E.belt}" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" fill="none"/><path d="${hi}" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/>
-   <path d="${top} ${E.under}Z" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>${d}${wheel(42,wk)}${wheel(160,wk)}
+  return g0+pre+`<path d="${top} ${und}Z" fill="${col}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>${low}<path d="${belt} ${und}Z" fill="${shade}"/>
+   <path d="${belt}" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" fill="none"/><path d="${hi}" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/>
+   <path d="${top} ${und}Z" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>${d}${post}${wheel(42,wk)}${wheel(160,wk)}
    ${beam?`<path d="M${E.lamp[0]+4} ${E.lamp[1]} L322 ${E.lamp[1]-14} L322 ${E.lamp[1]+20}Z" fill="${race?'#ffe14a':'#fff6c8'}" opacity=".18"/>`:''}</g>`}
 function lamp(x,y,h,d=0){return `<circle class="tw" style="animation-delay:-${d}s" cx="${x+22}" cy="${y-h+6}" r="58" fill="url(#glow)"/><path d="M${x} ${y}V${y-h}Q${x} ${y-h-8} ${x+10} ${y-h-8}H${x+24}" stroke="#2b2a30" stroke-width="5" fill="none"/><path d="M${x+12} ${y-h-10}H${x+34}L${x+30} ${y-h-2}H${x+16}Z" fill="#3a3a40" stroke="${INK}" stroke-width="2"/><rect x="${x+17}" y="${y-h-3}" width="12" height="3" fill="#fff6c8"/>`}
 function cloud(x,y,s,op,sh='#c9b8c6'){return `<g transform="translate(${x} ${y}) scale(${s})" opacity="${op}"><g fill="#fff"><ellipse rx="46" ry="16"/><ellipse cx="-22" cy="-8" rx="22" ry="14"/><ellipse cx="14" cy="-14" rx="26" ry="18"/></g><path d="M-45 3Q0 13 45 3Q36 16 0 16T-45 3Z" fill="${sh}" opacity=".75"/></g>`}
@@ -1441,8 +1503,8 @@ function ticket(from,to,up){
 }
 
 /* ---------- DAILY CRUISE: same 5 for everyone on a Los Angeles calendar day ---------- */
-const DZ='America/Los_Angeles',D0='2026-12-01',DGAP=120;
-const DTIME=15;/* seconds on the clock for the daily question: change here */
+const DZ='America/Los_Angeles',D0='2026-12-01',DGAP=90,DQN=3,DNEED=2;/* three questions a day (easy, medium, hard), 2 right passes the day */
+const DTIME=15;/* seconds on the clock for each daily question: change here */
 const DCYC=['m','e','m','h','e','m','h'];/* difficulty by day of a 7-day cycle */
 const today=()=>{try{const p=new Intl.DateTimeFormat('en-US',{timeZone:DZ,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),g=t=>p.find(v=>v.type===t).value;return `${g('year')}-${g('month')}-${g('day')}`}catch(e){return new Date(Date.now()-8*36e5).toISOString().slice(0,10)}};
 const dnum=d=>Math.round(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))/864e5),dstr=n=>new Date(n*864e5).toISOString().slice(0,10);
@@ -1458,7 +1520,7 @@ function dailyIds(date){
   const recent=[],a=Math.min(dnum(D0),dnum(date)),z=dnum(date);
   for(let n=a;n<=z;n++){const ds=dstr(n);let ids=dCache.days[ds];
     if(!ids){const r=srng(ds),block=new Set(recent.flat());ids=[];
-      const d=DCYC[((n%7)+7)%7];let pool=by[d].filter(q=>!block.has(q.id));if(!pool.length)pool=by[d];ids.push(pool[Math.floor(r()*pool.length)].id);
+      for(const d of ['e','m','h']){let pool=by[d].filter(q=>!block.has(q.id));if(!pool.length)pool=by[d];ids.push(pool[Math.floor(r()*pool.length)].id)}
       dCache.days[ds]=ids}
     recent.push(ids);if(recent.length>=DGAP)recent.shift()}
   return dCache.days[date];
@@ -1471,39 +1533,47 @@ function practiceQuiz(date){const skip=new Set(dailyIds(date)),all=ORDER.flatMap
 const dget=()=>store.get('cs-daily',{});
 function dStreak(){const d=dget(),ok=d.lastOk||(d.streak?d.last:null);if(!ok)return 0;return dnum(today())-dnum(ok)<=1?(d.streak||0):0}
 function dSaveRun(){if(!S.daily||S.daily.practice)return;const d=dget();if(d.done===S.daily.date)return;d.run={...(d.run||{}),date:S.daily.date,ans:S.ans.slice()};store.set('cs-daily',d)}
-function dRecord(){const t=S.daily.date,d=dget();if(d.done===t)return d;const ok=!!S.ans[0],sc=ok?1:0,prevOk=d.lastOk||(d.streak?d.last:null);
-  d.streak=ok?(prevOk&&dnum(t)-dnum(prevOk)===1?(d.streak||0)+1:1):0;if(ok)d.lastOk=t;d.last=t;d.done=t;d.best=Math.max(d.best||0,d.streak);d.out=S.timedOut?'pulled':ok?'right':'missed';
+function dRecord(){const t=S.daily.date,d=dget();if(d.done===t)return d;const sc=S.ans.filter(Boolean).length,ok=sc>=DNEED,prevOk=d.lastOk||(d.streak?d.last:null);
+  d.streak=ok?(prevOk&&dnum(t)-dnum(prevOk)===1?(d.streak||0)+1:1):0;if(ok)d.lastOk=t;d.last=t;d.done=t;d.best=Math.max(d.best||0,d.streak);d.out=ok?'right':(S.timedOut||(d.run&&d.run.pulled))?'pulled':'missed';
   d.hist={...(d.hist||{}),[t]:sc};const ks=Object.keys(d.hist).sort();while(ks.length>60)delete d.hist[ks.shift()];
-  d.run={...(d.run||{}),date:t,ans:S.ans.slice()};d.pend={player:S.name,day:t,answers:[ok,false,false,false,false]};/* table keeps 5 slots from v1: slot 1 is the day's question */store.set('cs-daily',d);dSubmit();return d}
+  d.run={...(d.run||{}),date:t,ans:S.ans.slice()};d.pend={player:S.name,day:t,answers:[ok,...[0,1,2].map(i=>!!S.ans[i]),false]};/* 5 slots: slot 1 = passed the day (2 of 3), slots 2-4 = each question */store.set('cs-daily',d);dSubmit();return d}
 function dReset(){S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false;S.skipped=false;S.timedOut=false;S.dEnd=0;S.hide=null}
 function startDaily(practice){const t=today();dReset();
   if(practice){S.daily={date:t,practice:true};S.quiz=practiceQuiz(t);S.i=0;S.ans=[];S.dEnd=Date.now()+DTIME*1000;return go('quiz')}
   loadToday(t,true);
-  const d=dget();let run=d.run&&d.run.date===t?d.run:null;
-  if(!run){run={date:t,ans:[],start:Date.now()};d.run=run;store.set('cs-daily',d)}
-  S.daily={date:t};S.quiz=dailyQuiz(t);S.ans=run.ans.slice(0,1);S.i=0;S.hide=run.hide||null;S.dEnd=(run.start||Date.now())+DTIME*1000;
-  if(!S.ans.length&&Date.now()>=S.dEnd){S.ans=[false];S.timedOut=true;S.locked=true;return go('result')}
-  go(S.ans.length?'result':'quiz')}
-function showDaily(){const t=today(),d=dget();dReset();S.daily={date:t,seen:true};S.quiz=dailyQuiz(t);S.ans=(d.run&&d.run.date===t?d.run.ans:[]).slice();S.i=S.quiz.length-1;go('result')}
+  const d=dget();let run=d.run&&d.run.date===t&&run_ok(d.run)?d.run:null;
+  if(!run){run={date:t,ans:[],t:{}};d.run=run}
+  S.daily={date:t};S.quiz=dailyQuiz(t);S.ans=run.ans.slice(0,DQN);S.timedOut=!!run.pulled;
+  /* a question whose clock ran out while you were away counts as a miss */
+  while(S.ans.length<DQN&&run.t[S.ans.length]&&Date.now()>=run.t[S.ans.length]+DTIME*1000){S.ans.push(false);S.timedOut=run.pulled=true}
+  run.ans=S.ans.slice();S.i=Math.min(S.ans.length,DQN-1);
+  if(S.ans.length>=DQN){store.set('cs-daily',d);S.locked=true;return go('result')}
+  if(!run.t[S.i])run.t[S.i]=Date.now();S.dEnd=run.t[S.i]+DTIME*1000;S.hide=run.hideI===S.i?run.hide:null;store.set('cs-daily',d);go('quiz')}
+const run_ok=r=>r&&r.t&&typeof r.t==='object';/* runs saved before three-a-day have no per-question clocks */
+function showDaily(){const t=today(),d=dget();dReset();S.daily={date:t,seen:true};S.quiz=dailyQuiz(t);S.ans=(d.run&&d.run.date===t?d.run.ans:[]).slice(0,DQN);S.i=S.quiz.length-1;go('result')}
 const dIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 4h14v10H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 4h3.5v3.3H5zM12 4h3.5v3.3H12zM8.5 7.3H12v3.4H8.5zM15.5 7.3H19v3.4h-3.5zM5 10.7h3.5V14H5zM12 10.7h3.5V14H12z" fill="currentColor"/></svg>`;
 const okIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 10 18 19.5 6.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const streakTxt=n=>n?`Streak: ${n} day${n>1?'s':''}`:'Streak: 0, start a new one today!';
 function dailyCard(){const t=today(),d=dget(),done=d.done===t,st=dStreak(),prog=!done&&d.run&&d.run.date===t?d.run.ans.length:0;
-  const line=done?`Done today · ${streakTxt(st)}. New question tomorrow.`:`1 question, ${DTIME} seconds · ${streakTxt(st)}`;
+  const line=done?`Done today · ${streakTxt(st)}. New questions tomorrow.`:prog?`Question ${prog+1} of ${DQN} is waiting · ${streakTxt(st)}`:`${DQN} questions, ${DTIME} seconds each · ${streakTxt(st)}`;
   return `<button class="daily ${done?'done':''}" id="dly"><span class="dic">${done?okIcon:dIcon}</span><span><b>Today’s Cruise</b><small>${line}</small></span><span class="dgo">${done?'See it':prog?'Finish':'Go'}</span></button>`}
 function dailyResult(){
-  const pr=S.daily.practice,d=pr?dget():dRecord(),st=pr?dStreak():d.streak,t=S.daily.date,q=S.quiz[0],ok=!!S.ans[0];
+  const pr=S.daily.practice,d=pr?dget():dRecord(),st=pr?dStreak():d.streak,t=S.daily.date,q=S.quiz[0],sc=S.ans.filter(Boolean).length,ok=pr?!!S.ans[0]:sc>=DNEED;
   const out=pr?(S.timedOut?'pulled':ok?'right':'missed'):(d.out||(ok?'right':'missed')),ans=correctSet(q).map(i=>q.o[i]).join(' and ');
   hdr.textContent=pr?'Practice cruise':'Daily Cruise';
-  const W={right:['NAILED IT','win',pr?'Right! Nice practice lap.':'You nailed today’s question.'],missed:['MISSED','',pr?'Missed that practice one.':'Not today.'],pulled:['PULLED OVER','cop',pr?'Out of time on the practice lap.':'Out of time.']}[out];
-  const more=(out==='right'?'':`The answer: <b>${esc(ans)}</b>. `)+(pr?`No score for practice.${d.done===today()?'':' Today’s real question is still waiting.'}`:out==='right'?'Come back tomorrow to keep it going.':out==='pulled'?'Your streak resets. New question tomorrow.':'Your streak resets. New question tomorrow.');
-  app.innerHTML=`<div class="res dres">`+mini(sCC())+`<div class="wrap docked"><div class="scorerow"><div class="big word ${W[1]}" id="sc">${W[0]}</div></div><h2>${W[2]}</h2>
+  const of=pr?'':` ${sc} of ${DQN} right.`;
+  const W={right:[pr?'NAILED IT':`${sc} OF ${DQN}`,'win',pr?'Right! Nice practice lap.':'You passed today’s cruise.'],missed:['MISSED','',pr?'Missed that practice one.':'Not today.'],pulled:['PULLED OVER','cop',pr?'Out of time on the practice lap.':'Pulled over.']}[out];
+  const dots=pr?'':`<div class="ddots" aria-label="${sc} of ${DQN} right">${S.quiz.map((x,i)=>`<i class="${S.ans[i]?'y':'n'}">${S.ans[i]?'✓':'✗'}</i>`).join('')}</div>`;
+  const recap=pr?'':`<details><summary>Review today’s questions</summary><ul class="recap">${S.quiz.map((x,i)=>S.ans[i]==null?'':`<li><span class="${S.ans[i]?'y':'n'}">${S.ans[i]?'✓':'✗'}</span><div><b>${esc(x.q)}</b><em>Answer: ${esc(correctSet(x).map(k=>x.o[k]).join(', '))}</em><small>${esc(x.w)}</small></div></li>`).join('')}</ul></details>`;
+  const more=pr?((out==='right'?'':`The answer: <b>${esc(ans)}</b>. `)+`No score for practice.${d.done===today()?'':' Today’s real cruise is still waiting.'}`)
+    :(out==='right'?`${of} Come back tomorrow to keep it going.`:`${of} You needed ${DNEED}. Your streak resets. New questions tomorrow.`);
+  app.innerHTML=`<div class="res dres">`+mini(sCC())+`<div class="wrap docked"><div class="scorerow"><div class="big word ${W[1]}" id="sc">${W[0]}</div>${dots}</div><h2>${W[2]}</h2>
     <p class="lede">${more}${pr?'':` <b class="dstreak">${st?`${st}-day streak${st>1&&st>=(d.best||0)?', your best yet':''}.`:'Streak: 0.'}</b>`}${!pr&&d.taken===t?' <span class="warn">Someone named '+esc(S.name)+' already posted today, so this result stays on your phone.</span>':''}</p>${pr?'':`<div class="cardpv brd" id="cpv"></div>`}
     <div class="row acts dacts">${pr?'':`<button class="btn share" id="share">${shareIcon}Share your card</button>`}<button class="btn ghost" id="prac">Practice question (no score)</button></div>
-    <p class="note" id="msg" aria-live="polite"></p><div id="shr"></div>${cta('<button class="btn pulse" id="hm">Back to the garage</button>')}</div></div>`;
-  if(!pr){const card={kicker:'Daily Cruise',big:W[0],sub:st?`${st}-day streak`:out==='pulled'?'Too slow on the draw':'Streak starts again tomorrow',file:'daily-'+t,day:t,tone:out==='right'?'win':'tow'};prepCard(card);cardCv.setAttribute('aria-label','Your Daily Cruise share card');
-    const cpv=document.getElementById('cpv');if(online())boardTabs(cpv,[['card','My card'],['today','Everyone today'],['streaks','Streaks']],S.ans);else cpv.appendChild(cardCv);
-    const brag={right:`I nailed today’s Daily Cruise question at Corvette School${st>1?`: ${st}-day streak`:''}. One question, ${DTIME} seconds.`,missed:'I missed today’s Daily Cruise question at Corvette School. Bet you can’t get it.',pulled:'I got pulled over on today’s Daily Cruise at Corvette School. Too slow!'}[out];
+    <p class="note" id="msg" aria-live="polite"></p><div id="shr"></div>${recap}${cta('<button class="btn pulse" id="hm">Pick a road</button>')}</div></div>`;
+  if(!pr){const card={kicker:'Daily Cruise',big:`${sc}/${DQN}`,sub:out==='right'?(st?`Passed · ${st}-day streak`:'Passed today'):out==='pulled'?'Pulled over':'Streak starts again tomorrow',file:'daily-'+t,day:t,tone:out==='right'?'win':'tow'};prepCard(card);cardCv.setAttribute('aria-label','Your Daily Cruise share card');
+    const cpv=document.getElementById('cpv');if(online())boardTabs(cpv,[['card','My card'],['today','Everyone today'],['streaks','Streaks']],[ok]);else cpv.appendChild(cardCv);
+    const brag={right:`I passed today’s Daily Cruise at Corvette School, ${sc} of ${DQN}${st>1?`, ${st}-day streak`:''}. ${DQN} questions, ${DTIME} seconds each.`,missed:`I got ${sc} of ${DQN} on today’s Daily Cruise at Corvette School. Bet you can’t do better.`,pulled:'I got pulled over on today’s Daily Cruise at Corvette School. Too slow!'}[out];
     document.getElementById('share').onclick=()=>shareCard(card,`${brag} ${SITE}`)}
   document.getElementById('prac').onclick=()=>{sfx.rev();startDaily(true)};
   document.getElementById('hm').onclick=()=>{sfx.click();S.daily=null;go('fork')};
@@ -1522,8 +1592,8 @@ async function sb(path,opt={}){if(!SB.url||!SB.key)return null;const c=new Abort
     if(!r.ok)return {err:r.status};const tx=await r.text();return {data:tx?JSON.parse(tx):null}}catch(e){return null}finally{clearTimeout(t)}}
 const DEMO_N=['Gary Whitfield','Linda Ortiz','Ron Takahashi','Sue Kowalski','Dale Brenner','Marge Feeney','Hector Ruiz','Pat Lindqvist','Carol Dunn','Walt Simmons','Ida Moreno','Frank Pellegrini','Joyce Hart','Earl Banks','Nancy Cho','Buck Anders','Rita Vance','Lou Gentry'];
 function demoRows(day){const r=srng(day+'/demo');
-  const rows=DEMO_N.slice(0,10+Math.floor(r()*8)).map(n=>{const a=[r()<.62];return {player:n,answers:a,score:a[0]?1:0,streak:a[0]?1+Math.floor(r()*r()*24):0}});
-  const d=dget();if(d.done===day&&d.run)rows.push({player:S.name,answers:[!!d.run.ans[0]],score:d.run.ans[0]?1:0,streak:d.streak||0,me:1});return rows}
+  const rows=DEMO_N.slice(0,10+Math.floor(r()*8)).map(n=>{const q=[r()<.8,r()<.6,r()<.4],ok=q.filter(Boolean).length>=DNEED;return {player:n,answers:[ok,...q,false],score:q.filter(Boolean).length,streak:ok?1+Math.floor(r()*r()*24):0}});
+  const d=dget();if(d.done===day&&d.run){const q=[0,1,2].map(i=>!!d.run.ans[i]),ok=q.filter(Boolean).length>=DNEED;rows.push({player:S.name,answers:[ok,...q,false],score:q.filter(Boolean).length,streak:d.streak||0,me:1})}return rows}
 let dTodayC=null,dStrC=null;
 async function loadToday(day,force){if(!online())return null;if(!force&&dTodayC&&dTodayC.day===day&&Date.now()-dTodayC.at<6e4)return dTodayC.rows;
   let rows;if(DEMO)rows=demoRows(day);else{const r=await sb(`daily_results?day=eq.${day}&select=player,answers,score,streak&order=created_at.asc&limit=3000`);if(!r||!r.data)return null;rows=r.data}
@@ -1540,13 +1610,13 @@ async function dSubmit(){const d=dget(),p=d.pend;if(!p||DEMO||!SB.url||!SB.key)r
 const pct=(rows,i)=>rows&&rows.length?Math.round(rows.filter(x=>x.answers&&x.answers[i]).length*100/rows.length):null;
 function crowdLine(i){if(!S.daily||S.daily.practice||!dTodayC||dTodayC.day!==S.daily.date)return '';const rows=dTodayC.rows.filter(x=>!x.me);
   if(!rows.length)return `<span class="crowd">You’re one of the first owners out today.</span>`;
-  return `<span class="crowd"><b>${pct(rows,i)}%</b> of ${rows.length} owner${rows.length>1?'s':''} got this one right today.</span>`}
+  return `<span class="crowd"><b>${pct(rows,i+1)}%</b> of ${rows.length} owner${rows.length>1?'s':''} got this one right today.</span>`}
 const sampleNote=()=>DEMO?'<p class="sample">Sample numbers in this preview only.</p>':'';
 function paneToday(rows,mine){if(!rows)return `<p class="pmsg">Couldn’t reach the scoreboard. Your score is saved on this phone.</p>`;
   if(!rows.length)return `<p class="pmsg">Nobody has finished today’s cruise yet. Be the first.</p>`;
   {const n=rows.length,p=pct(rows,0),ok=rows.filter(x=>x.answers&&x.answers[0]).map(x=>short(x.player)),cap=innerWidth<701?(innerHeight<660?6:9):14,m=mine&&mine[0]!=null?(mine[0]?'y':'n'):'';
-   return `<p class="bhead"><b>${n}</b> owner${n>1?'s':''} took today’s question</p><div class="bigpct"><b>${p}%</b><span>got it right${m?` · you <i class="qy ${m}">${m==='y'?'✓ right':'✗ missed'}</i>`:''}</span></div><div class="qb wide"><i style="width:${p}%"></i></div>
-    <p class="passed"><b>Got it right today:</b> ${ok.length?esc(ok.slice(0,cap).join(', '))+(ok.length>cap?` and ${ok.length-cap} more`:''):'nobody yet'}</p>${sampleNote()}`}
+   return `<p class="bhead"><b>${n}</b> owner${n>1?'s':''} took today’s cruise</p><div class="bigpct"><b>${p}%</b><span>passed (${DNEED} of ${DQN})${m?` · you <i class="qy ${m}">${m==='y'?'✓ passed':'✗ missed'}</i>`:''}</span></div><div class="qb wide"><i style="width:${p}%"></i></div>
+    <p class="passed"><b>Passed today:</b> ${ok.length?esc(ok.slice(0,cap).join(', '))+(ok.length>cap?` and ${ok.length-cap} more`:''):'nobody yet'}</p>${sampleNote()}`}
 }
 function paneStreaks(list){if(!list)return `<p class="pmsg">Couldn’t reach the scoreboard. Try again in a bit.</p>`;if(!list.length)return `<p class="pmsg">No streaks yet. Start one today.</p>`;
   const me=pkey(S.name),top=list.slice(0,innerWidth<701?(innerHeight<660?4:5):7),mi=list.findIndex(x=>pkey(x.player)===me);
@@ -1560,15 +1630,15 @@ function boardTabs(el,tabs,mine){const draw=k=>{el.querySelectorAll('.tab').forE
   el.innerHTML=`<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button class="tab" role="tab" data-k="${k}">${l}</button>`).join('')}</div><div class="pane"></div>`;
   el.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{sfx.click();draw(b.dataset.k)});draw(tabs[0][0])}
 function board(){hdr.textContent='Scoreboard';
-  app.innerHTML=`<div class="res"><div class="wrap docked"><h1>The scoreboard</h1><p class="lede">Today’s Daily Cruise and the longest streaks among all owners.</p><div class="brd" id="brd"></div>${cta('<button class="btn pulse" id="hm">Back to the garage</button>')}</div></div>`;
+  app.innerHTML=`<div class="res"><div class="wrap docked"><h1>The scoreboard</h1><p class="lede">Today’s Daily Cruise and the longest streaks among all owners.</p><div class="brd" id="brd"></div>${cta(`<button class="btn pulse" id="hm">${S.bfrom==='home'?'Back to the climb':'Pick a road'}</button>`)}</div></div>`;
   boardTabs(document.getElementById('brd'),[['streaks','Streaks'],['today','Today']],null);
-  document.getElementById('hm').onclick=()=>{sfx.click();go('fork')}}
+  document.getElementById('hm').onclick=()=>{sfx.click();go(S.bfrom==='home'?'home':'fork');S.bfrom=null}}
 
 /* ---------- DAILY CLOCK + PULLED OVER ---------- */
 let dTick=0,dLastSec=-1;
 const dLeft=()=>Math.max(0,(S.dEnd||0)-Date.now());
 function dTop(){const L=Math.ceil(dLeft()/1000),sec=S.locked?(S.dFrozen??L):L,f=sec/DTIME,C=2*Math.PI*30;
-  return `<div class="dtop"><div class="dlab"><small>${S.daily.practice?'Practice question':'Today’s question'}</small><b>${S.daily.practice?'No score':`Streak: ${dStreak()}`}</b>${phoneBtn()}</div>
+  return `<div class="dtop"><div class="dlab"><small>${S.daily.practice?'Practice question':`Question ${S.i+1} of ${DQN} · need ${DNEED}`}</small><b>${S.daily.practice?'No score':`Streak: ${dStreak()}`}</b>${phoneBtn()}</div>
     <div class="dclock ${sec<=5&&!S.locked?'hot':sec<=10&&!S.locked?'warn':''}" id="dclk" role="timer" aria-label="${sec} seconds left"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" class="tr"/><circle cx="36" cy="36" r="30" class="tf" id="dring" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C*(1-f)).toFixed(1)}"/></svg><b id="dsec">${sec}</b><small>sec</small></div></div>`}
 function dClock(){clearInterval(dTick);if(S.view!=='quiz'||!S.daily||S.locked)return;dLastSec=-1;
   const step=()=>{if(S.view!=='quiz'||!S.daily||S.locked){clearInterval(dTick);return}
@@ -1590,12 +1660,12 @@ function phoneBtn(){if(!S.daily||S.locked)return '';const q=S.quiz[S.i];
   return `<button class="phone" id="ph">${phIcon}Phone a friend · 50/50</button>`}
 function phoneFriend(){if(S.locked||S.hide||!phoneFree())return;const q=S.quiz[S.i],ok=correctSet(q),wrong=q.o.map((_,i)=>i).filter(i=>!ok.includes(i));
   S.hide=shuf(wrong).slice(0,Math.ceil(wrong.length/2));store.set('cs-phone',{week:weekOf(today()),day:today()});
-  S.dEnd=Date.now()+DTIME*1000;const d=dget();if(d.run&&d.run.date===S.daily.date){d.run.start=Date.now();d.run.hide=S.hide;store.set('cs-daily',d)}
+  S.dEnd=Date.now()+DTIME*1000;const d=dget();if(d.run&&d.run.date===S.daily.date){d.run.t={...(d.run.t||{}),[S.i]:Date.now()};d.run.hide=S.hide;d.run.hideI=S.i;store.set('cs-daily',d)}
   [0,.5].forEach(a=>{tone(440,.35,{type:'sine',vol:.08,at:a});tone(480,.35,{type:'sine',vol:.08,at:a})});pop('RING RING!','go');quiz()}
 function siren(){for(let i=0;i<6;i++)tone(i%2?960:640,.42,{type:'sawtooth',vol:.07,at:i*.42,to:i%2?640:960});noise(.25,{vol:.12,f:500})}
-function pulledOver(){if(S.locked)return;S.ans[S.i]=false;S.locked=true;S.timedOut=true;S.dFrozen=0;dSaveRun();
+function pulledOver(){if(S.locked)return;S.ans[S.i]=false;S.locked=true;S.timedOut=true;S.dFrozen=0;S.sel=[];S.fbText='Pulled over! Out of time, so that one counts as a miss.';S.streak=0;dSaveRun();{const d=dget();if(d.run&&d.run.date===S.daily.date&&!S.daily.practice){d.run.pulled=true;store.set('cs-daily',d)}}
   siren();if(!RM){const el=document.createElement('div');el.className='cops';el.innerHTML='<i></i><i></i><b>PULLED OVER</b>';document.body.appendChild(el);setTimeout(()=>el.remove(),2600)}
-  setTimeout(()=>{if(S.view==='quiz')go('result')},RM?300:2400)}
+  quiz()}
 
 /* ---------- QUIZ ENGINE ---------- */
 function build(lv){
@@ -1636,7 +1706,7 @@ function startQuiz(lv){S.daily=null;S.lv=lv;store.set('cs-lv',lv);const v=store.
 const VIEWS=()=>({garage,board,fork,signin,keys,welcome,home,quiz,result,trip,drag,preview,mode});
 function render(){clearTimeout(keysT);clearInterval(dTick);const v=S.view,b=document.body.classList;b.toggle('quizzing',v==='quiz');b.toggle('story',['keys','signin','welcome','fork'].includes(v));b.toggle('board-v',v==='board');b.toggle('dragging',v==='drag');b.toggle('home-v',v==='home');b.toggle('gar-v',v==='garage');hb.hidden=!['quiz','result','trip','drag'].includes(v);b.toggle('nav',!hb.hidden);(VIEWS()[v]||home)();b.toggle('docked-page',!!app.querySelector('.dock.cta'));pvPill();saveState()}
 function saveState(){if(window.CSPV)return;if(['signin','keys','welcome','fork','board','garage'].includes(S.view))return;const{saved,...rest}=S;store.set('cs-state',{...rest,view:S.view==='drag'?'result':S.view,busy:false})}
-function resetProgress(all){['cs-state','cs-lv','cs-visited','cs-seen'].concat(all?['cs-name','cs-daily']:[]).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+function resetProgress(all){['cs-state','cs-lv','cs-visited','cs-seen'].concat(all?['cs-name','cs-daily','cs-garage','cs-grad']:[]).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   S={view:all?'signin':'home',lv:'pl',quiz:[],i:0,ans:[],sel:[],locked:false,name:all?'':S.name,drag:null,tows:0,trip:null}}
 function where(sv){if(sv.daily)return sv.view==='quiz'?`You were on question ${sv.i+1} of ${sv.quiz.length} of ${sv.daily.practice?'a practice cruise':'today’s Daily Cruise'}.`:'You just finished a Daily Cruise.';const L=LV[sv.lv];if(sv.view==='quiz')return `You were on question ${sv.i+1} of ${sv.quiz.length} at ${L.the}.`;if(sv.view==='trip'&&sv.trip)return `You were on the road to ${LV[sv.trip.to].the}.`;if(sv.view==='home')return `You were about to pull into ${L.the}.`;return `You were at ${L.the}.`}
 function welcome(){
@@ -1649,30 +1719,77 @@ function welcome(){
   document.getElementById('ws').onclick=()=>{sfx.click();resetProgress(false);render()};
 }
 
-/* ---------- MY GARAGE: build one car per generation (C1 to C8), body, year, paint, wheels. Saved in cs-garage. ---------- */
-const PAINTS=[{k:'polo',name:'Polo White',c:'#efeadb'},{k:'torch',name:'Torch Red',c:'#c8102e'},{k:'tux',name:'Tuxedo Black',c:'#1c1b20'},{k:'maroon',name:'Marlboro Maroon',c:'#64172a'},{k:'nassau',name:'Nassau Blue',c:'#2f5d8c'},
-  {k:'sebring',name:'Sebring Silver',c:'#b9bec4'},{k:'daytona',name:'Daytona Yellow',c:'#f2c21b'},{k:'donny',name:'Donnybrooke Green',c:'#2e5a3c'},{k:'amplify',name:'Amplify Orange',c:'#e0661a'},{k:'rapid',name:'Rapid Blue',c:'#1f86c8'}];
-const GENS={
-  c1:{y:[1953,1962],cv:[1953,1962],cp:[1956,1962],coupe:'Hardtop',conv:'Roadster',def:{body:'conv',paint:'polo',wheel:'ww',year:1953},fact:'1953: only 300 were built, every one Polo White with a red interior.',earn:'bg'},
-  c2:{y:[1963,1967],def:{body:'coupe',paint:'nassau',wheel:'spin',year:1965},fact:'The 1963 coupe’s split rear window lasted just one year.',earn:'cs'},
-  c3:{y:[1968,1982],cv:[1968,1975],def:{body:'coupe',paint:'daytona',wheel:'rally',year:1969},fact:'The longest run of all: 15 model years, 1968 to 1982.',earn:'cc'},
-  c4:{y:[1984,1996],cv:[1986,1996],def:{body:'coupe',paint:'polo',wheel:'dial',year:1986},fact:'There was no 1983 model. The C4 went straight to 1984.',earn:3},
-  c5:{y:[1997,2004],cv:[1998,2004],def:{body:'coupe',paint:'torch',wheel:'thin',year:1999},fact:'All-new LS1 V8 and a stiff hydroformed frame.',earn:7},
-  c6:{y:[2005,2013],def:{body:'coupe',paint:'tux',wheel:'split',year:2008},fact:'Exposed headlights again, for the first time since 1962.',earn:14},
-  c7:{y:[2014,2019],def:{body:'coupe',paint:'sebring',wheel:'five',year:2015},fact:'Brought the Stingray name back in 2014.',earn:'pl'},
-  c8:{y:[2020,2026],def:{body:'coupe',paint:'amplify',wheel:'five',year:2021},fact:'The engine moved behind the driver for the first time.',earn:'lm'}
+/* ---------- MY GARAGE: build one car per generation (C1 to C8): model year, body, trim, paint and wheels, all from the real factory offerings. Saved in cs-garage. ---------- */
+/* paint: [name, hex, first year, last year] per generation, from the factory colour charts (a sample of each era, not every shade) */
+const GP={
+  c1:[['Polo White','#efeadb',1953,1957],['Pennant Blue','#4f6f95',1954,1955],['Sportsman Red','#b3242b',1954,1954],['Gypsy Red','#b8282e',1955,1955],['Harvest Gold','#d9b24a',1955,1955],['Venetian Red','#9c1c22',1956,1957],['Onyx Black','#1a191d',1956,1957],['Cascade Green','#8fb39a',1956,1957],['Aztec Copper','#9c5a32',1956,1957],['Signet Red','#b01c25',1958,1958],['Tuxedo Black','#1a191d',1958,1962],['Snowcrest White','#efeeea',1958,1960],['Roman Red','#b5121b',1959,1962],['Ermine White','#f0ece0',1961,1962],['Honduras Maroon','#5a1a20',1961,1962],['Fawn Beige','#b79a76',1961,1962]],
+  c2:[['Tuxedo Black','#1a191d',1963,1967],['Ermine White','#f0ece0',1963,1967],['Riverside Red','#b5121b',1963,1964],['Silver Blue','#8ea2b7',1963,1964],['Daytona Blue','#2c5a8e',1963,1964],['Saddle Tan','#a67b4f',1963,1964],['Sebring Silver','#a9aeb3',1963,1963],['Nassau Blue','#2f5d8c',1965,1966],['Milano Maroon','#5d1823',1965,1966],['Glen Green','#4a6d56',1965,1965],['Goldwood Yellow','#e0bc3a',1965,1965],['Rally Red','#c1121f',1965,1967],['Mosport Green','#1f4d3a',1966,1966],['Sunfire Yellow','#efc523',1966,1967],['Marina Blue','#3a6fae',1967,1967],['Goodwood Green','#264a36',1967,1967],['Marlboro Maroon','#64172a',1967,1967],['Elkhart Blue','#283c5e',1967,1967]],
+  c3:[['Tuxedo Black','#1a191d',1968,1969],['Polar White','#f0eee6',1968,1968],['Rally Red','#c1121f',1968,1968],['LeMans Blue','#1f3d8a',1968,1969],['Safari Yellow','#e8c22a',1968,1968],['Can-Am White','#f1eee6',1969,1969],['Monza Red','#b3121c',1969,1970],['Daytona Yellow','#f2c21b',1969,1970],['Monaco Orange','#e0661a',1969,1969],['Classic White','#efede4',1970,1976],['Bridgehampton Blue','#284a7a',1970,1972],['Donnybrooke Green','#2e5a3c',1970,1970],['Ontario Orange','#d9641c',1970,1971],['Mille Miglia Red','#b0141c',1971,1975],['War Bonnet Yellow','#e9b821',1971,1972],['Brands Hatch Green','#24493a',1971,1972],['Silver','#b9bec4',1973,1982],['Black','#1a191d',1977,1982],['Red','#b0141c',1976,1982],['White','#efede4',1977,1982],['Dark Blue','#1f2f55',1977,1982],['Yellow','#efc523',1976,1981]],
+  c4:[['Bright Red','#c1121f',1984,1992],['Torch Red','#c8102e',1993,1996],['Black','#1a191d',1984,1996],['Arctic White','#f1f0ec',1984,1996],['Silver','#b9bec4',1984,1990],['Yellow','#f0c51e',1985,1991],['Competition Yellow','#f2c80f',1992,1995],['Polo Green','#1f3d30',1990,1996],['Admiral Blue','#1e2f6e',1992,1996],['Sebring Silver','#a9aeb3',1996,1996]],
+  c5:[['Torch Red','#c8102e',1997,2004],['Black','#1a191d',1997,2004],['Arctic White','#f1f0ec',1997,1999],['Speedway White','#f3f2ee',2000,2004],['Sebring Silver','#a9aeb3',1997,2003],['Nassau Blue','#2a4f86',1997,2002],['Magnetic Red','#7a1520',1999,2003],['Millennium Yellow','#f3c21a',2000,2004],['Quicksilver','#9fa5ab',2001,2004],['Electron Blue','#1f55b0',2002,2004],['LeMans Blue','#1f3d8a',2004,2004]],
+  c6:[['Torch Red','#c8102e',2005,2013],['Black','#1a191d',2005,2013],['Arctic White','#f1f0ec',2005,2013],['Velocity Yellow','#f3c21a',2005,2013],['Machine Silver','#aab0b6',2005,2008],['LeMans Blue','#1f3d8a',2005,2007],['Daytona Sunset Orange','#d4641e',2005,2006],['Atomic Orange','#e26a1c',2007,2008],['Jetstream Blue','#3f6c9e',2008,2009],['Crystal Red','#7a121f',2008,2013],['Cyber Gray','#5b5f66',2008,2013],['Blade Silver','#b1b6bb',2009,2013],['Supersonic Blue','#2263b0',2010,2011],['Inferno Orange','#d65412',2011,2013]],
+  c7:[['Torch Red','#c8102e',2014,2019],['Black','#1a191d',2014,2019],['Arctic White','#f1f0ec',2014,2019],['Blade Silver','#b1b6bb',2014,2019],['Laguna Blue','#1e5a9e',2014,2016],['Lime Rock Green','#4f6b2a',2014,2015],['Velocity Yellow','#f3c21a',2014,2015],['Long Beach Red','#8e1420',2015,2019],['Shark Gray','#5a5e64',2015,2018],['Corvette Racing Yellow','#f2c512',2016,2019],['Admiral Blue','#1e2f6e',2017,2019],['Sebring Orange','#e4661c',2017,2019],['Elkhart Lake Blue','#1f5f8e',2018,2019]],
+  c8:[['Torch Red','#c8102e',2020,2026],['Black','#1a191d',2020,2026],['Arctic White','#f1f0ec',2020,2026],['Rapid Blue','#1f86c8',2020,2026],['Accelerate Yellow','#f2c512',2020,2026],['Amplify Orange','#e0661a',2021,2023],['Sebring Orange','#e4661c',2020,2022],['Elkhart Lake Blue','#1f5f8e',2020,2026],['Hypersonic Gray','#5e6268',2022,2026],['Silver Flare','#b6babf',2020,2026],['Long Beach Red','#8e1420',2020,2026],['Zeus Bronze','#7a5c3e',2020,2021]]
 };
+/* wheels: [kind, first year, last year, only with this trim] */
+const GW={c1:[['ww',1953,1962],['cap',1953,1962]],c2:[['cap',1963,1966],['ww',1963,1966],['spin',1964,1966],['rally',1967,1967]],c3:[['rally',1968,1982],['slot',1976,1982]],
+  c4:[['dial',1984,1987],['saw',1988,1996]],c5:[['five',1997,2004],['thin',2000,2004],['split',2001,2004,'z06']],c6:[['five',2005,2013],['split',2005,2013],['black',2009,2013]],
+  c7:[['five',2014,2019],['split',2014,2019],['black',2015,2019]],c8:[['five',2020,2026],['split',2020,2026],['black',2020,2026]]};
+/* trims: [key, label, first year, last year, coupe only?, only these paints] */
+const GT={c1:[['','Corvette',1953,1962],['fuelie','Fuel Injection',1957,1962]],
+  c2:[['','Sting Ray',1963,1967],['fuelie','Fuel Injection',1963,1965],['bb','Big-block',1965,1967]],
+  c3:[['','Stingray',1968,1982],['bb','Big-block',1968,1974],['zr1','ZR1',1970,1972],['pace','Indy Pace Car',1978,1978,1,['Pace Car Black/Silver']],['ce','Collector Edition',1982,1982,1,['Silver Beige']]],
+  c4:[['','Corvette',1984,1996],['zr1','ZR-1',1990,1995,1],['gs','Grand Sport',1996,1996,0,['Admiral Blue']]],
+  c5:[['','Corvette',1997,2004],['z06','Z06',2001,2004,1]],
+  c6:[['','Corvette',2005,2013],['z06','Z06',2006,2013,1],['gs','Grand Sport',2010,2013],['zr1','ZR1',2009,2013,1]],
+  c7:[['','Stingray',2014,2019],['z06','Z06',2015,2019],['gs','Grand Sport',2017,2019],['zr1','ZR1',2019,2019]],
+  c8:[['','Stingray',2020,2026],['z06','Z06',2023,2026],['eray','E-Ray',2024,2026],['zr1','ZR1',2025,2026]]};
+const XP={'Pace Car Black/Silver':'#1a191d','Silver Beige':'#c9b99c'};
+const GENS={
+  c1:{y:[1953,1962],cp:[1956,1962],coupe:'Hardtop',conv:'Roadster',def:{body:'conv',year:1953,paint:'Polo White',wheel:'ww',trim:''},earn:'bg'},
+  c2:{y:[1963,1967],def:{body:'coupe',year:1965,paint:'Nassau Blue',wheel:'spin',trim:''},earn:'cs'},
+  c3:{y:[1968,1982],cv:[1968,1975],def:{body:'coupe',year:1969,paint:'Daytona Yellow',wheel:'rally',trim:''},earn:'cc'},
+  c4:{y:[1984,1996],cv:[1986,1996],def:{body:'coupe',year:1986,paint:'Bright Red',wheel:'dial',trim:''},earn:3},
+  c5:{y:[1997,2004],cv:[1998,2004],def:{body:'coupe',year:1999,paint:'Torch Red',wheel:'five',trim:''},earn:7},
+  c6:{y:[2005,2013],def:{body:'coupe',year:2008,paint:'Black',wheel:'five',trim:''},earn:14},
+  c7:{y:[2014,2019],def:{body:'coupe',year:2015,paint:'Blade Silver',wheel:'five',trim:''},earn:'pl'},
+  c8:{y:[2020,2026],def:{body:'coupe',year:2021,paint:'Amplify Orange',wheel:'five',trim:''},earn:'lm'}
+};
+/* one fact per car, matched to the generation, year, body and trim you pick */
+function carFact(g,c){const y=c.year,t=c.trim,F={
+  c1:t==='fuelie'?'1957 brought fuel injection: 283 horsepower from 283 cubic inches.':y===1953?'1953: only 300 were built, every one Polo White with a red interior.':y<1956?'1955 brought the first V8 ever offered in a Corvette.':c.body==='coupe'?'The lift-off hardtop became an option in 1956.':y>=1961?'1961 brought the ducktail rear that previewed the Sting Ray.':y>=1958?'1958 brought quad headlights.':'1956 brought roll-up windows and the side coves.',
+  c2:t==='bb'?(y===1967?'The 1967 L88 427 was rated at 430 horsepower, on paper.':'The big-block 396 arrived in 1965; the 427 followed in 1966.'):t==='fuelie'?'The fuel-injected 327 topped out at 375 horsepower in 1965.':y===1963&&c.body==='coupe'?'The 1963 coupe’s split rear window lasted just one year.':y===1965?'1965 brought four-wheel disc brakes.':'1963 brought hidden headlights and independent rear suspension.',
+  c3:t==='zr1'?'The 1970–72 ZR1 was a racing package: only 53 were built.':t==='pace'?'The 1978 Indy 500 Pace Car replica came only in black over silver.':t==='ce'?'The 1982 Collector Edition had the first lifting glass hatch.':t==='bb'?'The 427 big-block ran through 1969; the 454 took over in 1970.':y>=1978?'1978 brought the big fastback rear window for the 25th anniversary.':y>=1974?'By 1974, body-color urethane bumpers had replaced the chrome.':y===1968?'1968: the C3 debuts. The Stingray name returned in 1969.':'The longest run of all: 15 model years, 1968 to 1982.',
+  c4:t==='zr1'?'The ZR-1’s aluminum V8 was designed with Lotus.':t==='gs'?'The 1996 Grand Sport came only in Admiral Blue with a white stripe.':c.body==='conv'?'The C4 brought the convertible back in 1986.':'There was no 1983 model. The C4 went straight to 1984.',
+  c5:t==='z06'?'The C5 Z06 came only as a fixed-roof hardtop.':y>=2000?'Millennium Yellow arrived for the 2000 model year.':'The C5’s LS1 V8 made 345 horsepower.',
+  c6:t==='zr1'?'The 2009 ZR1’s supercharged V8 made 638 horsepower.':t==='z06'?'The 2006 Z06’s 427 made 505 horsepower.':t==='gs'?'The Grand Sport name returned for 2010 with wide Z06-style fenders.':'Exposed headlights again, for the first time since 1962.',
+  c7:t==='zr1'?'The 2019 ZR1 made 755 horsepower.':t==='z06'?'The C7 Z06’s supercharged V8 made 650 horsepower.':t==='gs'?'The 2017 Grand Sport paired the Z06 body with the regular V8.':'Brought the Stingray name back in 2014.',
+  c8:t==='zr1'?'The 2025 ZR1’s twin-turbo V8 makes 1,064 horsepower.':t==='eray'?'The E-Ray is the first all-wheel-drive Corvette, and a hybrid.':t==='z06'?'The C8 Z06’s flat-plane V8 revs to 8,600 rpm.':'The engine moved behind the driver for the first time.'};return F[g]}
 const GK=Object.keys(GENS);
 const gget=()=>store.get('cs-garage',{});
-const gcar=g=>{const G=GENS[g],c={...G.def,...((gget().cars||{})[g]||{})};if(!PAINTS.some(p=>p.k===c.paint))c.paint=G.def.paint;if(!WHEELS.some(w=>w.k===c.wheel))c.wheel=G.def.wheel;c.year=Math.min(Math.max(c.year,yr(g,c.body)[0]),yr(g,c.body)[1]);return c};
-const yr=(g,b)=>{const G=GENS[g];return (b==='conv'?G.cv:G.cp)||G.y};
+const yr=(g,b)=>{const G=GENS[g];return (b==='conv'?G.cv:b==='coupe'?G.cp:null)||G.y};
+const inY=(r,y)=>y>=r[2]&&y<=r[3];
+const trimsFor=(g,y,b)=>GT[g].filter(t=>inY(t,y)&&!(t[4]&&b==='conv'));
+const trimOf=(g,k)=>GT[g].find(t=>t[0]===k)||GT[g][0];
+function paintsFor(g,c){const t=trimOf(g,c.trim);if(t[5])return t[5].map(n=>[n,XP[n]||(GP[g].find(p=>p[0]===n)||[])[1]||'#888',c.year,c.year]);const all=GP[g].filter(p=>inY(p,c.year)),top=all.slice(0,10),mine=all.find(p=>p[0]===c.paint);if(mine&&!top.includes(mine))top[9]=mine;return top}
+const wheelsFor=(g,c)=>GW[g].filter(w=>inY(w,c.year)&&(!w[3]||w[3]===c.trim)).map(w=>w[0]);
+/* make a car legal for its year: returns [car, list of what changed] */
+function fixCar(g,c){const ch=[],G=GENS[g];c={...c};
+  const [a,b]=yr(g,c.body);if(c.year<a||c.year>b){const [ya,yb]=G.y;if(c.year<ya||c.year>yb)c.year=Math.min(Math.max(c.year,ya),yb);if(c.year<yr(g,c.body)[0]||c.year>yr(g,c.body)[1]){const ob=c.body;c.body=c.body==='conv'?'coupe':'conv';if(c.year<yr(g,c.body)[0]||c.year>yr(g,c.body)[1])c.body=ob;else ch.push(`${bodyName(g,ob)} wasn’t offered in ${c.year}`)}}
+  if(!trimsFor(g,c.year,c.body).some(t=>t[0]===c.trim)){if(c.trim)ch.push(`${trimOf(g,c.trim)[1]} wasn’t offered on a ${c.year} ${bodyName(g,c.body).toLowerCase()}`);c.trim=''}
+  const ps=paintsFor(g,c);if(!ps.some(p=>p[0]===c.paint)){if(c.paint)ch.push(`${c.paint} wasn’t on the ${c.year} color chart`);c.paint=ps[0][0]}
+  const ws=wheelsFor(g,c);if(!ws.includes(c.wheel)){if(c.wheel)ch.push(`${wheelOf(c.wheel).name} wheels weren’t offered`);c.wheel=ws[0]}
+  return [c,ch]}
+const gcar=g=>fixCar(g,{...GENS[g].def,...((gget().cars||{})[g]||{})})[0];
 const gsel=()=>GENS[gget().sel]?gget().sel:'c7';
 function gsave(g,c){const d=gget();d.cars={...(d.cars||{}),[g]:c};d.sel=g;store.set('cs-garage',d)}
 const bodyName=(g,b)=>GENS[g][b]||(b==='conv'?'Convertible':'Coupe');
-const paintOf=k=>(PAINTS.find(p=>p.k===k)||PAINTS[1]);
+const paintHex=(g,c)=>{const p=paintsFor(g,c).find(p=>p[0]===c.paint);return p?p[1]:'#c8102e'};
 const wheelOf=k=>(WHEELS.find(w=>w.k===k)||WHEELS[0]);
-const carName=(g,c)=>`${c.year} Corvette ${g.toUpperCase()} ${bodyName(g,c.body)}`;
-function carSvg(g,c,cls=''){const p=paintOf(c.paint);return `<svg class="gcar ${cls}" viewBox="-8 2 216 64" aria-hidden="true">${car(0,0,1,p.c,{era:g,body:c.body,wheel:c.wheel,split:g==='c2'&&c.body==='coupe'&&c.year===1963})}</svg>`}
+const tLabel=(g,k,y)=>!k&&g==='c3'&&(y===1968||y>1976)?'Corvette':trimOf(g,k)[1];/* the Stingray name ran 1969-76 on the C3 */
+const carName=(g,c)=>{const t=tLabel(g,c.trim,c.year);return `${c.year} ${t==='Corvette'?'Corvette':'Corvette '+t} ${bodyName(g,c.body)}`};
+const carOpts=(g,c)=>({era:g,body:c.body,wheel:c.wheel,year:c.year,pkg:c.trim||undefined});
+function carSvg(g,c,cls=''){return `<svg class="gcar ${cls}" viewBox="-8 2 216 64" aria-hidden="true">${car(0,0,1,paintHex(g,c),carOpts(g,c))}</svg>`}
 /* badges: pass a level, or reach a Daily Cruise streak */
 function garWin(lv){const d=gget();if((d.won||{})[lv])return false;d.won={...(d.won||{}),[lv]:1};store.set('cs-garage',d);return true}
 const bestStreak=()=>{const d=dget();return Math.max(d.best||0,d.streak||0,dStreak())};
@@ -1681,34 +1798,35 @@ const earnHow=g=>{const e=GENS[g].earn;return typeof e==='number'?`a ${e}-day Da
 const badgeFor=lv=>GK.find(g=>GENS[g].earn===lv);
 function garage(){
   hdr.textContent='My garage';let g=gsel(),c=gcar(g),tab=S.gtab||'model';
-  const plaque=()=>earned(g)?`<span class="gplq on">★ Badge earned</span>`:`<span class="gplq">Badge: earn it by ${esc(earnHow(g))}</span>`;
+  const plaque=()=>earned(g)?`<span class="gplq on">★ ${g.toUpperCase()} badge earned</span>`:`<span class="gplq">${g.toUpperCase()} badge: earn it by ${esc(earnHow(g))}</span>`;
   const bays=()=>GK.map(k=>`<button class="gbay${k===g?' on':''}${earned(k)?' won':''}" data-g="${k}" aria-pressed="${k===g}" aria-label="${k.toUpperCase()}${earned(k)?', badge earned':''}">${k.toUpperCase()}</button>`).join('');
   const panel=()=>{
-    if(tab==='paint')return `<div class="gsw" role="radiogroup" aria-label="Paint">${PAINTS.map(p=>`<button class="gpaint${p.k===c.paint?' on':''}" role="radio" aria-checked="${p.k===c.paint}" data-p="${p.k}" style="--pc:${p.c}" aria-label="${p.name}"></button>`).join('')}</div><p class="gnm">${esc(paintOf(c.paint).name)}</p>`;
-    if(tab==='wheels')return `<div class="gwh" role="radiogroup" aria-label="Wheels">${WHEELS.map(w=>`<button class="gwheel${w.k===c.wheel?' on':''}" role="radio" aria-checked="${w.k===c.wheel}" data-w="${w.k}" aria-label="${w.name}"><svg viewBox="27.8 11.8 28.4 28.4" aria-hidden="true">${wheel(42,w.k,26)}</svg></button>`).join('')}</div><p class="gnm">${esc(wheelOf(c.wheel).name)}</p>`;
-    const [a,b]=yr(g,c.body);
-    return `<div class="gbody" role="radiogroup" aria-label="Body">${['coupe','conv'].map(b=>`<button class="gtog${c.body===b?' on':''}" role="radio" aria-checked="${c.body===b}" data-b="${b}">${bodyName(g,b)}</button>`).join('')}</div>
-      <div class="gyr"><button class="gstep" id="ym" aria-label="Earlier year"${c.year<=a?' disabled':''}>−</button><b id="yv">${c.year}</b><button class="gstep" id="yp" aria-label="Later year"${c.year>=b?' disabled':''}>+</button></div>
-      <p class="gfact">${esc(GENS[g].fact)}</p>`};
+    if(tab==='paint'){const ps=paintsFor(g,c);return `<div class="gchips gpaints${ps.length>8?' many':''}" role="radiogroup" aria-label="Paint for ${c.year}">${ps.map(p=>`<button class="gchip${p[0]===c.paint?' on':''}" role="radio" aria-checked="${p[0]===c.paint}" data-p="${esc(p[0])}"><i style="--pc:${p[1]}"></i><span>${esc(p[0])}</span></button>`).join('')}</div>`}
+    if(tab==='wheels')return `<div class="gchips gwheels" role="radiogroup" aria-label="Wheels for ${c.year}">${wheelsFor(g,c).map(k=>`<button class="gchip${k===c.wheel?' on':''}" role="radio" aria-checked="${k===c.wheel}" data-w="${k}"><svg viewBox="27.8 11.8 28.4 28.4" aria-hidden="true">${wheel(42,k,26)}</svg><span>${esc(wheelOf(k).name)}</span></button>`).join('')}</div>`;
+    const [a,b]=GENS[g].y,ts=trimsFor(g,c.year,c.body);
+    return `<div class="gyr"><button class="gstep" id="ym" aria-label="Earlier year"${c.year<=a?' disabled':''}>−</button><b id="yv">${c.year}</b><button class="gstep" id="yp" aria-label="Later year"${c.year>=b?' disabled':''}>+</button></div>
+      <div class="gbody" role="radiogroup" aria-label="Body">${['coupe','conv'].map(bd=>{const [x,z]=yr(g,bd),off=c.year<x||c.year>z;return `<button class="gtog${c.body===bd?' on':''}" role="radio" aria-checked="${c.body===bd}" data-b="${bd}"${off?' disabled':''}>${bodyName(g,bd)}</button>`}).join('')}</div>
+      <div class="gtrims" role="radiogroup" aria-label="Model">${ts.map(t=>`<button class="gtrim${t[0]===c.trim?' on':''}" role="radio" aria-checked="${t[0]===c.trim}" data-t="${t[0]}">${esc(tLabel(g,t[0],c.year))}</button>`).join('')}</div>`};
   app.innerHTML=`<div class="garpg"><div class="gstage"><svg class="gbg" viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${garageBg()}</svg>
-      <div class="gname" id="gn">${esc(carName(g,c))}</div><div class="gcarw" id="gc">${carSvg(g,c,'drive')}</div><div class="gplqw" id="gq">${plaque()}</div></div>
+      <div class="gname" id="gn">${esc(carName(g,c))}</div><div class="gcarw" id="gc">${carSvg(g,c,'drive')}</div><div class="gtoast" id="gt" aria-live="polite"></div><div class="gplqw"><p class="gfact" id="gf">${esc(carFact(g,c))}</p><span id="gq">${plaque()}</span></div></div>
     <div class="gctl"><div class="gbays" id="gb" role="group" aria-label="Generation">${bays()}</div>
-      <div class="tabs gtabs" role="tablist">${[['model','Body & year'],['paint','Paint'],['wheels','Wheels']].map(([k,l])=>`<button class="tab${k===tab?' on':''}" role="tab" aria-selected="${k===tab}" data-t="${k}">${l}</button>`).join('')}</div>
+      <div class="tabs gtabs" role="tablist">${[['model','Model'],['paint','Paint'],['wheels','Wheels']].map(([k,l])=>`<button class="tab${k===tab?' on':''}" role="tab" aria-selected="${k===tab}" data-t="${k}">${l}</button>`).join('')}</div>
       <div class="gpanel" id="gp">${panel()}</div><p class="note gmsg" id="msg" aria-live="polite"></p></div>
     <div id="shr" class="gshr"></div>
     ${cta(`<button class="btn ghost" id="gx">Back to the road</button><button class="btn pulse" id="gs">${shareIcon}Show it off</button>`,'','two')}</div>`;
   const $=id=>document.getElementById(id);
-  const redraw=(anim)=>{garCard(g,c);$('gn').textContent=carName(g,c);$('gc').innerHTML=carSvg(g,c,anim||'');$('gq').innerHTML=plaque();$('gp').innerHTML=panel();bind()};
-  const set=(k,v,anim)=>{c={...c,[k]:v};const [a,b]=yr(g,c.body);c.year=Math.min(Math.max(c.year,a),b);gsave(g,c);redraw(anim)};
+  let tT=0;const toast=m=>{const el=$('gt');if(!el)return;el.textContent=m;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),3600)};
+  const redraw=(anim)=>{garCard(g,c);$('gn').textContent=carName(g,c);$('gc').innerHTML=carSvg(g,c,anim||'');$('gf').textContent=carFact(g,c);$('gp').innerHTML=panel();bind()};
+  const set=(k,v,anim)=>{const [nc,ch]=fixCar(g,{...c,[k]:v});c=nc;gsave(g,c);redraw(anim);if(ch.length)toast(ch[0]+', so we changed it.')};
   const bind=()=>{
-    app.querySelectorAll('.gpaint').forEach(b=>b.onclick=()=>{if(b.dataset.p===c.paint)return;sfx.flash();set('paint',b.dataset.p,'spray')});
-    app.querySelectorAll('.gwheel').forEach(b=>b.onclick=()=>{if(b.dataset.w===c.wheel)return;sfx.click();set('wheel',b.dataset.w,'bob')});
+    app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(b.dataset.p===c.paint)return;sfx.flash();set('paint',b.dataset.p,'spray')});
+    app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{if(b.dataset.w===c.wheel)return;sfx.click();set('wheel',b.dataset.w,'bob')});
     app.querySelectorAll('.gtog').forEach(b=>b.onclick=()=>{if(b.dataset.b===c.body)return;sfx.blip();set('body',b.dataset.b,'bob')});
-    const step=n=>{const [a,b]=yr(g,c.body),y=Math.min(Math.max(c.year+n,a),b);if(y===c.year)return;sfx.tick();c={...c,year:y};gsave(g,c);$('gn').textContent=carName(g,c);$('yv').textContent=y;$('ym').disabled=y<=a;$('yp').disabled=y>=b;
-      if(g==='c2'&&c.body==='coupe'&&(y===1963||y===1964))$('gc').innerHTML=carSvg(g,c)};
+    app.querySelectorAll('.gtrim').forEach(b=>b.onclick=()=>{if(b.dataset.t===c.trim)return;sfx.rev();set('trim',b.dataset.t,'bob')});
+    const step=n=>{const [a,b]=GENS[g].y,y=Math.min(Math.max(c.year+n,a),b);if(y===c.year)return;sfx.tick();set('year',y,'')};
     if($('ym')){$('ym').onclick=()=>step(-1);$('yp').onclick=()=>step(1)}
   };bind();
-  $('gb').querySelectorAll('.gbay').forEach(b=>b.onclick=()=>{if(b.dataset.g===g)return;sfx.rev();g=b.dataset.g;c=gcar(g);const d=gget();d.sel=g;store.set('cs-garage',d);garage()});
+  $('gb').querySelectorAll('.gbay').forEach(b=>b.onclick=()=>{if(b.dataset.g===g)return;sfx.rev();const d=gget();d.sel=b.dataset.g;store.set('cs-garage',d);garage()});
   app.querySelectorAll('.gtabs .tab').forEach(b=>b.onclick=()=>{if(b.dataset.t===tab)return;sfx.click();tab=S.gtab=b.dataset.t;app.querySelectorAll('.gtabs .tab').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});$('gp').innerHTML=panel();bind()});
   $('gx').onclick=()=>{sfx.click();go(S.gfrom||'fork')};
   $('gs').onclick=()=>shareCard(cardInfo,`Check out my ${carName(g,c)} in the Corvette School garage. Build yours: ${SITE}`);garCard(g,c);
@@ -1723,7 +1841,7 @@ function garageBg(){let tiles='';for(let i=0;i<20;i++)tiles+=`<rect x="${i*20}" 
   <path d="M200 0 V18" stroke="${INK}" stroke-width="2"/><path d="M186 18 H214 L208 26 H192Z" fill="#2b2a30" stroke="${INK}" stroke-width="2"/><ellipse class="tw" cx="200" cy="70" rx="200" ry="90" fill="url(#gglow)"/>
 `}
 let cardInfo=null;
-function garCard(g,c){const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 2 216 64" width="864" height="256">${car(0,0,1,paintOf(c.paint).c,{era:g,body:c.body,wheel:c.wheel,split:g==='c2'&&c.body==='coupe'&&c.year===1963})}</svg>`;
+function garCard(g,c){const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 2 216 64" width="864" height="256">${car(0,0,1,paintHex(g,c),carOpts(g,c))}</svg>`;
   const img=new Image(),info=cardInfo={kicker:'My garage',big:'',sub:carName(g,c),file:'garage-'+g,img};prepCard(info);img.onload=()=>{if(cardInfo===info)prepCard(info)};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 
 /* ---------- THE FORK: daily cruise or the certification climb ---------- */
@@ -1737,14 +1855,14 @@ function fork(){
     <h1>Where to, ${esc(first()||'driver')}?</h1><p class="lede">The engine’s warm. Two roads out of the lot.</p>
     <div class="forks">
       <button class="road r-day ${done?'done':''}" id="fd"><span class="rk">Daily streak game · new every day</span><span class="rt"><i class="ric flame">${flameIcon}<b>${st}</b></i>Today’s Cruise</span>
-        <span class="rb">${done?`Done today: ${{right:'nailed it',missed:'missed it',pulled:'pulled over'}[d.out]||'played'}. Come back tomorrow for a new question.`:prog?'Finish today’s question.':`One question a day, ${DTIME} seconds on the clock. Get it right to grow your streak.`}
+        <span class="rb">${done?`Done today: ${{right:'nailed it',missed:'missed it',pulled:'pulled over'}[d.out]||'played'}. Come back tomorrow for new questions.`:prog?'Finish today’s cruise.':`${DQN} questions a day, ${DTIME} seconds on the clock. Get it right to grow your streak.`}
         <b class="stk">${st?`Your streak: ${st} day${st>1?'s':''}`:'Your streak: 0. Start one today!'}</b></span>
         <span class="rgo">${done?'See my score':prog?'Finish the cruise':'Take today’s cruise'}</span></button>
       <button class="road r-cert" id="fc"><span class="rk">Certificate program · 5 levels</span><span class="rt"><i class="ric dip"><span>DIPLOMA</span><em></em></i>Get certified</span>
         <span class="rb">Pass 5 levels, Parking Lot to Le Mans, and earn a diploma that proves you’re the coolest: <b>Fiberglass Fanatic, First Class</b>.</span>
         <span class="rgo">${cont?`Back to ${esc(LV[cont].the)}`:'Earn my diploma'}</span></button>
     </div><div class="fsb frow"><button class="garbtn" id="fgar">${carSvg(gsel(),gcar(gsel()),'mini')}<span>My garage</span></button>${online()?'<button class="linkish" id="fsb">Leaderboard</button>':''}</div></div></div>`;
-  dSubmit();const sbl=document.getElementById('fsb');if(sbl)sbl.onclick=()=>{sfx.click();go('board')};
+  dSubmit();const sbl=document.getElementById('fsb');if(sbl)sbl.onclick=()=>{sfx.click();S.bfrom='fork';go('board')};
   document.getElementById('fgar').onclick=()=>{sfx.rev();S.gfrom='fork';go('garage')};
   document.getElementById('fd').onclick=()=>{if(done){sfx.click();showDaily()}else{sfx.rev();startDaily(false)}};
   document.getElementById('fc').onclick=()=>{sfx.rev();if(!MODES[store.get('cs-mode','')]){S.modeFrom='setup';go('mode')}else go('home')};
@@ -1762,11 +1880,12 @@ function signin(){
       <input type="text" id="sn" maxlength="28" autocomplete="name" placeholder="First and last name" value="${esc(S.name||'')}"></div>
       <p class="note" id="se" aria-live="polite"></p>
       <button class="btn pulse" type="submit">Sign the title</button>
+      <p class="what">A 5-level Corvette trivia game, plus three questions a day and your own garage.</p>
     </form></div>`;
   const f=document.getElementById('sf'),n=document.getElementById('sn');
   setTimeout(()=>n.focus({preventScroll:true}),300);
   f.onsubmit=e=>{e.preventDefault();const v=n.value.trim().replace(/\s+/g,' ');if(!v){document.getElementById('se').textContent='The title needs a name. Sign on the line.';n.focus();sfx.wrong();return}
-    S.name=v;store.set('cs-name',v);sfx.click();n.blur();go('keys')};
+    const ren=S.renaming;S.renaming=null;S.name=v;store.set('cs-name',v);sfx.click();n.blur();go(ren||'keys')};
 }
 function keys(){
   hdr.textContent='Your new car';
@@ -1781,10 +1900,11 @@ function keys(){
       <div class="plate"><small>★ CORVETTE OWNER ★</small><b>${esc(nm)}</b><em>America’s Sports Car</em></div>
       <p class="k5">Congratulations. You just bought your first Corvette.</p>
       <button class="btn pulse k6" id="kgo">Grab the keys</button>
-    </div></div>`;
+    </div><button class="kskip" id="ksk">Skip intro ›</button></div>`;
   const done=()=>{clearTimeout(keysT);go('fork')};
   const el=document.getElementById('kr');
   document.getElementById('kgo').onclick=e=>{e.stopPropagation();sfx.rev();done()};
+  document.getElementById('ksk').onclick=e=>{e.stopPropagation();sfx.click();done()};
   if(RM)return;
   [2.0,2.7,3.4,4.0,4.15,4.3].forEach(t=>setTimeout(()=>{if(S.view==='keys'){flash('#ffffffaa');sfx.flash()}},t*1000));
   setTimeout(()=>{if(S.view!=='keys')return;burst(innerWidth/2,innerHeight*.45,90,FXC.pl,13);fireworks(FXC.pl,6);sfx.stamp();sfx.shift();sfx.horn(1.6)},4000);
@@ -1792,16 +1912,16 @@ function keys(){
 }
 
 function home(){
-  S.daily=null;hdr.textContent='How to play';
-  const saved=store.get('cs-lv','pl'),cont=LV[saved]&&saved!=='pl'?saved:null,at=cont||'pl';
-  const ai=ORDER.indexOf(at),been=store.get('cs-visited',{}),svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  S.daily=null;hdr.textContent='Your climb';
+  const saved=store.get('cs-lv','pl'),grad=!!store.get('cs-grad','')&&saved==='lm',cont=!grad&&LV[saved]&&saved!=='pl'?saved:null,at=cont||'pl';
+  const ai=grad?5:ORDER.indexOf(at),been=store.get('cs-visited',{}),svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const ST={done:['Passed',svg('<path d="M4.5 12.5 10 18 19.5 6.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')],
     here:[been[at]?'You’re here':'Start here',svg('<path fill-rule="evenodd" d="M12 1.5a7.5 7.5 0 0 0-7.5 7.5c0 5.4 7.5 13.5 7.5 13.5S19.5 14.4 19.5 9A7.5 7.5 0 0 0 12 1.5zm0 4.6a2.9 2.9 0 1 1 0 5.8 2.9 2.9 0 0 1 0-5.8z" fill="currentColor"/>')],
     lock:['Locked',svg('<path d="M7.5 10.5V7.4a4.5 4.5 0 0 1 9 0v3.1" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M4.5 10.5h15v11h-15z" fill="currentColor"/>')]};
   const rungs=ORDER.map((k,i)=>{const st=i<ai?'done':i===ai?'here':'lock';return `<li class="rung r${i+1} ${st}"><i class="st">${ST[st][1]}</i><b>${i+1} · ${LV[k].name}</b><em>${ST[st][0]}</em><span>${['Basics, behind the hardware store.','Models, specs and design.','Owner culture and fun.','History, at the museum.','The final exam, under the lights.'][i]}</span></li>`}).join('');
   app.innerHTML=mini(sPL())+`<div class="wrap docked home-wrap"><div class="home">
-    <div><h1>Welcome to the club${S.name?', '+esc(first()):''}.</h1>${dailyCard()}
-    <p class="lede">You’re five stops from Le Mans. Here’s how the climb works.</p>
+    <div><h1>${grad?`Graduate${S.name?', '+esc(first()):''}!`:`Welcome to the club${S.name?', '+esc(first()):''}.`}</h1>${dailyCard()}
+    <p class="lede">${grad?'You passed all five levels and earned your diploma: <b>Fiberglass Fanatic, First Class</b>. Take a victory lap any time.':'You’re five stops from Le Mans. Here’s how the climb works.'}</p>
     <ol class="howto">
       <li><b>1</b><span><strong>Start in the Parking Lot.</strong> Each level is ${total('pl')} questions. Get ${LV.pl.need} right to move up.</span></li>
       <li><b>2</b><span><strong>Collect a certificate</strong> in your name at every level.</span></li>
@@ -1815,14 +1935,20 @@ function home(){
       <li><b>Extras</b><span>One air freshener, one microfiber towel, one big grin</span></li>
       <li><b>Report to</b><span>${esc(LV.pl.venue)}</span></li>
     </ul></div></div>
-    <ol class="ladder" aria-label="Your climb">${rungs}</ol>
-    ${S.name?`<p class="note">Playing as <b>${esc(S.name)}</b> in <b class="mchip" style="--mc:${MODES[modeKey()].col}">${MODES[modeKey()].name} mode</b> <button class="linkish" id="mch">Change mode</button> · <button class="linkish" id="hgar">My garage</button> · <button class="linkish" id="chg">Not you? Change name</button>${cont?` · <button class="linkish" id="go">Start over in the Parking Lot</button>`:''}</p>`:''}
+    <ol class="ladder" aria-label="Your climb">${rungs}</ol><p class="lmsg" id="lmsg" aria-live="polite"></p>
+    ${S.name?`<p class="note">Playing as <b>${esc(S.name)}</b> in <b class="mchip" style="--mc:${MODES[modeKey()].col}">${MODES[modeKey()].name} mode</b> <button class="linkish" id="mch">Change mode</button> · <button class="linkish" id="hgar">My garage</button> · ${online()?'<button class="linkish" id="hlb">Leaderboard</button> · ':''}<button class="linkish" id="chg">Change name</button>${cont?` · <button class="linkish" id="go">Start over</button>`:''}</p>`:''}
     <p class="reset"><button class="linkish" id="rst">Clear my progress</button></p>
-    ${cta(cont?`<button class="btn pulse" id="cont">Back to ${esc(LV[cont].the)}</button>`:`<button class="btn pulse" id="go">Pull into the Parking Lot</button>`)}</div>`;
+    ${cta(cont?`<button class="btn pulse" id="cont">Back to ${esc(LV[cont].the)}</button>`:grad?`<button class="btn pulse" id="go">Victory lap from the Parking Lot</button>`:`<button class="btn pulse" id="go">Pull into the Parking Lot</button>`)}</div>`;
+  {const hl=document.getElementById('hlb');if(hl)hl.onclick=()=>{sfx.click();S.bfrom='home';go('board')}}
+  if(S.lap){S.lap=false;setTimeout(()=>{if(S.view==='home'){fireworks(FXC.lm,5);pop('VICTORY LAP!','hot')}},300)}
+  app.querySelectorAll('.rung').forEach((r,i)=>{r.tabIndex=0;r.setAttribute('role','button');r.onclick=r.onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;const k=ORDER[i],m=document.getElementById('lmsg');
+    if(i===ai){sfx.rev();S.tows=0;startQuiz(k);return}sfx.click();
+    m.textContent=i<ai?`${LV[k].name}: passed. ${grad?'You graduated, so every level is done.':'Keep climbing.'}`:`${LV[k].name} is locked. Pass ${LV[ORDER[i-1]].the} to unlock it.`;
+    m.classList.remove('on');void m.offsetWidth;m.classList.add('on')}});
   const g=document.getElementById('go');if(g)g.onclick=()=>{sfx.rev();S.tows=0;startQuiz('pl')};
   document.getElementById('dly').onclick=()=>{const t=today(),d=dget();if(d.done===t){sfx.click();showDaily()}else{sfx.rev();startDaily(false)}};
   const c=document.getElementById('cont');if(c)c.onclick=()=>{sfx.rev();startQuiz(cont)};
-  const ch=document.getElementById('chg');if(ch)ch.onclick=()=>{sfx.click();go('signin')};
+  const ch=document.getElementById('chg');if(ch)ch.onclick=()=>{sfx.click();S.renaming='home';go('signin')};
   const mch=document.getElementById('mch');if(mch)mch.onclick=()=>{sfx.click();S.modeFrom='home';go('mode')};
   {const hg=document.getElementById('hgar');if(hg)hg.onclick=()=>{sfx.rev();S.gfrom='home';go('garage')}}const rs=document.getElementById('rst');if(rs)rs.onclick=()=>{if(rs.dataset.arm){resetProgress(true);render();return}rs.dataset.arm=1;rs.textContent='Tap again to erase your name and all progress';setTimeout(()=>{if(document.body.contains(rs)){delete rs.dataset.arm;rs.textContent='Clear my progress'}},5000)};
 }
@@ -1890,7 +2016,7 @@ function lock(){
 }
 function next(){
   if(S.busy)return;S.busy=true;sfx.click();
-  const adv=()=>{S.busy=false;if(S.i+1<S.quiz.length){S.i++;S.sel=[];S.locked=false;S.fbText='';S.enter=true;quiz()}else go('result')};
+  const adv=()=>{S.busy=false;if(S.i+1<S.quiz.length){S.i++;S.sel=[];S.locked=false;S.fbText='';S.enter=true;if(S.daily){S.hide=null;S.dFrozen=null;S.dEnd=Date.now()+DTIME*1000;if(!S.daily.practice){const d=dget();if(d.run&&d.run.date===S.daily.date){d.run.t={...(d.run.t||{}),[S.i]:Date.now()};store.set('cs-daily',d)}}}quiz()}else go('result')};
   const c=app.querySelector('.card');if(c&&!RM){c.classList.add('out');setTimeout(adv,220)}else adv();
 }
 
@@ -1901,18 +2027,18 @@ const shareIcon=`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d=
 function result(){
   if(S.daily)return dailyResult();
   const L=LV[S.lv],N=S.quiz.length,s=score(),pass=s>=L.need;
-  const recap=`<details><summary>Review your answers</summary><ul class="recap">${S.quiz.map((q,i)=>`<li><span class="${S.ans[i]==null?'s':S.ans[i]?'y':'n'}">${S.ans[i]==null?'–':S.ans[i]?'✓':'✗'}</span><span>${esc(q.q)}</span></li>`).join('')}</ul></details>`;
+  const recap=`<details><summary>Review your answers</summary><ul class="recap">${S.quiz.map((q,i)=>S.ans[i]==null?'':`<li><span class="${S.ans[i]?'y':'n'}">${S.ans[i]?'✓':'✗'}</span><div><b>${esc(q.q)}</b><em>Answer: ${esc(correctSet(q).map(k=>q.o[k]).join(', '))}</em><small>${esc(q.w)}</small></div></li>`).join('')}</ul></details>`;
   if(pass)return passed(L,s,N,recap);
   if(S.lv==='pl'){
     hdr.textContent='Drag strip';
-    app.innerHTML=`<div class="res">`+mini(sPL())+`<div class="wrap docked"><div class="scorerow"><div class="big" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><div class="stamp big">DRAG<br>STRIP</div></div><h2>Report to the drag strip.</h2>
+    app.innerHTML=`<div class="res">`+mini(sPL())+`<div class="wrap docked"><div class="scorerow"><div class="big" id="sc" data-final="${s}/${N}" data-rest="/${N}">${s}/${N}</div><div class="stamp big">DRAG<br>STRIP</div></div><h2>Report to the drag strip.</h2>
       <p class="lede">You needed ${L.need}. There’s no lot lower than Lot C, so the club says prove it at the strip: get 3 good launches out of 6 and you can retake the Parking Lot.</p>
       ${recap}${cta('<button class="btn pulse" id="bp">Head to the strip</button>')}</div></div>`;
     document.getElementById('bp').onclick=()=>{sfx.rev();S.drag={n:0,good:0,log:[]};go('drag')};afterScore(false);return;
   }
   const to=DOWN[S.lv],T2=LV[to];
-  hdr.textContent='Towed';
-  app.innerHTML=`<div class="res"><div class="wrap docked"><div class="scorerow"><div class="big" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><div class="stamp big">TOWED</div><button class="btn share sm" id="share">${shareIcon}Share</button></div>
+  hdr.textContent='Towed';store.set('cs-lv',to);
+  app.innerHTML=`<div class="res"><div class="wrap docked"><div class="scorerow"><div class="big" id="sc" data-final="${s}/${N}" data-rest="/${N}">${s}/${N}</div><div class="stamp big">TOWED</div><button class="btn share sm" id="share">${shareIcon}Share</button></div>
     <h2>You’re being towed back to ${esc(T2.the)}.</h2>
     <p class="lede">You needed ${L.need}. Your Corvette is on the hook and headed back to ${esc(T2.venue)}.</p>
     <p class="note" id="msg" aria-live="polite"></p><div id="shr"></div>${ticket(S.lv,to,false)}${recap}${cta(`<button class="btn pulse" id="tw">${towIcon}Ride in the tow truck</button>`)}</div></div>`;
@@ -1922,7 +2048,7 @@ function result(){
 }
 
 function passed(L,s,N,recap){
-  const top=S.lv==='lm',to=UP[S.lv];
+  const top=S.lv==='lm',to=UP[S.lv];if(top)store.set('cs-grad',today());else store.set('cs-lv',to);
   hdr.textContent=top?'Graduated':`${L.name} passed`;
   const head=top?'Checkered flag! You graduated.':`You passed ${L.the}!`;
   const shareRow=`<div class="row acts"><button class="btn share" id="share">${shareIcon}Share your card</button><button class="btn alt" id="save">Save certificate</button></div><p class="note" id="msg" aria-live="polite"></p><div id="shr"></div>`;
@@ -1931,7 +2057,7 @@ function passed(L,s,N,recap){
   const bar=top?cta(`<button class="btn pulse" id="again2">Take a victory lap</button>`)
     :cta(`<span class="cta-l">Next stop: ${esc(LV[to].venue)}</span><button class="btn pulse" id="drive">${keyIcon}Hit the road</button>`);
   const nb=badgeFor(S.lv);if(nb&&!window.CSPV&&garWin(S.lv))setTimeout(()=>{if(S.view==='result')pop(`${nb.toUpperCase()} badge!`,'hot')},2600);
-  app.innerHTML=`<div class="res win">`+mini(L.scene())+`<div class="wrap docked"><div class="scorerow"><div class="big win" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><h2 style="margin:0">${head}</h2></div>
+  app.innerHTML=`<div class="res win">`+mini(L.scene())+`<div class="wrap docked"><div class="scorerow"><div class="big win" id="sc" data-final="${s}/${N}" data-rest="/${N}">${s}/${N}</div><h2 style="margin:0">${head}</h2></div>
     <div class="cert-wrap"><canvas class="cert drop" id="cv" width="1600" height="1100" aria-label="Your ${esc(L.name)} certificate"></canvas><div class="stamp">${top?'GRAD-<br>UATED':'PASSED'}</div></div>${after}${recap}${bar}</div></div>`;
   const draw=()=>{const cv=document.getElementById('cv');if(!cv||S.view!=='result')return;cert(cv,L,S.name||'New Owner',s,N)};
   document.fonts.ready.then(draw);Promise.all(["96px Kristi","46px 'Homemade Apple'","96px 'Mrs Saint Delafield'","108px 'Monsieur La Doulaise'","64px 'Pinyon Script'",'44px Bungee','40px GS','120px Yellowtail'].map(f=>document.fonts.load(f))).then(draw,()=>{});draw();
@@ -1940,7 +2066,7 @@ function passed(L,s,N,recap){
   prepCard(card);document.getElementById('share').onclick=()=>shareCard(card,brag(s,N));
   const again=()=>{sfx.rev();S.tows=0;startQuiz('pl')};
   const ag=document.getElementById('again');if(ag)ag.onclick=again;
-  const a2=document.getElementById('again2');if(a2)a2.onclick=()=>{sfx.grad();fireworks(FXC.lm,6)};
+  const a2=document.getElementById('again2');if(a2)a2.onclick=()=>{sfx.grad();fireworks(FXC.lm,6);S.lap=true;setTimeout(()=>{if(S.view==='result')go('home')},RM?0:1400)};
   const dv=document.getElementById('drive');if(dv)dv.onclick=()=>{S.trip={to,up:true};go('trip')};
   afterScore(true);
 }
