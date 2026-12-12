@@ -551,7 +551,9 @@ body.story footer,body.quizzing footer{display:none}
  .lane{min-height:170px}
  .xmas i{width:26px;height:26px}.xmas{gap:5px}
 }
-@media(max-width:700px) and (max-height:660px){.forks{gap:12px}.fsb{margin-top:10px}.forkpg .lede{margin-bottom:10px}.road .rb{font-size:14.5px}.dres .lede{font-size:14px;line-height:1.3}.dres .pane{min-height:200px}.dres .cardpv canvas{width:200px}.res:has(.tix) .lede{display:none}.home .howto span{font-size:13.5px;line-height:1.3}.home h1{margin-bottom:4px}.daily{margin-bottom:10px}.daily small{font-size:13.5px}.ladder{margin-top:12px}}
+@media(max-width:700px) and (max-height:760px){.dres .pane{min-height:178px}.dres .cardpv canvas{width:min(222px,25vh)}.dres .ddots{margin-bottom:6px}.dres .ddots i{width:34px;height:34px;font-size:17px}.dres .lb{gap:0}.dres .lb li{padding:0 6px;font-size:14px;line-height:1.25}.dres .lb li *{line-height:1.25}.dres .pane .bhead{margin-bottom:2px}}
+@media(min-width:701px) and (max-height:760px){.dres .dacts{flex-direction:row;flex-wrap:wrap}}
+@media(max-width:700px) and (max-height:660px){.forks{gap:12px}.fsb{margin-top:10px}.forkpg .lede{margin-bottom:10px}.road .rb{font-size:14.5px}.dres .lede{font-size:14px;line-height:1.3}.dres .pane{min-height:162px}.res.dres .big.word{font-size:30px;line-height:1}.dres .tabs{margin-bottom:5px}.dres .bigpct{margin:0 0 4px}.dres .bigpct b{font-size:32px}.dres .cardpv canvas{width:152px}.res:has(.tix) .lede{display:none}.home .howto span{font-size:13.5px;line-height:1.3}.home h1{margin-bottom:4px}.daily{margin-bottom:10px}.daily small{font-size:13.5px}.ladder{margin-top:12px}}
 @media(max-width:380px){body.nav .hd-r{font-size:10px;letter-spacing:-.03em}}
 @keyframes dockup{from{transform:translateY(100%)}to{transform:none}}
 /* desktop and laptop windows: every screen fits one window with no scroll */
@@ -750,7 +752,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const rng=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){if(window.CSPV)return;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let PVM={};/* preview page: saves go to this scratch copy, never to the real game */
+const store={get(k,d){if(window.CSPV&&k in PVM)return PVM[k]??d;try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){if(window.CSPV){PVM[k]=v;return}try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const total=lv=>Object.values(LV[lv].mix).reduce((a,b)=>a+b,0);
 const first=()=>(S.name||'').split(' ')[0];
 let S={view:store.get('cs-name','')?'keys':'signin',lv:'pl',quiz:[],i:0,ans:[],sel:[],locked:false,name:store.get('cs-name',''),drag:null,tows:0,trip:null};
@@ -1253,7 +1256,7 @@ async function loadStreaks(){if(!online())return null;const t=today(),y=dstr(dnu
   else{const r=await sb(`daily_results?day=gte.${y}&select=player,streak,day&order=streak.desc&limit=200`);if(!r||!r.data)return null;rows=r.data}
   const best={};rows.forEach(x=>{const k=pkey(x.player);if(!best[k]||x.streak>best[k].streak)best[k]=x});
   dStrC=Object.values(best).filter(x=>x.streak>0).sort((a,b)=>b.streak-a.streak);return dStrC}
-async function dSubmit(){const d=dget(),p=d.pend;if(!p||DEMO||!SB.url||!SB.key)return;
+async function dSubmit(){const d=dget(),p=d.pend;if(!p||window.CSPV||DEMO||!SB.url||!SB.key)return;
   if(dnum(today())-dnum(p.day)>1){delete d.pend;store.set('cs-daily',d);return}
   const r=await sb('daily_results',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(p)});if(!r)return;
   const d2=dget();delete d2.pend;if(r.err===409)d2.taken=p.day;else if(r.data&&r.data[0]){d2.srv=r.data[0].streak;d2.srvDay=p.day;if(d2.srv>(d2.streak||0)&&d2.last===p.day&&d2.out==='right'){d2.streak=d2.srv;d2.best=Math.max(d2.best||0,d2.srv)}}store.set('cs-daily',d2);dTodayC=null;dStrC=null}
@@ -1973,7 +1976,10 @@ function preview(){
   const btn=(id,t)=>`<button class="btn ghost pvb" data-pv="${id}">${t}</button>`,sec=(h,b)=>`<h3>${h}</h3><div class="pvg">${b}</div>`;
   const NM=k=>LV[k].name;
   app.innerHTML=`<div class="wrap pv"><h2>Preview every screen</h2><p class="lede">Temporary test page. Nothing here changes your real progress. Tap a screen to see it, then use “Preview list” at the top to come back.</p>
-  ${sec('Story',btn('signin','Sign the title')+btn('keys','Keys + license plate')+btn('home','How to play / ladder')+btn('mode','Drive mode picker'))}
+  ${sec('Story',btn('signin','Sign the title')+btn('keys','Keys + skip intro')+btn('mode','Drive mode picker')+btn('fork','Pick a road')+btn('welcome','Welcome back (resume)'))}
+  ${sec('Home',btn('home','First visit')+btn('home-mid','Mid-climb (Club Cruise)')+btn('home-grad','Graduated'))}
+  ${sec('Daily Cruise',btn('d-q','Question + 50/50')+btn('d-used','50/50 used this week')+btn('d-cop','Pulled over (wait 2 s)')+btn('d-pass','Passed, 3 of 3')+btn('d-fail','Missed, 1 of 3')+btn('d-pull','Pulled over result')+btn('d-prac','Practice question')+btn('d-done','Pick a road, done today'))}
+  ${sec('Leaderboard and garage',btn('board','Leaderboard')+btn('g-model','Garage: model')+btn('g-paint','Garage: paint')+btn('g-wheels','Garage: wheels')+btn('g-all','Garage: every badge'))}
   ${sec('Promoted: first time',['cs','cc','bg','lm'].map(k=>btn('up1-'+k,'To '+NM(k))).join(''))}
   ${sec('Promoted: coming back',['cs','cc','bg','lm'].map(k=>btn('up2-'+k,'Back to '+NM(k))).join(''))}
   ${sec('Towed down',['pl','cs','cc','bg'].map(k=>btn('dn-'+k,'To '+NM(k))).join(''))}
@@ -1984,8 +1990,22 @@ function preview(){
   app.querySelectorAll('[data-pv]').forEach(el=>el.onclick=()=>{sfx.click();pvGo(el.dataset.pv)});
 }
 function pvGo(id){
-  const [a,k]=id.split('-');
-  if(['signin','keys','home','mode'].includes(id))return go(id);
+  const [a,k]=id.split('-');PVM={};S.daily=null;S.trip=null;S.saved=null;clearInterval(dTick);
+  const t=today(),y=dstr(dnum(t)-1);
+  if(['signin','keys','home','mode','fork','board'].includes(id))return go(id);
+  if(id==='welcome'){S.saved={...S,view:'quiz',lv:'cs',quiz:build('cs'),i:2,ans:[true,true]};return go('welcome')}
+  if(id==='home-mid'){PVM['cs-lv']='cc';PVM['cs-visited']={pl:1,cs:1,cc:1};return go('home')}
+  if(id==='home-grad'){PVM['cs-lv']='lm';PVM['cs-grad']=t;PVM['cs-visited']={pl:1,cs:1,cc:1,bg:1,lm:1};return go('home')}
+  if(a==='g'){S.gtab=k==='all'?'model':k;if(k==='all'){PVM['cs-garage']={won:{pl:1,cs:1,cc:1,bg:1,lm:1}};PVM['cs-daily']={best:14}}return go('garage')}
+  if(a==='d'){PVM['cs-daily']={streak:4,best:6,lastOk:y,last:y,done:y};
+    if(k==='used')PVM['cs-phone']={week:weekOf(t),day:t};
+    if(k==='done'){PVM['cs-daily']={streak:5,best:6,lastOk:t,last:t,done:t,out:'right',run:{date:t,ans:[true,true,false],t:{}}};return go('fork')}
+    if(k==='prac')return startDaily(true);
+    if(k==='pass'||k==='fail'||k==='pull'){dReset();S.daily={date:t};S.quiz=dailyQuiz(t);S.ans=k==='pass'?[true,true,true]:k==='fail'?[true,false,false]:[false,true,false];S.timedOut=k==='pull';S.i=DQN-1;S.locked=true;return go('result')}
+    startDaily(false);
+    if((k==='q'||k==='used')&&S.quiz[S.i].t!=='mc'){/* show a multiple-choice question so the 50/50 button appears */const mc=ORDER.flatMap(x=>LV[x].bank).filter(q=>q.t==='mc');S.quiz[S.i]=prepQ(pick(mc),Math.random);quiz()}
+    if(k==='cop'){S.dEnd=Date.now()+2000;const d=dget();if(d.run)d.run.t[S.i]=Date.now()-(DTIME-2)*1000;store.set('cs-daily',d)}
+    return}
   if(id==='drag'){S.lv='pl';S.drag={n:0,good:0,log:[]};return go('drag')}
   if(a==='up1'||a==='up2'){S.lv=DOWN[k];S.trip={to:k,up:true,v:a==='up1'?'first':'back'};return go('trip')}
   if(a==='dn'){S.lv=UP[k];S.trip={to:k,up:false};return go('trip')}
