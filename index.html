@@ -628,6 +628,62 @@ body.quizzing .wrap:has(.dock.inl){padding-bottom:18px}
 .dock .next.two .btn{flex:1 1 0;width:auto;padding:0 12px}
 @media(min-width:701px){.dock:not(.cta) .next.two{flex:0 1 auto;max-width:420px}.dnote{font-size:14px}}
 @media(max-width:700px){.dnote{font-size:13.5px}.dock .next.two{margin-top:8px;gap:8px}.dock .next.two .btn{white-space:nowrap;font-size:15px;padding:0 8px}.dock .next.two .bi{margin-right:.3em}}
+/* MY GARAGE */
+.frow{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:nowrap}
+@media(max-width:700px){.fsb.frow{margin-top:12px}.frow{gap:12px}.frow .linkish{font-size:16px}.garbtn{font-size:14px;min-height:40px;padding:3px 12px 3px 5px}.garbtn .gcar{width:58px;height:20px}}
+.garbtn{display:inline-flex;align-items:center;gap:8px;font:400 15px/1 Bungee,sans-serif;color:var(--ink);background:var(--gold);border:3px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);padding:4px 14px 4px 6px;min-height:44px;cursor:pointer}
+.garbtn .gcar{width:74px;height:24px}
+@media(max-width:700px) and (max-height:660px){.fsb.frow{margin-top:2px}.garbtn{min-height:36px;padding-top:1px;padding-bottom:1px}}
+.garbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+
+body.gar-v main{display:flex;flex-direction:column}
+.garpg{flex:1;display:flex;flex-direction:column;width:100%;max-width:1180px;margin:0 auto;padding:14px max(3vw,12px) calc(96px + env(safe-area-inset-bottom));gap:10px;min-height:0}
+.gstage{position:relative;flex:1 1 auto;min-height:170px;border:4px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;background:#3a2c2e}
+.gbg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gname{position:absolute;left:50%;top:10px;transform:translateX(-50%) rotate(-1.5deg);max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 15px/1 Bungee,sans-serif;color:var(--ink);background:var(--gold);border:3px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--ink);padding:7px 11px 6px}
+.gcarw{position:absolute;left:4%;right:4%;bottom:12%;display:flex;justify-content:center;align-items:flex-end;height:62%}
+.gcar{width:100%;height:100%;display:block;overflow:visible}
+.gcar.drive{animation:gdrive .75s cubic-bezier(.2,.8,.25,1)}
+.gcar.bob{animation:gbob .45s ease}
+.gcar.spray{animation:gspray .6s ease}
+@keyframes gdrive{0%{transform:translateX(-115%)}75%{transform:translateX(3%)}100%{transform:none}}
+@keyframes gbob{0%,100%{transform:none}35%{transform:translateY(4%) scaleY(.97)}65%{transform:translateY(-3%)}}
+@keyframes gspray{0%{filter:brightness(2.2) saturate(0)}100%{filter:none}}
+.gplqw{position:absolute;right:8px;bottom:6px;left:8px;text-align:center}
+.gplq{display:inline-block;font:700 13px/1.25 Archivo,sans-serif;color:#efe5e1;background:#1b1416e0;border:2px solid var(--ink);border-radius:6px;padding:3px 9px}
+.gplq.on{font:400 13px/1.2 Bungee,sans-serif;color:var(--ink);background:linear-gradient(#fbe28a,#d9a21a);box-shadow:2px 2px 0 var(--ink)}
+.gctl{flex:none;display:flex;flex-direction:column;gap:9px}
+.gbays{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.gbay{position:relative;font:400 16px/1 Bungee,sans-serif;min-height:46px;padding:0;border:3px solid var(--ink);border-radius:8px;background:#2b2a30;color:#fff;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.gbay.on{background:var(--red);outline:3px solid var(--gold);outline-offset:1px}
+.gbay.won::after{content:"★";position:absolute;top:-9px;right:-6px;width:19px;height:19px;border-radius:50%;background:var(--gold);color:var(--ink);border:2px solid var(--ink);font:12px/15px Archivo,sans-serif;text-align:center}
+.gtabs{margin:0;flex-wrap:nowrap}.gtabs .tab{flex:1 1 0;font-size:14px;min-height:44px;padding:8px 6px}
+.gpanel{background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);padding:10px 12px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.gbody{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gtog{font:400 16px/1 Bungee,sans-serif;min-height:48px;border:3px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.gtog.on{background:var(--red);color:#fff}
+.gyr{display:flex;align-items:center;justify-content:center;gap:16px}
+.gyr b{font:400 30px/1 Bungee,sans-serif;min-width:4ch;text-align:center}
+.gstep{width:52px;height:46px;font:400 28px/1 Bungee,sans-serif;border:3px solid var(--ink);border-radius:10px;background:var(--chrome);color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.gstep:disabled{opacity:.35;cursor:default}
+.gtog:active,.gstep:active,.gbay:active,.gpaint:active,.gwheel:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.gfact{margin:0;font-size:15px;line-height:1.3;text-align:center;color:#4a3d3a}
+.gsw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;justify-items:center}
+.gpaint{width:100%;max-width:58px;aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);background:radial-gradient(circle at 35% 30%,#ffffff90 0 12%,transparent 34%),var(--pc);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.gpaint.on,.gwheel.on{outline:4px solid var(--red);outline-offset:3px}
+.gwh{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;justify-items:center}
+.gwheel{width:100%;max-width:58px;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.gwheel svg{width:100%;height:100%;display:block}
+.gnm{margin:0;text-align:center;font:400 17px/1 Bungee,sans-serif}
+.gmsg{margin:0;min-height:0}.gmsg:empty{display:none}
+.gshr:empty{display:none}
+.gshr{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,520px);z-index:45}
+.gshr .sharebox{background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--ink);padding:14px}
+@media(max-width:700px){.gwh{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.gwheel{max-width:50px}.gname{font-size:13px}.garpg{padding-top:10px;gap:9px}}
+@media(max-width:700px) and (max-height:700px){.gpanel{min-height:136px;padding:8px 10px;gap:6px}.gfact{font-size:14px}.gpaint{max-width:48px}.gtabs .tab{min-height:42px}.gbay{min-height:42px}}
+@media(min-width:701px){.garpg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(360px,1fr);align-content:center;grid-template-rows:minmax(0,1fr);column-gap:24px;align-items:stretch;padding-top:18px}
+ .gstage{align-self:center;width:100%;aspect-ratio:16/10;max-height:100%}.gctl{justify-content:center;gap:12px}.gname{font-size:19px}.gplq{font-size:15px}
+ .gwh{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.gwheel{max-width:62px}.gbay{min-height:52px;font-size:17px}.gtabs .tab{min-height:48px;font-size:15px}.gpanel{min-height:190px}}
 @media(prefers-reduced-motion:reduce){.mo{display:none}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1149,23 +1205,45 @@ const ERAS={
   c1:{top:'M3 33 Q2 27 9 25.5 L22 24.2 Q44 21.6 66 23.4 L72 24 Q92 26.6 113 25 L120 24 Q150 20.4 174 21 Q195 21.6 199.5 33',under:'Q199 41 194 44 L186 46.4 '+ARCH+'L12 46 Q4 44 3 33',
     belt:'M3 33 Q100 30.6 199.5 33',hi:'M12 27 Q42 23.4 66 25 M124 25.4 Q150 22 174 22.6 Q190 23.4 195.5 29',lamp:[192.6,27.6],wheel:'ww'},
   c2:{top:'M2 31 Q10 28.6 22 25 Q52 15 74 10 Q86 8 96 8.4 L104 9 Q112 10 125 23.5 Q142 20 158 19.5 Q184 20.5 199 31',under:'L192 41 Q190 45 184 46.2 '+ARCH+'L18 46 Q8 42 2 31',
-    belt:'M2 31 Q100 27.6 199 31',hi:'M15 29 Q36 18.6 58 22.4 M131 24 Q150 19.4 170 21.2 Q187 22.6 196 29.6',lamp:[196,30],wheel:'spin'},
+    belt:'M2 31 Q100 27.6 199 31',hi:'M15 29 Q36 18.6 58 22.4 M131 24 Q150 19.4 170 21.2 Q187 22.6 196 29.6',lamp:[196,30],wheel:'spin',
+    ctop:'M2 31 Q10 28.6 22 25 Q42 20.4 62 21.2 Q70 21.6 76 23.4 L112 24.4 L125 23.5 Q142 20 158 19.5 Q184 20.5 199 31',chi:'M15 29 Q36 21.4 58 22.8 M131 24 Q150 19.4 170 21.2 Q187 22.6 196 29.6',cab:[80,125,23.6,107.6,10.6,0],cs:'M60 21.6 Q69 22 75 25'},
   c3:{top:'M5 30 L3.6 21 Q15 23.4 26 20 Q38 16.4 50 18.4 L58 19.6 Q70 10 84 9 L102 9.5 Q110 10.5 124 24.5 Q134 24 142 19.6 Q152 15.4 162 16.5 Q184 20 199 33',under:'Q198 37 193 39.5 L186 45.6 '+ARCH+'L13 46 Q7 43 5 30',
-    belt:'M5 30 Q24 27 44 27.5 Q84 32.4 124 30.5 Q164 27 199 33',hi:'M22 22.6 Q38 18 54 20.6 M137 24 Q152 17 165 18.4 Q184 21.6 195.5 30.6',lamp:[195,31],wheel:'rally'},
+    belt:'M5 30 Q24 27 44 27.5 Q84 32.4 124 30.5 Q164 27 199 33',hi:'M22 22.6 Q38 18 54 20.6 M137 24 Q152 17 165 18.4 Q184 21.6 195.5 30.6',lamp:[195,31],wheel:'rally',
+    ctop:'M5 30 L3.6 21 Q15 23.4 26 20 Q38 16.4 50 18.4 L60 19.8 Q70 20.6 76 23.6 L112 25.2 L124 24.5 Q134 24 142 19.6 Q152 15.4 162 16.5 Q184 20 199 33',cab:[79,124,24.6,106,11.4,0],cs:'M58 20 Q68 21.6 74 25.4'},
   c7:{top:'M4 27 L3 19.4 L15 19.6 Q40 16.4 58 13 Q78 8.8 93 9.2 Q107 10 123 23 Q144 19.6 161 20.4 Q184 23 199 37',under:'L196 43 L186 46.2 '+ARCH+'L12 46 L6 40 L4 27',
-    belt:'M4 27 Q30 23.6 60 27.6 L128 31 Q170 30.6 199 37',hi:'M8 21 L16 21 Q32 19.4 44 17.6 M129 23.6 Q146 20.8 161 21.8 Q182 24.4 194 33',lamp:[190,29.6],wheel:'five'},
+    belt:'M4 27 Q30 23.6 60 27.6 L128 31 Q170 30.6 199 37',hi:'M8 21 L16 21 Q32 19.4 44 17.6 M129 23.6 Q146 20.8 161 21.8 Q182 24.4 194 33',lamp:[190,29.6],wheel:'five',
+    ctop:'M4 27 L3 19.4 L15 19.6 Q36 18.4 50 18.6 Q62 14.4 72 15 Q77 16 79 22.6 L111 23.4 L123 23 Q144 19.6 161 20.4 Q184 23 199 37',chi:'M8 21 L16 21 Q32 20.2 46 20.4 M129 23.6 Q146 20.8 161 21.8 Q182 24.4 194 33',cab:[80,123,23.2,105.6,10.4,2],cs:'M50 19.4 Q60 21.6 78 22.4'},
   c8:{top:'M4 26 L3 17.6 L8 16.4 L19 19 Q40 17 58 15.4 Q78 11 94 9.5 L108 9.5 Q122 11 146 24 Q157 21.4 166 22 Q186 25 199 38',under:'L196 44 L186 46.4 '+ARCH+'L12 46 L6 40 L4 26',
-    belt:'M4 26 Q26 21.6 50 24 Q62 25 70 29 L140 32 Q176 31 199 38',hi:'M22 20.6 Q40 18.4 56 17 M150 24.4 Q158 22.6 166 23.4 Q184 26 194.5 34.5',lamp:[191,31.4],wheel:'five'}
+    belt:'M4 26 Q26 21.6 50 24 Q62 25 70 29 L140 32 Q176 31 199 38',hi:'M22 20.6 Q40 18.4 56 17 M150 24.4 Q158 22.6 166 23.4 Q184 26 194.5 34.5',lamp:[191,31.4],wheel:'five',
+    ctop:'M4 26 L3 17.6 L8 16.4 L19 19 Q40 17 58 15.4 Q78 12 92 11.6 Q98 12 100 23.6 L134 24.6 L146 24 Q157 21.4 166 22 Q186 25 199 38',cab:[101,146,24.2,119,12.6,2],cs:'M60 16.6 Q80 15 97 22.6'},
+  c4:{top:'M4.4 31 L2.6 19 L16 20.4 Q21 20.2 25 19.2 Q50 13 74 9.6 L97 9.4 Q103 10 128 23 Q165 25.6 199.6 31.6',under:'L198.8 34.8 L187 45.6 '+ARCH+'L12 46 Q6 44 4.4 31',
+    belt:'M4.3 30 Q100 28.6 199.3 33',hi:'M6.6 21.4 L17 22.4 M133 24.9 Q165 27 191.6 31.4',lamp:[193,35],wheel:'dial',
+    ctop:'M4.4 31 L2.6 19 L16 20.4 Q48 19.4 68 20.2 Q74 20.6 78 23 L116 23.6 L128 23 Q165 25.6 199.6 31.6',chi:'M6.6 21.4 L17 22.4 Q44 21.2 64 21.9 M133 24.9 Q165 27 191.6 31.4',cab:[82,128,23.2,106,11,1],cs:'M66 20.6 Q72 22 77 24.6'},
+  c5:{top:'M5 33 Q2.2 24 6 19.4 Q8.6 16.8 18 17 Q44 13.2 66 10 Q82 8 95 9 Q108 10.4 132 23.2 Q150 20.2 165 21.2 Q188 22.4 198.8 29.4',under:'Q201.4 34.6 197.4 39.4 Q193.4 44.4 186 46.2 '+ARCH+'L13 46 Q6 44 5 33',
+    belt:'M4.6 31 Q40 27 80 29.6 Q140 33 199.8 32',hi:'M8.6 20.4 Q12 18.8 20 19 M137 23.7 Q151 21.4 165 22.4 Q185 23.6 194.6 28',lamp:[193,36],wheel:'thin',
+    ctop:'M5 33 Q2.2 24 6 19.4 Q8.6 16.8 18 17 Q48 16.8 70 18.8 Q78 19.8 82 23 L120 23.6 L132 23.2 Q150 20.2 165 21.2 Q188 22.4 198.8 29.4',chi:'M8.6 20.4 Q12 18.8 20 19 Q46 18.6 66 20.2 M137 23.7 Q151 21.4 165 22.4 Q185 23.6 194.6 28',cab:[86,132,23.4,110.4,11,2],cs:'M68 19.2 Q76 21.2 81 24.6'},
+  c6:{top:'M8 30 L6.6 20.6 Q8 18.6 14 18.8 Q40 16 58 12.6 Q78 8.6 93 9.2 Q106 10 124 23 Q144 19.4 160 20 Q184 22 196 33',under:'Q197 40 192 44 L186 46.2 '+ARCH+'L14 46 Q9 43 8 30',
+    belt:'M8 30 Q40 25 70 28 L130 30.6 Q170 30 196 33',hi:'M12 20.6 Q30 19 44 17 M130 23.6 Q146 20.6 160 21.4 Q180 23 191 29.6',lamp:[190,29],wheel:'split',
+    ctop:'M8 30 L6.6 20.6 Q8 18.6 14 18.8 Q36 17.6 50 18 Q62 14.6 72 15.4 Q77 16.4 79 22.8 L112 23.4 L124 23 Q144 19.4 160 20 Q184 22 196 33',chi:'M12 20.6 Q30 19.6 46 19.8 M130 23.6 Q146 20.6 160 21.4 Q180 23 191 29.6',cab:[80,124,23.2,106,10.6,2],cs:'M50 18.8 Q60 21.6 78 22.6'}
 };
 function wheel(cx,kind,cy=46){
   const t=`<circle cx="${cx}" cy="${cy}" r="13.4" fill="#0b0708"/><circle cx="${cx}" cy="${cy}" r="11.5" fill="${TIRE}" stroke="${INK}" stroke-width="2"/>`;
   if(kind==='ww')return t+`<circle cx="${cx}" cy="${cy}" r="8.7" fill="#f4efe3"/><circle cx="${cx}" cy="${cy}" r="6" fill="#c9cfd5" stroke="${INK}" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="2.2" fill="#8a9097"/>`;
   if(kind==='spin')return t+`<circle cx="${cx}" cy="${cy}" r="7.6" fill="#c9cfd5" stroke="${INK}" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="5" fill="none" stroke="#8a9097" stroke-width="1.4" stroke-dasharray="1.6 1.6"/><path d="M${cx} ${cy-4.6}V${cy} L${cx-4} ${cy+2.4} M${cx} ${cy} L${cx+4} ${cy+2.4}" stroke="${INK}" stroke-width="2" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="1.5" fill="#f4f6f8"/>`;
   if(kind==='rally')return t+`<circle cx="${cx}" cy="${cy}" r="8" fill="#c9cfd5" stroke="${INK}" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="5.7" fill="#3a3a40"/><circle cx="${cx}" cy="${cy}" r="5.7" fill="none" stroke="#c9cfd5" stroke-width="1.6" stroke-dasharray="2.2 1.4"/><circle cx="${cx}" cy="${cy}" r="2.6" fill="#e6eaee" stroke="${INK}" stroke-width=".8"/>`;
+  const P=(a,r)=>(cx+Math.cos(a)*r).toFixed(1)+' '+(cy+Math.sin(a)*r).toFixed(1),T=Math.PI*2,sk=(n,r0,r1,o0=0,o1=0)=>{let p='';for(let i=0;i<n;i++){const a=i/n*T-T/4;p+=`M${P(a+o0,r0)} L${P(a+o1,r1)} `}return p};
+  if(kind==='dial'){let h='';for(let i=0;i<8;i++)h+=`<circle cx="${(cx+Math.cos(i/8*T)*5.9).toFixed(1)}" cy="${(cy+Math.sin(i/8*T)*5.9).toFixed(1)}" r="1.45" fill="#2b2a30"/>`;
+    return t+`<circle cx="${cx}" cy="${cy}" r="9" fill="#dfe3e7" stroke="${INK}" stroke-width="1"/>${h}<circle cx="${cx}" cy="${cy}" r="2.7" fill="#aab0b7" stroke="${INK}" stroke-width=".8"/>`}
+  if(kind==='split')return t+`<circle cx="${cx}" cy="${cy}" r="8.9" fill="#17161a" stroke="#eef1f4" stroke-width="1.9"/><path d="${sk(5,2.2,8.4,.6,.15)}${sk(5,2.2,8.4,-.6,-.15)}" stroke="#eef1f4" stroke-width="1.3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="2.3" fill="#eef1f4" stroke="${INK}" stroke-width=".7"/>`;
+  if(kind==='black')return t+`<circle cx="${cx}" cy="${cy}" r="8.8" fill="#34333a"/><circle cx="${cx}" cy="${cy}" r="6.9" fill="#9aa0a7"/><path d="M${P(-1.36,6.1)} A6.1 6.1 0 0 1 ${P(-.52,6.1)}" stroke="#e8112d" stroke-width="3.4" fill="none"/><path d="${sk(5,0,9)}" stroke="#0b0708" stroke-width="1.9"/><circle cx="${cx}" cy="${cy}" r="9.4" fill="none" stroke="#0b0708" stroke-width="2.2"/><path d="M${P(-2.5,9.4)} A9.4 9.4 0 0 1 ${P(-1.7,9.4)}" stroke="#fff" stroke-opacity=".7" stroke-width=".9" fill="none" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="2.6" fill="#0b0708"/>`;
+  if(kind==='gold')return t+`<circle cx="${cx}" cy="${cy}" r="8.9" fill="#e0aa1e" stroke="#c9cfd5" stroke-width="1.5"/><path d="${sk(10,2.4,7.8,.6)}${sk(10,2.4,7.8,-.6)}" stroke="#7a560a" stroke-width=".75"/><circle cx="${cx}" cy="${cy}" r="2.7" fill="#f4cf5a" stroke="#7a560a" stroke-width=".8"/>`;
+  if(kind==='thin')return t+`<circle cx="${cx}" cy="${cy}" r="8.9" fill="#33323a" stroke="#dfe3e7" stroke-width="1.7"/><path d="${sk(10,2.4,8.2)}" stroke="#dfe3e7" stroke-width="1.15" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="2.5" fill="#dfe3e7" stroke="${INK}" stroke-width=".7"/>`;
   let sp='';for(let i=0;i<5;i++){const a=i/5*Math.PI*2-Math.PI/2;sp+=`M${cx} ${cy} L${(cx+Math.cos(a)*8.4).toFixed(1)} ${(cy+Math.sin(a)*8.4).toFixed(1)} `}
   return t+`<circle cx="${cx}" cy="${cy}" r="9" fill="#2b2a30" stroke="#c9cfd5" stroke-width="1.3"/><path d="${sp}" stroke="#c9cfd5" stroke-width="2.3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="2.2" fill="${INK}"/>`;
 }
-function car(x,y,s,col,o={}){const{flip=false,cover=false,lights=false,beam=lights,shade='#00000030',era='c7',race=false,num='53',shadow=true}=o,E=ERAS[era]||ERAS.c7;
+const WHEELS=[{k:'ww',name:'Whitewall'},{k:'spin',name:'Knock-off'},{k:'rally',name:'Rally'},{k:'dial',name:'Phone Dial'},{k:'thin',name:'Thin-Spoke'},{k:'five',name:'Five-Spoke'},{k:'split',name:'Split-Spoke'},{k:'black',name:'Black Spider'},{k:'gold',name:'Gold Mesh'}];
+/* o.body: 'coupe' | 'conv' (c1 defaults to its roadster; c1 'coupe' = lift-off hardtop) · o.split: c2 coupe split rear window · o.wheel: any WHEELS key · o.top: c1 hardtop color */
+function car(x,y,s,col,o={}){const{flip=false,cover=false,lights=false,beam=lights,shade='#00000030',era='c7',race=false,num='53',shadow=true}=o,e=ERAS[era]?era:'c7',E=ERAS[e],cv=(o.body||(e==='c1'?'conv':'coupe'))==='conv',wk=o.wheel||E.wheel,top=cv&&E.ctop||E.top,hi=cv&&E.chi||E.hi;
   const lamp=lights?'#fff6c8':'#e8e2c8',light=/^#(f|e|d)/i.test(col),trim=o.trim||(light?'#c8102e':'#f2ead2');
   const ink=(d,w=1.4,op=.55)=>`<path d="${d}" stroke="${INK}" stroke-width="${w}" stroke-opacity="${op}" fill="none" stroke-linecap="round"/>`;
   const chrome=d=>`<path d="${d}" fill="${CHROME}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>`;
@@ -1178,38 +1256,58 @@ function car(x,y,s,col,o={}){const{flip=false,cover=false,lights=false,beam=ligh
    <path d="M62 10.6 Q54 30 63 48.6 M100 6 Q106 22 97 49.6 M129 20.4 Q121 35 130 48.8 M162 17.6 Q170 33 160 49.4 M16 18 Q9 33 18 49.6 M186 23 Q192 36 187 50" stroke="#b9b1a3" stroke-width="1.8" fill="none" stroke-linecap="round"/>
    <path d="M9 20.6 L17 20 Q46 15 62 12.4 Q84 7.4 99 8 M132 21.6 Q147 18.4 161 19.4" stroke="#fff" stroke-opacity=".8" stroke-width="1.8" fill="none" stroke-linecap="round"/>
    <path d="M3 44.6 Q14 47.6 26 45.2 Q44 47.6 70 45.2 Q96 48 124 45.2 Q150 47.6 174 45.2 Q188 48 200.6 45" stroke="#b9b1a3" stroke-width="1.2" fill="none" stroke-dasharray="3 2.4"/></g>`;
+  const mirror=dx=>`<path d="M${111+dx} 21.4 L${117.4+dx} 20 L${118+dx} 22.6 L${112+dx} 23.4Z" fill="${col}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>`,rocker=`<path d="M57 44.4 H145 V47 H57Z" fill="${TIRE}"/>`;
   let pre='',d='';
-  if(era==='c1'){
+  if(e==='c1'){
     pre=`<path d="M76 24.6 Q77 16.6 85.6 17 Q92.4 17.6 93.4 25.4Z" fill="${trim}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M104.6 25 Q102.6 16.4 110.4 17.6" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M118.4 24.6 L107 9.6 L111 8.8 L124.6 24Z" fill="#cfe6f0" fill-opacity=".72" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/><path d="M107.6 9.2 L119.4 24.4" stroke="${CHROME}" stroke-width="1.4"/>`;
+    if(!cv)pre=`<path d="M65 25 Q66 14 79 10.6 Q94 7.6 109 8.6 L111.6 9 L125 24.4Z" fill="${o.top||'#f4efe3'}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`+glass('M86 12.4 Q96 11 106.4 11.6 L117.4 24 L85 24Z')+glass('M70.4 23.6 Q71 15.6 80.4 13.2 L81 23.8Z')+`<path d="M70 21 Q74 12.6 90 10.4" stroke="#fff" stroke-opacity=".7" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M108 10.6 L119.6 24" stroke="${CHROME}" stroke-width="1.4"/>`;
     d=`<path d="M146.4 27.4 Q150.4 34 145 41.4 L96 37.6 Q84 35.6 77 33.4 Q90 29.8 110 28.4Z" fill="${trim}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/><path d="M143.6 29.6 Q146 34 142.6 39 L97 35.8" stroke="${CHROME}" stroke-width="1.1" fill="none" stroke-opacity=".9"/>`
      +ink('M120 25 Q122 36 120 46.4 M74 25 Q71 36 74 46.4',1.2,.4)+chrome('M189 36.6 Q198 35.4 200.6 37.6 Q201 40.4 196.4 41 L189 39.8Z')+chrome('M1.4 35.4 Q.8 38.8 5 39.8 L14 39.4 L14 36.4Z')
      +tail('M3.4 28 Q6 26 9.4 27 L9 31 H4.2Z')+`<circle cx="192.6" cy="27.6" r="4" fill="${lamp}" stroke="${INK}" stroke-width="1.3"/><circle cx="192.6" cy="27.6" r="2.3" fill="none" stroke="${CHROME}" stroke-width="1"/>`;
-  }else if(era==='c2'){
-    d=glass('M86 11.6 L103 11.6 Q110 13 120.4 23.6 L84 23.6Z')+ink('M107.6 13.4 L109.6 23.4',1.5,.9)+glass('M36 21.6 Q58 13.4 80.4 11.2 L80 14.6 Q60 17.4 42.6 23.2Z')+`<path d="M39 22 Q59 15 80 12.8" stroke="${col}" stroke-width="1.6" fill="none"/>`
+  }else if(e==='c2'){
+    d=(cv?'':glass('M86 11.6 L103 11.6 Q110 13 120.4 23.6 L84 23.6Z')+ink('M107.6 13.4 L109.6 23.4',1.5,.9)+glass('M36 21.6 Q58 13.4 80.4 11.2 L80 14.6 Q60 17.4 42.6 23.2Z')+`<path d="M39 22 Q59 15 80 12.8" stroke="${col}" stroke-width="1.6" fill="none"/>`
+     +(o.split?glass('M34 22.4 Q58 13.2 80.6 11 L80 17.4 Q62 19.6 46 24.6Z')+`<path d="M38 22.6 Q60 15.6 80.4 13.9" stroke="${INK}" stroke-width="3.6" fill="none"/><path d="M37 23 Q60 15.6 81 13.85" stroke="${col}" stroke-width="1.7" fill="none"/>`:''))
      +ink('M122 24.6 Q124 36 121.6 46.4 M82 24.4 Q78 36 81 46.4',1.2,.4)+ink('M128.6 31.6 L127 39 M132.6 31.4 L131 39 M136.6 31.2 L135 39',1.8,.9)
      +chrome('M187 32.6 L199.8 31.4 L199.4 34.4 L188 36Z')+chrome('M1.2 31.6 L13.4 33 L13 36 L2.8 34.6Z')+`<path d="M58.4 45.2 H143.6" stroke="${CHROME}" stroke-width="2.2" stroke-linecap="round"/>`+ink('M58.4 46.6 H143.6',.8,.7)
      +`<circle cx="7.4" cy="28.4" r="1.9" fill="#ff3b3b" stroke="${INK}" stroke-width=".8"/><path d="M186 26.4 L195 29.6" stroke="${INK}" stroke-width="1.1" stroke-opacity=".5"/><circle cx="115" cy="21.6" r="2.3" fill="${CHROME}" stroke="${INK}" stroke-width=".9"/>`;
-  }else if(era==='c3'){
-    d=glass('M84.6 11.6 L101 12 Q108 13 119.4 24.6 L80.6 24.6 Q80.6 16 84.6 11.6Z')+ink('M93 9.4 V12',1.4,.8)
+  }else if(e==='c3'){
+    d=(cv?'':glass('M84.6 11.6 L101 12 Q108 13 119.4 24.6 L80.6 24.6 Q80.6 16 84.6 11.6Z')+ink('M93 9.4 V12',1.4,.8))
      +ink('M121.6 25.4 Q124 36 121 46.4 M79 25.4 Q76 36 79 46.4',1.2,.4)+ink('M130 30.6 V39.4 M133.6 30.4 V39.4 M137.2 30.2 V39.4 M140.8 30 V39.4',1.7,.9)
      +chrome('M187.4 31.4 L199.4 31.6 Q201 33.6 199.4 35.4 L188 34.6Z')+chrome('M2.6 28 H13 V31.6 H3.6Z')+chrome('M60 43.6 H141 Q143.6 45.4 141 47.2 H60Z')+ink('M68 45.4 H132',1,.5)
      +`<circle cx="6.8" cy="24.8" r="1.8" fill="#ff3b3b" stroke="${INK}" stroke-width=".8"/><path d="M176 21.6 Q184 24 190 28.4" stroke="${INK}" stroke-width="1.1" stroke-opacity=".45" fill="none"/><circle cx="115" cy="22.4" r="2.2" fill="${CHROME}" stroke="${INK}" stroke-width=".9"/>`;
-  }else if(era==='c8'){
-    d=glass('M92 12 L108 12 Q120 13.4 142 24.6 L84 24.6 Q86 16 92 12Z')+glass('M65 18.2 Q76 14.6 86.4 12.8 L79.4 23.4 L63 23.6Z')
+  }else if(e==='c4'){
+    d=(cv?'':glass('M88 12 L96.6 12 Q102 12.7 122.4 23.5 L84.6 23.5Z')+glass('M27 20.9 Q50 15.4 74.4 11.9 L78 11.9 L78.8 22 Q52 20.6 27 20.9Z')+ink('M86 9.6 L86.4 12',1.3,.7))
+     +ink('M125.6 24 Q128 36 125.6 46.4 M82 24.4 Q79 36 82 46.4',1.2,.4)+ink('M131 23.6 Q132.4 26.6 131.6 29.4',1.2,.55)+ink('M179 28.2 L179.6 30.6',1,.45)
+     +`<path d="M4.8 31 Q100 29.6 198.8 33.9" stroke="#9aa0a7" stroke-width="2.5" fill="none"/><path d="M4.8 31 Q100 29.6 198.8 33.9" stroke="${TIRE}" stroke-width="1.5" fill="none"/>`+`<path d="M134.6 34.6 L132.6 41.4 M139.4 34.6 L137.4 41.4" stroke="#9aa0a7" stroke-width="2.9" fill="none" stroke-linecap="round"/><path d="M134.6 34.6 L132.6 41.4 M139.4 34.6 L137.4 41.4" stroke="${TIRE}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`+rocker
+     +`<path d="M184.4 36 L196.4 36.4 L194.8 38.4 L185 38Z" fill="${lamp}" stroke="${INK}" stroke-width=".9" stroke-linejoin="round"/>`+tail('M3.5 22.6 H7.8 V27.6 H4.2Z')+mirror(5);
+  }else if(e==='c5'){
+    d=(cv?'':glass('M82 11.4 L94.6 11.5 Q106 12.7 127 23.7 L78 23.8 Q78 15 82 11.4Z')+glass('M30 17.8 Q52 14.6 70 12.3 Q73.6 12 73.4 15 L73 19.6 Q72.8 21.8 69 21.6 Q48 20.6 30 17.8Z'))
+     +ink('M129.4 24.4 Q132 36 129.4 46.4 M79 24.4 Q76 36 79 46.4',1.2,.4)+`<path d="M148.6 31.4 Q138 31 130.6 35.4 Q138 37.6 147 39.2 Q145.4 35 148.6 31.4Z" fill="${TIRE}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>`+ink('M130.6 35.4 Q118 36.4 106 36.2',1.2,.5)
+     +rocker+`<ellipse cx="190.4" cy="36" rx="4.4" ry="2" fill="${lamp}" stroke="${INK}" stroke-width=".9"/><ellipse cx="6.4" cy="24.6" rx="2.2" ry="3.1" fill="#ff3b3b" stroke="${INK}" stroke-width=".9"/>`+mirror(9);
+  }else if(e==='c6'){
+    d=(cv?'':glass('M68 14.6 Q82 11 93 11.4 Q103 12.2 119.4 23.6 L63 23.6Z')+ink('M82 11.6 L79 23.6',1.6,.9)+glass('M33 19.2 Q48 16.6 62 13.6 L59 17.6 Q48 19.8 40 21.2Z'))
+     +ink('M121.4 24.6 Q124 36 120.6 46.4 M76 24.6 Q72 36 75.4 46.4',1.2,.4)+`<path d="M143.4 27.6 Q146.4 33 144 39.4 L138.4 38.6 Q140.4 33 138.6 28.2Z" fill="${TIRE}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>`+ink('M138 33.4 L108 35.2',1.2,.5)+rocker
+     +`<path d="M174.6 24.4 Q184 26 191.4 30.6 Q184 32 178 29.8 Q175.4 27.6 174.6 24.4Z" fill="#e4eef2" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/><circle cx="179.6" cy="27.6" r="1.5" fill="${lamp}" stroke="${INK}" stroke-width=".6"/><circle cx="184.4" cy="29.2" r="1.3" fill="${lamp}" stroke="${INK}" stroke-width=".6"/><circle cx="10.4" cy="24.2" r="2.3" fill="#ff3b3b" stroke="${INK}" stroke-width=".9"/>`+mirror(1);
+  }else if(e==='c8'){
+    d=(cv?'':glass('M92 12 L108 12 Q120 13.4 142 24.6 L84 24.6 Q86 16 92 12Z')+glass('M65 18.2 Q76 14.6 86.4 12.8 L79.4 23.4 L63 23.6Z'))
      +`<path d="M89 26 L70 27.6 Q62.6 34 63.6 43.4 L72.4 43.4 Q72.4 34 89 29.4Z" fill="${TIRE}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`+ink('M140 25.6 Q143 36 139.4 46.4',1.2,.4)
      +`<path d="M57 44.4 H145 V47 H57Z M186 46.4 L196 44 L199 38 L200.6 38.6 L197.6 45.4 L187 48.4Z" fill="${TIRE}"/><path d="M179 27.6 L196 33.4 L188 33.4 L178.4 30Z" fill="${race?'#ffe14a':lamp}" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/>`+tail('M3.4 19.4 H7.6 V25 H4.2Z')
      +`<path d="M118 22.4 L124.4 21 L125 23.6 L119 24.4Z" fill="${col}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>`;
     if(race){pre=`<path d="M10 19 V6 M17 19.6 V6" stroke="${INK}" stroke-width="2.6"/><path d="M-2 2.6 H25 L26 6.6 H-2Z" fill="${TIRE}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M-3 .4 H3 V10 H-3Z" fill="${col}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`;
       d+=`<path d="M24 23.4 Q60 26.6 70 30.6 L138 33.6 Q170 33 197 37.6" stroke="#f6b21b" stroke-width="2" fill="none"/><circle cx="112" cy="35.6" r="8.6" fill="#fff" stroke="${INK}" stroke-width="1.8"/><text x="112" y="39.6" text-anchor="middle" font-family="Bungee, sans-serif" font-size="10.5" fill="${INK}">${num}</text><path d="M176 40 L190 37.4 L190 39.4 L177 42Z" fill="${TIRE}"/>`}
   }else{
-    d=glass('M64 15.4 Q80 11 93 11.4 Q104 12.2 118.4 23.6 L59 23.6Z')+ink('M79 11.8 L75.4 23.6',1.6,.9)+glass('M30 19.6 Q46 16.6 59 14 L56.4 17.4 Q46 19.4 37 21Z')+`<path d="M44 22 L57 20.4 L54 24.6 L45 25Z" fill="${TIRE}" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/>`
+    d=(cv?'':glass('M64 15.4 Q80 11 93 11.4 Q104 12.2 118.4 23.6 L59 23.6Z')+ink('M79 11.8 L75.4 23.6',1.6,.9)+glass('M30 19.6 Q46 16.6 59 14 L56.4 17.4 Q46 19.4 37 21Z')+`<path d="M44 22 L57 20.4 L54 24.6 L45 25Z" fill="${TIRE}" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/>`)
      +ink('M120.4 24.6 Q123 36 119.6 46.4 M74 24.6 Q70 36 73.4 46.4',1.2,.4)+`<path d="M129 26.6 L141 25.6 L138.6 35.4 L131 35.4Z" fill="${TIRE}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/><path d="M57 44.4 H145 V47 H57Z M186 46.2 L196 43 L199 37 L200.4 37.6 L197.4 44.4 L187 48Z" fill="${TIRE}"/>`
      +`<path d="M175 24.6 L194 30.6 L186 30.8 L174.6 27.4Z" fill="${lamp}" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/>`+tail('M3.4 21.6 H8 V26.6 H4.4Z')
      +`<path d="M111 21.4 L117.4 20 L118 22.6 L112 23.4Z" fill="${col}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>`;
   }
-  return g0+pre+`<path d="${E.top} ${E.under}Z" fill="${col}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="${E.belt} ${E.under}Z" fill="${shade}"/>
-   <path d="${E.belt}" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" fill="none"/><path d="${E.hi}" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/>
-   <path d="${E.top} ${E.under}Z" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>${d}${wheel(42,E.wheel)}${wheel(160,E.wheel)}
+  if(cv&&E.cab){const[sx,bx,by,tx,ty,fr]=E.cab;d+=ink(E.cs,1.2,.45);
+    const hr=`M${sx} ${by+1.4} Q${sx-.6} ${by-8.6} ${sx+7} ${by-8.8} Q${sx+12.6} ${by-8.6} ${sx+15.4} ${by+1.6}Z`;
+    pre+=`<g transform="translate(-5.4 1.5)"><path d="${hr}" fill="${trim}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="${hr}" fill="#000" fill-opacity=".3"/></g><path d="M${sx} ${by+1.4} Q${sx-.6} ${by-8.6} ${sx+7} ${by-8.8} Q${sx+12.6} ${by-8.6} ${sx+15.4} ${by+1.6}Z" fill="${trim}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M${bx-20} ${by+1} Q${bx-22} ${by-7.6} ${bx-14.2} ${by-6.4}" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+     +`<path d="M${bx-6.4} ${by+.8} L${tx-3.6} ${ty+.9} L${tx} ${ty} L${bx} ${by}Z" fill="#cfe6f0" fill-opacity=".72" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`+(fr?`<path d="M${tx-2.2} ${ty+.5} L${tx} ${ty} L${bx} ${by} L${bx-3} ${by+.3}Z" fill="${fr>1?col:TIRE}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>`:`<path d="M${tx-1.2} ${ty+.6} L${bx-1.4} ${by}" stroke="${CHROME}" stroke-width="1.7"/>`)}
+  return g0+pre+`<path d="${top} ${E.under}Z" fill="${col}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="${E.belt} ${E.under}Z" fill="${shade}"/>
+   <path d="${E.belt}" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" fill="none"/><path d="${hi}" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/>
+   <path d="${top} ${E.under}Z" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>${d}${wheel(42,wk)}${wheel(160,wk)}
    ${beam?`<path d="M${E.lamp[0]+4} ${E.lamp[1]} L322 ${E.lamp[1]-14} L322 ${E.lamp[1]+20}Z" fill="${race?'#ffe14a':'#fff6c8'}" opacity=".18"/>`:''}</g>`}
 function lamp(x,y,h,d=0){return `<circle class="tw" style="animation-delay:-${d}s" cx="${x+22}" cy="${y-h+6}" r="58" fill="url(#glow)"/><path d="M${x} ${y}V${y-h}Q${x} ${y-h-8} ${x+10} ${y-h-8}H${x+24}" stroke="#2b2a30" stroke-width="5" fill="none"/><path d="M${x+12} ${y-h-10}H${x+34}L${x+30} ${y-h-2}H${x+16}Z" fill="#3a3a40" stroke="${INK}" stroke-width="2"/><rect x="${x+17}" y="${y-h-3}" width="12" height="3" fill="#fff6c8"/>`}
 function cloud(x,y,s,op,sh='#c9b8c6'){return `<g transform="translate(${x} ${y}) scale(${s})" opacity="${op}"><g fill="#fff"><ellipse rx="46" ry="16"/><ellipse cx="-22" cy="-8" rx="22" ry="14"/><ellipse cx="14" cy="-14" rx="26" ry="18"/></g><path d="M-45 3Q0 13 45 3Q36 16 0 16T-45 3Z" fill="${sh}" opacity=".75"/></g>`}
@@ -1535,9 +1633,9 @@ const BACK={
     lm:'Back at Le Mans for another run at the checkered flag. The crowd remembers you. Get 9 of 12 to graduate from Corvette School.'}};
 function introFor(lv,up){const pv=S.trip&&S.trip.v;if(up&&pv)return pv==='back'?BACK.up[lv]:LV[lv].intro;const seen=store.get('cs-visited',{})[lv];if(!up)return BACK.down[lv]||LV[lv].intro;if(seen&&BACK.up[lv])return BACK.up[lv];return LV[lv].intro}
 function startQuiz(lv){S.daily=null;S.lv=lv;store.set('cs-lv',lv);const v=store.get('cs-visited',{});v[lv]=1;store.set('cs-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false;S.skipped=false;go('quiz')}
-const VIEWS=()=>({board,fork,signin,keys,welcome,home,quiz,result,trip,drag,preview,mode});
-function render(){clearTimeout(keysT);clearInterval(dTick);const v=S.view,b=document.body.classList;b.toggle('quizzing',v==='quiz');b.toggle('story',['keys','signin','welcome','fork'].includes(v));b.toggle('board-v',v==='board');b.toggle('dragging',v==='drag');b.toggle('home-v',v==='home');hb.hidden=!['quiz','result','trip','drag'].includes(v);b.toggle('nav',!hb.hidden);(VIEWS()[v]||home)();b.toggle('docked-page',!!app.querySelector('.dock.cta'));pvPill();saveState()}
-function saveState(){if(window.CSPV)return;if(['signin','keys','welcome','fork','board'].includes(S.view))return;const{saved,...rest}=S;store.set('cs-state',{...rest,view:S.view==='drag'?'result':S.view,busy:false})}
+const VIEWS=()=>({garage,board,fork,signin,keys,welcome,home,quiz,result,trip,drag,preview,mode});
+function render(){clearTimeout(keysT);clearInterval(dTick);const v=S.view,b=document.body.classList;b.toggle('quizzing',v==='quiz');b.toggle('story',['keys','signin','welcome','fork'].includes(v));b.toggle('board-v',v==='board');b.toggle('dragging',v==='drag');b.toggle('home-v',v==='home');b.toggle('gar-v',v==='garage');hb.hidden=!['quiz','result','trip','drag'].includes(v);b.toggle('nav',!hb.hidden);(VIEWS()[v]||home)();b.toggle('docked-page',!!app.querySelector('.dock.cta'));pvPill();saveState()}
+function saveState(){if(window.CSPV)return;if(['signin','keys','welcome','fork','board','garage'].includes(S.view))return;const{saved,...rest}=S;store.set('cs-state',{...rest,view:S.view==='drag'?'result':S.view,busy:false})}
 function resetProgress(all){['cs-state','cs-lv','cs-visited','cs-seen'].concat(all?['cs-name','cs-daily']:[]).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   S={view:all?'signin':'home',lv:'pl',quiz:[],i:0,ans:[],sel:[],locked:false,name:all?'':S.name,drag:null,tows:0,trip:null}}
 function where(sv){if(sv.daily)return sv.view==='quiz'?`You were on question ${sv.i+1} of ${sv.quiz.length} of ${sv.daily.practice?'a practice cruise':'today’s Daily Cruise'}.`:'You just finished a Daily Cruise.';const L=LV[sv.lv];if(sv.view==='quiz')return `You were on question ${sv.i+1} of ${sv.quiz.length} at ${L.the}.`;if(sv.view==='trip'&&sv.trip)return `You were on the road to ${LV[sv.trip.to].the}.`;if(sv.view==='home')return `You were about to pull into ${L.the}.`;return `You were at ${L.the}.`}
@@ -1550,6 +1648,83 @@ function welcome(){
   document.getElementById('wc').onclick=()=>{sfx.rev();S={...sv,busy:false,enter:true};if(S.daily&&!S.daily.practice&&S.daily.date!==today()){S.daily=null;S.view='home'}render()};
   document.getElementById('ws').onclick=()=>{sfx.click();resetProgress(false);render()};
 }
+
+/* ---------- MY GARAGE: build one car per generation (C1 to C8), body, year, paint, wheels. Saved in cs-garage. ---------- */
+const PAINTS=[{k:'polo',name:'Polo White',c:'#efeadb'},{k:'torch',name:'Torch Red',c:'#c8102e'},{k:'tux',name:'Tuxedo Black',c:'#1c1b20'},{k:'maroon',name:'Marlboro Maroon',c:'#64172a'},{k:'nassau',name:'Nassau Blue',c:'#2f5d8c'},
+  {k:'sebring',name:'Sebring Silver',c:'#b9bec4'},{k:'daytona',name:'Daytona Yellow',c:'#f2c21b'},{k:'donny',name:'Donnybrooke Green',c:'#2e5a3c'},{k:'amplify',name:'Amplify Orange',c:'#e0661a'},{k:'rapid',name:'Rapid Blue',c:'#1f86c8'}];
+const GENS={
+  c1:{y:[1953,1962],cv:[1953,1962],cp:[1956,1962],coupe:'Hardtop',conv:'Roadster',def:{body:'conv',paint:'polo',wheel:'ww',year:1953},fact:'1953: only 300 were built, every one Polo White with a red interior.',earn:'bg'},
+  c2:{y:[1963,1967],def:{body:'coupe',paint:'nassau',wheel:'spin',year:1965},fact:'The 1963 coupe’s split rear window lasted just one year.',earn:'cs'},
+  c3:{y:[1968,1982],cv:[1968,1975],def:{body:'coupe',paint:'daytona',wheel:'rally',year:1969},fact:'The longest run of all: 15 model years, 1968 to 1982.',earn:'cc'},
+  c4:{y:[1984,1996],cv:[1986,1996],def:{body:'coupe',paint:'polo',wheel:'dial',year:1986},fact:'There was no 1983 model. The C4 went straight to 1984.',earn:3},
+  c5:{y:[1997,2004],cv:[1998,2004],def:{body:'coupe',paint:'torch',wheel:'thin',year:1999},fact:'All-new LS1 V8 and a stiff hydroformed frame.',earn:7},
+  c6:{y:[2005,2013],def:{body:'coupe',paint:'tux',wheel:'split',year:2008},fact:'Exposed headlights again, for the first time since 1962.',earn:14},
+  c7:{y:[2014,2019],def:{body:'coupe',paint:'sebring',wheel:'five',year:2015},fact:'Brought the Stingray name back in 2014.',earn:'pl'},
+  c8:{y:[2020,2026],def:{body:'coupe',paint:'amplify',wheel:'five',year:2021},fact:'The engine moved behind the driver for the first time.',earn:'lm'}
+};
+const GK=Object.keys(GENS);
+const gget=()=>store.get('cs-garage',{});
+const gcar=g=>{const G=GENS[g],c={...G.def,...((gget().cars||{})[g]||{})};if(!PAINTS.some(p=>p.k===c.paint))c.paint=G.def.paint;if(!WHEELS.some(w=>w.k===c.wheel))c.wheel=G.def.wheel;c.year=Math.min(Math.max(c.year,yr(g,c.body)[0]),yr(g,c.body)[1]);return c};
+const yr=(g,b)=>{const G=GENS[g];return (b==='conv'?G.cv:G.cp)||G.y};
+const gsel=()=>GENS[gget().sel]?gget().sel:'c7';
+function gsave(g,c){const d=gget();d.cars={...(d.cars||{}),[g]:c};d.sel=g;store.set('cs-garage',d)}
+const bodyName=(g,b)=>GENS[g][b]||(b==='conv'?'Convertible':'Coupe');
+const paintOf=k=>(PAINTS.find(p=>p.k===k)||PAINTS[1]);
+const wheelOf=k=>(WHEELS.find(w=>w.k===k)||WHEELS[0]);
+const carName=(g,c)=>`${c.year} Corvette ${g.toUpperCase()} ${bodyName(g,c.body)}`;
+function carSvg(g,c,cls=''){const p=paintOf(c.paint);return `<svg class="gcar ${cls}" viewBox="-8 2 216 64" aria-hidden="true">${car(0,0,1,p.c,{era:g,body:c.body,wheel:c.wheel,split:g==='c2'&&c.body==='coupe'&&c.year===1963})}</svg>`}
+/* badges: pass a level, or reach a Daily Cruise streak */
+function garWin(lv){const d=gget();if((d.won||{})[lv])return false;d.won={...(d.won||{}),[lv]:1};store.set('cs-garage',d);return true}
+const bestStreak=()=>{const d=dget();return Math.max(d.best||0,d.streak||0,dStreak())};
+const earned=g=>{const e=GENS[g].earn;return typeof e==='number'?bestStreak()>=e:!!(gget().won||{})[e]};
+const earnHow=g=>{const e=GENS[g].earn;return typeof e==='number'?`a ${e}-day Daily Cruise streak`:e==='lm'?'graduating at Le Mans':`passing ${LV[e].the}`};
+const badgeFor=lv=>GK.find(g=>GENS[g].earn===lv);
+function garage(){
+  hdr.textContent='My garage';let g=gsel(),c=gcar(g),tab=S.gtab||'model';
+  const plaque=()=>earned(g)?`<span class="gplq on">★ Badge earned</span>`:`<span class="gplq">Badge: earn it by ${esc(earnHow(g))}</span>`;
+  const bays=()=>GK.map(k=>`<button class="gbay${k===g?' on':''}${earned(k)?' won':''}" data-g="${k}" aria-pressed="${k===g}" aria-label="${k.toUpperCase()}${earned(k)?', badge earned':''}">${k.toUpperCase()}</button>`).join('');
+  const panel=()=>{
+    if(tab==='paint')return `<div class="gsw" role="radiogroup" aria-label="Paint">${PAINTS.map(p=>`<button class="gpaint${p.k===c.paint?' on':''}" role="radio" aria-checked="${p.k===c.paint}" data-p="${p.k}" style="--pc:${p.c}" aria-label="${p.name}"></button>`).join('')}</div><p class="gnm">${esc(paintOf(c.paint).name)}</p>`;
+    if(tab==='wheels')return `<div class="gwh" role="radiogroup" aria-label="Wheels">${WHEELS.map(w=>`<button class="gwheel${w.k===c.wheel?' on':''}" role="radio" aria-checked="${w.k===c.wheel}" data-w="${w.k}" aria-label="${w.name}"><svg viewBox="27.8 11.8 28.4 28.4" aria-hidden="true">${wheel(42,w.k,26)}</svg></button>`).join('')}</div><p class="gnm">${esc(wheelOf(c.wheel).name)}</p>`;
+    const [a,b]=yr(g,c.body);
+    return `<div class="gbody" role="radiogroup" aria-label="Body">${['coupe','conv'].map(b=>`<button class="gtog${c.body===b?' on':''}" role="radio" aria-checked="${c.body===b}" data-b="${b}">${bodyName(g,b)}</button>`).join('')}</div>
+      <div class="gyr"><button class="gstep" id="ym" aria-label="Earlier year"${c.year<=a?' disabled':''}>−</button><b id="yv">${c.year}</b><button class="gstep" id="yp" aria-label="Later year"${c.year>=b?' disabled':''}>+</button></div>
+      <p class="gfact">${esc(GENS[g].fact)}</p>`};
+  app.innerHTML=`<div class="garpg"><div class="gstage"><svg class="gbg" viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${garageBg()}</svg>
+      <div class="gname" id="gn">${esc(carName(g,c))}</div><div class="gcarw" id="gc">${carSvg(g,c,'drive')}</div><div class="gplqw" id="gq">${plaque()}</div></div>
+    <div class="gctl"><div class="gbays" id="gb" role="group" aria-label="Generation">${bays()}</div>
+      <div class="tabs gtabs" role="tablist">${[['model','Body & year'],['paint','Paint'],['wheels','Wheels']].map(([k,l])=>`<button class="tab${k===tab?' on':''}" role="tab" aria-selected="${k===tab}" data-t="${k}">${l}</button>`).join('')}</div>
+      <div class="gpanel" id="gp">${panel()}</div><p class="note gmsg" id="msg" aria-live="polite"></p></div>
+    <div id="shr" class="gshr"></div>
+    ${cta(`<button class="btn ghost" id="gx">Back to the road</button><button class="btn pulse" id="gs">${shareIcon}Show it off</button>`,'','two')}</div>`;
+  const $=id=>document.getElementById(id);
+  const redraw=(anim)=>{garCard(g,c);$('gn').textContent=carName(g,c);$('gc').innerHTML=carSvg(g,c,anim||'');$('gq').innerHTML=plaque();$('gp').innerHTML=panel();bind()};
+  const set=(k,v,anim)=>{c={...c,[k]:v};const [a,b]=yr(g,c.body);c.year=Math.min(Math.max(c.year,a),b);gsave(g,c);redraw(anim)};
+  const bind=()=>{
+    app.querySelectorAll('.gpaint').forEach(b=>b.onclick=()=>{if(b.dataset.p===c.paint)return;sfx.flash();set('paint',b.dataset.p,'spray')});
+    app.querySelectorAll('.gwheel').forEach(b=>b.onclick=()=>{if(b.dataset.w===c.wheel)return;sfx.click();set('wheel',b.dataset.w,'bob')});
+    app.querySelectorAll('.gtog').forEach(b=>b.onclick=()=>{if(b.dataset.b===c.body)return;sfx.blip();set('body',b.dataset.b,'bob')});
+    const step=n=>{const [a,b]=yr(g,c.body),y=Math.min(Math.max(c.year+n,a),b);if(y===c.year)return;sfx.tick();c={...c,year:y};gsave(g,c);$('gn').textContent=carName(g,c);$('yv').textContent=y;$('ym').disabled=y<=a;$('yp').disabled=y>=b;
+      if(g==='c2'&&c.body==='coupe'&&(y===1963||y===1964))$('gc').innerHTML=carSvg(g,c)};
+    if($('ym')){$('ym').onclick=()=>step(-1);$('yp').onclick=()=>step(1)}
+  };bind();
+  $('gb').querySelectorAll('.gbay').forEach(b=>b.onclick=()=>{if(b.dataset.g===g)return;sfx.rev();g=b.dataset.g;c=gcar(g);const d=gget();d.sel=g;store.set('cs-garage',d);garage()});
+  app.querySelectorAll('.gtabs .tab').forEach(b=>b.onclick=()=>{if(b.dataset.t===tab)return;sfx.click();tab=S.gtab=b.dataset.t;app.querySelectorAll('.gtabs .tab').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});$('gp').innerHTML=panel();bind()});
+  $('gx').onclick=()=>{sfx.click();go(S.gfrom||'fork')};
+  $('gs').onclick=()=>shareCard(cardInfo,`Check out my ${carName(g,c)} in the Corvette School garage. Build yours: ${SITE}`);garCard(g,c);
+}
+function garageBg(){let tiles='';for(let i=0;i<20;i++)tiles+=`<rect x="${i*20}" y="150" width="20" height="10" fill="${i%2?'#efe7d8':'#1b1416'}"/><rect x="${i*20}" y="160" width="20" height="10" fill="${i%2?'#1b1416':'#efe7d8'}"/>`;
+  let peg='';for(let x=10;x<400;x+=14)for(let y=12;y<92;y+=14)peg+=`<circle cx="${x}" cy="${y}" r="1.3" fill="#2a1f21"/>`;
+  return `<defs><radialGradient id="gglow" cx=".5" cy=".2" r=".7"><stop offset="0" stop-color="#fff2c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff2c4" stop-opacity="0"/></radialGradient>${lg('gfl',[0,'#5a4a46'],[1,'#3a2e2d'])}${lg('gwl',[0,'#4a3a3c'],[1,'#3a2c2e'])}</defs>
+  <rect width="400" height="170" fill="url(#gwl)"/>${peg}<rect y="92" width="400" height="6" fill="#c8102e"/><rect y="98" width="400" height="3" fill="${INK}"/>
+  <rect y="101" width="400" height="49" fill="url(#gfl)"/><path d="M0 120 H400 M0 136 H400" stroke="#00000030" stroke-width="1"/>${tiles}<rect y="149" width="400" height="2" fill="${INK}"/>
+  <g opacity=".95"><rect x="12" y="38" width="44" height="58" rx="3" fill="#c8102e" stroke="${INK}" stroke-width="2"/><path d="M12 52 H56 M12 66 H56 M12 80 H56" stroke="${INK}" stroke-width="2"/><path d="M26 45 H42 M26 59 H42 M26 73 H42 M26 87 H42" stroke="${CHROME}" stroke-width="2.4" stroke-linecap="round"/></g>
+  <g><rect x="350" y="62" width="14" height="30" rx="2" fill="#2f5d8c" stroke="${INK}" stroke-width="2"/><path d="M357 62 V55 L366 52" stroke="${INK}" stroke-width="2" fill="none"/><rect x="368" y="70" width="18" height="22" rx="2" fill="${CHROME}" stroke="${INK}" stroke-width="2"/><rect x="371" y="76" width="12" height="7" fill="#f6b21b"/></g>
+  <path d="M200 0 V18" stroke="${INK}" stroke-width="2"/><path d="M186 18 H214 L208 26 H192Z" fill="#2b2a30" stroke="${INK}" stroke-width="2"/><ellipse class="tw" cx="200" cy="70" rx="200" ry="90" fill="url(#gglow)"/>
+`}
+let cardInfo=null;
+function garCard(g,c){const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 2 216 64" width="864" height="256">${car(0,0,1,paintOf(c.paint).c,{era:g,body:c.body,wheel:c.wheel,split:g==='c2'&&c.body==='coupe'&&c.year===1963})}</svg>`;
+  const img=new Image(),info=cardInfo={kicker:'My garage',big:'',sub:carName(g,c),file:'garage-'+g,img};prepCard(info);img.onload=()=>{if(cardInfo===info)prepCard(info)};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 
 /* ---------- THE FORK: daily cruise or the certification climb ---------- */
 const flameIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.6-5 3-6.5.3 2 1.2 3.2 2.4 3.6C11 8 10.8 5 12 2z" fill="currentColor"/></svg>`;
@@ -1568,8 +1743,9 @@ function fork(){
       <button class="road r-cert" id="fc"><span class="rk">Certificate program · 5 levels</span><span class="rt"><i class="ric dip"><span>DIPLOMA</span><em></em></i>Get certified</span>
         <span class="rb">Pass 5 levels, Parking Lot to Le Mans, and earn a diploma that proves you’re the coolest: <b>Fiberglass Fanatic, First Class</b>.</span>
         <span class="rgo">${cont?`Back to ${esc(LV[cont].the)}`:'Earn my diploma'}</span></button>
-    </div>${online()?'<p class="fsb"><button class="linkish" id="fsb">See the streak leaderboard</button></p>':''}</div></div>`;
+    </div><div class="fsb frow"><button class="garbtn" id="fgar">${carSvg(gsel(),gcar(gsel()),'mini')}<span>My garage</span></button>${online()?'<button class="linkish" id="fsb">Leaderboard</button>':''}</div></div></div>`;
   dSubmit();const sbl=document.getElementById('fsb');if(sbl)sbl.onclick=()=>{sfx.click();go('board')};
+  document.getElementById('fgar').onclick=()=>{sfx.rev();S.gfrom='fork';go('garage')};
   document.getElementById('fd').onclick=()=>{if(done){sfx.click();showDaily()}else{sfx.rev();startDaily(false)}};
   document.getElementById('fc').onclick=()=>{sfx.rev();if(!MODES[store.get('cs-mode','')]){S.modeFrom='setup';go('mode')}else go('home')};
 }
@@ -1640,7 +1816,7 @@ function home(){
       <li><b>Report to</b><span>${esc(LV.pl.venue)}</span></li>
     </ul></div></div>
     <ol class="ladder" aria-label="Your climb">${rungs}</ol>
-    ${S.name?`<p class="note">Playing as <b>${esc(S.name)}</b> in <b class="mchip" style="--mc:${MODES[modeKey()].col}">${MODES[modeKey()].name} mode</b> <button class="linkish" id="mch">Change mode</button> · <button class="linkish" id="chg">Not you? Change name</button>${cont?` · <button class="linkish" id="go">Start over in the Parking Lot</button>`:''}</p>`:''}
+    ${S.name?`<p class="note">Playing as <b>${esc(S.name)}</b> in <b class="mchip" style="--mc:${MODES[modeKey()].col}">${MODES[modeKey()].name} mode</b> <button class="linkish" id="mch">Change mode</button> · <button class="linkish" id="hgar">My garage</button> · <button class="linkish" id="chg">Not you? Change name</button>${cont?` · <button class="linkish" id="go">Start over in the Parking Lot</button>`:''}</p>`:''}
     <p class="reset"><button class="linkish" id="rst">Clear my progress</button></p>
     ${cta(cont?`<button class="btn pulse" id="cont">Back to ${esc(LV[cont].the)}</button>`:`<button class="btn pulse" id="go">Pull into the Parking Lot</button>`)}</div>`;
   const g=document.getElementById('go');if(g)g.onclick=()=>{sfx.rev();S.tows=0;startQuiz('pl')};
@@ -1648,7 +1824,7 @@ function home(){
   const c=document.getElementById('cont');if(c)c.onclick=()=>{sfx.rev();startQuiz(cont)};
   const ch=document.getElementById('chg');if(ch)ch.onclick=()=>{sfx.click();go('signin')};
   const mch=document.getElementById('mch');if(mch)mch.onclick=()=>{sfx.click();S.modeFrom='home';go('mode')};
-  const rs=document.getElementById('rst');if(rs)rs.onclick=()=>{if(rs.dataset.arm){resetProgress(true);render();return}rs.dataset.arm=1;rs.textContent='Tap again to erase your name and all progress';setTimeout(()=>{if(document.body.contains(rs)){delete rs.dataset.arm;rs.textContent='Clear my progress'}},5000)};
+  {const hg=document.getElementById('hgar');if(hg)hg.onclick=()=>{sfx.rev();S.gfrom='home';go('garage')}}const rs=document.getElementById('rst');if(rs)rs.onclick=()=>{if(rs.dataset.arm){resetProgress(true);render();return}rs.dataset.arm=1;rs.textContent='Tap again to erase your name and all progress';setTimeout(()=>{if(document.body.contains(rs)){delete rs.dataset.arm;rs.textContent='Clear my progress'}},5000)};
 }
 
 const FB={
@@ -1754,6 +1930,7 @@ function passed(L,s,N,recap){
     :`${shareRow}<h3 class="promo">Promoted to ${esc(LV[to].the)}!</h3>${ticket(S.lv,to,true)}`;
   const bar=top?cta(`<button class="btn pulse" id="again2">Take a victory lap</button>`)
     :cta(`<span class="cta-l">Next stop: ${esc(LV[to].venue)}</span><button class="btn pulse" id="drive">${keyIcon}Hit the road</button>`);
+  const nb=badgeFor(S.lv);if(nb&&!window.CSPV&&garWin(S.lv))setTimeout(()=>{if(S.view==='result')pop(`${nb.toUpperCase()} badge!`,'hot')},2600);
   app.innerHTML=`<div class="res win">`+mini(L.scene())+`<div class="wrap docked"><div class="scorerow"><div class="big win" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><h2 style="margin:0">${head}</h2></div>
     <div class="cert-wrap"><canvas class="cert drop" id="cv" width="1600" height="1100" aria-label="Your ${esc(L.name)} certificate"></canvas><div class="stamp">${top?'GRAD-<br>UATED':'PASSED'}</div></div>${after}${recap}${bar}</div></div>`;
   const draw=()=>{const cv=document.getElementById('cv');if(!cv||S.view!=='result')return;cert(cv,L,S.name||'New Owner',s,N)};
@@ -1790,7 +1967,7 @@ function brag(s,N){
 }
 /* ---------- SHARE CARD: one 1080x1080 template. Change colours and wording here. ---------- */
 const CARD={bg:'#151012',ray:'#1f1517',band:'#d4142f',band2:'#a50c24',ink:'#120c0e',paper:'#fbf3e2',red:'#c8102e',gold:'#f6b21b',soft:'#e8dcd6',site:'corvetteowners.club'};
-function drawCard(cv,{kicker,big,sub,tone,day}){
+function drawCard(cv,{kicker,big,sub,tone,day,img}){
   const x=cv.getContext('2d'),W=1080,C=CARD,name=(S.name||'Corvette Owner').trim();
   const fit=(t,font,size,max,min=20)=>{let f=size;x.font=font(f);while(x.measureText(t).width>max&&f>min){f-=2;x.font=font(f)}return f};
   x.fillStyle=C.bg;x.fillRect(0,0,W,W);
@@ -1808,8 +1985,9 @@ function drawCard(cv,{kicker,big,sub,tone,day}){
   for(let i=0;i<cw/28-1;i++)for(let j=0;j<2;j++){x.fillStyle=(i+j)%2?C.paper:C.ink;x.fillRect(cx+14+i*28,cy+14+j*14,28,14)}
   fit(name,f=>`${f}px Bungee, sans-serif`,84,cw-90,40);x.fillStyle=C.ink;x.fillText(name,W/2,cy+140);
   fit(kicker.toUpperCase(),f=>`${f}px Bungee, sans-serif`,52,cw-90,28);x.fillStyle=tone==='tow'?'#5d4f4c':C.red;x.fillText(kicker.toUpperCase(),W/2,cy+215);
+  if(img){if(img.complete&&img.naturalWidth){x.drawImage(img,W/2-430,cy+232,860,255)}}else{
   fit(big,f=>`${f}px Bungee, sans-serif`,250,cw-120,70);x.fillStyle=C.ink;x.fillText(big,W/2+10,cy+445);x.fillStyle=tone==='tow'?C.red:C.gold;x.fillText(big,W/2,cy+435);
-  x.lineWidth=5;x.strokeStyle=C.ink;x.strokeText(big,W/2,cy+435);
+  x.lineWidth=5;x.strokeStyle=C.ink;x.strokeText(big,W/2,cy+435);}
   fit(sub,f=>`800 ${f}px Archivo, sans-serif`,54,cw-90,30);x.fillStyle=C.ink;x.fillText(sub,W/2,cy+520);
   /* date + site */
   const date=(day?new Date(dnum(day)*864e5):new Date()).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',...(day?{timeZone:'UTC'}:{})});
