@@ -51,11 +51,11 @@ p{margin:0 0 14px}
 .rules li:last-child{border:0}
 .ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:30px 0 0;padding:0;list-style:none}
 .rung{position:relative;border:4px solid var(--ink);border-radius:8px;box-shadow:5px 5px 0 var(--ink);padding:12px;color:#fff;transition:transform .12s}
-.rung:hover{transform:translate(-2px,-3px) rotate(-1deg)}
+@media(hover:hover){.rung:hover{transform:translate(-2px,-3px) rotate(-1deg)}}
 .rung b{display:block;font:400 15px/1.15 Bungee,sans-serif;margin-bottom:4px;padding-right:14px}
 .rung{cursor:pointer}.lmsg{margin:10px 0 0;min-height:0;font-size:16px;font-weight:700;color:var(--gold);text-align:center}.lmsg:empty{display:none}.lmsg.on{animation:rise .3s}
 .rung span{font-size:14px;line-height:1.35;display:block}
-.rung.here{outline:4px solid var(--gold);outline-offset:3px}
+.rung.here{border-color:var(--gold);box-shadow:5px 5px 0 var(--ink),inset 0 0 0 2px var(--ink)}
 .rung .st{position:absolute;top:-12px;right:-8px;width:28px;height:28px;border-radius:50%;border:3px solid var(--ink);box-shadow:2px 2px 0 var(--ink);display:grid;place-items:center;background:#2b2a30;color:var(--chrome)}
 .rung .st svg{width:15px;height:15px;display:block}
 .rung.done .st{background:var(--good);color:#fff}
@@ -423,7 +423,7 @@ body.story footer,body.quizzing footer{display:none}
  .rung{padding:6px 3px;border-width:3px;box-shadow:3px 3px 0 var(--ink);text-align:center}
  .rung b{font-size:10.5px;margin:0;padding:0}.rung{padding-top:11px}.rung .st{right:50%;transform:translateX(50%);top:-13px;width:24px;height:24px}
  .rung span{display:none}
- .rung.here{outline-width:3px;outline-offset:2px}
+ .rung.here{box-shadow:3px 3px 0 var(--ink),inset 0 0 0 2px var(--ink)}
  .rung .st{top:-11px;right:-5px;width:22px;height:22px;border-width:2px}
  .rung .st svg{width:12px;height:12px}
  .rung em{font-size:9px;letter-spacing:.02em;margin:3px 0 0}
@@ -489,8 +489,8 @@ body.story footer,body.quizzing footer{display:none}
  .daily::before{left:-12px;width:12px;background-size:12px 12px}
  .daily .dic{width:40px;height:40px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}.daily .dic svg{width:22px;height:22px}
  .daily b{font-size:17px}.daily small{font-size:14px;line-height:1.25;margin-top:2px}
- .daily .dgo{font-size:0;width:34px;height:34px;padding:0;display:grid;place-items:center;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
- .daily .dgo::after{content:"";width:9px;height:9px;border:solid #fff;border-width:3.5px 3.5px 0 0;transform:translateX(-2px) rotate(45deg)}
+ .daily .dgo{font-size:0;width:40px;height:40px;margin-right:2px;padding:0;display:grid;place-items:center;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+ .daily .dgo{position:relative}.daily .dgo::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;border:solid #fff;border-width:3.5px 3.5px 0 0;box-sizing:border-box;transform:translate(-68%,-50%) rotate(45deg)}
  .dstreak{font-size:17px;margin:0 0 8px}
  .cardpv{float:none;margin:4px 0 12px;display:block}.cardpv .pane:has(canvas){display:flex;justify-content:center}.cardpv canvas{width:min(222px,33vh);border-width:3px;box-shadow:4px 4px 0 var(--ink)}
  .cardpv.brd{width:auto}.tabs{gap:6px;margin-bottom:7px}.tab{font-size:12px;padding:7px 10px;min-height:34px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
