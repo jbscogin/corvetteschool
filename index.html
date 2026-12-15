@@ -1465,7 +1465,7 @@ function garage(){
     const [a,b]=GENS[g].y,ts=trimsFor(g,c.year,c.body);
     return `<div class="gyr"><button class="gstep" id="ym" aria-label="Earlier year"${c.year<=a?' disabled':''}>−</button><b id="yv">${c.year}</b><button class="gstep" id="yp" aria-label="Later year"${c.year>=b?' disabled':''}>+</button></div>
       <div class="gbody" role="radiogroup" aria-label="Body">${['coupe','conv'].map(bd=>{const [x,z]=yr(g,bd),off=c.year<x||c.year>z;return `<button class="gtog${c.body===bd?' on':''}" role="radio" aria-checked="${c.body===bd}" data-b="${bd}"${off?' disabled':''}>${bodyName(g,bd)}</button>`}).join('')}</div>
-      <div class="gtrims" role="radiogroup" aria-label="Model">${ts.map(t=>`<button class="gtrim${t[0]===c.trim?' on':''}" role="radio" aria-checked="${t[0]===c.trim}" data-t="${t[0]}">${esc(tLabel(g,t[0],c.year))}</button>`).join('')}</div>`};
+      <div class="gtrims" role="radiogroup" aria-label="Model">${ts.map(t=>`<button class="gtrim${t[0]===c.trim?' on':''}" role="radio" aria-checked="${t[0]===c.trim}" data-t="${t[0]}">${esc((l=>l==='Corvette'?'Base':l)(tLabel(g,t[0],c.year)))}</button>`).join('')}</div>`};
   app.innerHTML=`<div class="garpg"><div class="gstage"><svg class="gbg" viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${garageBg()}</svg>
       <div class="gname" id="gn">${esc(carName(g,c))}</div><div class="gcarw" id="gc">${carSvg(g,c,'drive')}</div><div class="gtoast" id="gt" aria-live="polite"></div><div class="gplqw"><p class="gfact" id="gf">${esc(carFact(g,c))}</p><span id="gq">${plaque()}</span></div></div>
     <div class="gctl"><div class="gbays" id="gb" role="group" aria-label="Generation">${bays()}</div>
