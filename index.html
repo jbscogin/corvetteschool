@@ -577,6 +577,7 @@ body.story footer,body.quizzing footer{display:none}
  .dock:not(.cta) .fb{margin:0;flex:0 1 720px;padding:10px 16px}
  .dock:not(.cta) .next{margin:0;flex:none}
  body.quizzing .wrap:has(.dock){padding-bottom:170px}
+ body.quizzing .wrap:has(#lock){padding-bottom:88px}
  .res .wrap{padding-top:clamp(12px,2.4vh,28px)}
  .res .scene.mini{display:none}
  .res.win .wrap{max-width:1500px;display:grid;grid-template-columns:auto minmax(300px,1fr);column-gap:clamp(20px,3vw,40px);align-content:start;align-items:start}
@@ -726,7 +727,7 @@ const LV={
     cert:{c1:'#7a1220',c2:'#c8102e',title:'PARKING LOT GRADUATION PAPERS',l1:'passed the Parking Lot with {s} out of {n} and is promoted to the Car Show',l2:'and can confirm which end of the car the engine is on. Every legend starts in a parking lot.',l3:'Next stop: the show field. Bring a folding chair.',seal:['LOT','PASS'],sign:'Dave McLellan',sig:{f:'Kristi',sz:96,w:340,ink:'#1b1b20',rot:-.035,dy:2,fl:'dash'},role:'CORVETTE CHIEF ENGINEER, 1975–1992',leg:['IN HONOR OF','DAVE McLELLAN','Chief engineer of the C4']}},
   cs:{bank:CS,mix:{e:1,m:2,h:2},need:4,name:'Car Show',the:'the Car Show',venue:'Maple Grove Fairgrounds Show-n-Shine',code:'SHOW',scene:c=>sCS(c),
     intro:'Welcome to the Maple Grove Show-n-Shine. Hoods up, chrome polished, judges with clipboards circling. This round is models, specs and design. Get 4 of 5 to join the Club Cruise.',
-    cert:{c1:'#1d2c4a',c2:'#c8102e',title:'CAR SHOW BEST IN CLASS',l1:'judged the Car Show with {s} out of {n} and is promoted to the Club Cruise',l2:'and can now spot a split window from across a fairground. Hood up, chin up.',l3:'Judges’ note: knows a Sting Ray from a Stingray.',seal:['BEST IN','CLASS'],sign:'Larry Shinoda',sig:{f:'Homemade Apple',sz:46,w:380,ink:'#3d5f9a',rot:-.015,dy:-6,a:.85,fl:'dot'},role:'STYLIST OF THE 1963 STING RAY',leg:['IN HONOR OF','LARRY SHINODA','Shaped the split-window Sting Ray']}},
+    cert:{c1:'#1d2c4a',c2:'#c8102e',title:'CAR SHOW BEST IN CLASS',l1:'judged the Car Show with {s} out of {n} and is promoted to the Club Cruise',l2:'and can now spot a split window from across a fairground. Hood up, chin up.',l3:'Judges’ note: knows a Sting Ray from a Stingray.',seal:['BEST IN','CLASS'],sign:'Larry Shinoda',sig:{f:'Homemade Apple',sz:46,w:380,ink:'#3d5f9a',rot:-.015,dy:-6,a:.85,fl:'dot'},role:'STYLIST ON THE 1963 STING RAY',leg:['IN HONOR OF','LARRY SHINODA','Helped shape the split-window Sting Ray']}},
   cc:{bank:CC,mix:{e:1,m:2,h:2},need:4,name:'Club Cruise',the:'the Club Cruise',venue:'Cottonwood Creek cruise night',code:'CRUISE',scene:c=>sCC(c),
     intro:'Cruise night with the club. Owner culture, the wave, the shows and the songs. Get 4 of 5 to make the pilgrimage to Bowling Green.',
     cert:{c1:'#4a2a12',c2:'#e07b1a',title:'CLUB CRUISE MEMBERSHIP CERTIFICATE',l1:'rode the Club Cruise with {s} out of {n} and is promoted to Bowling Green',l2:'and is hereby licensed to give the Corvette wave to any fellow owner, any time.',l3:'P.S. Always wave back. It’s the law. (Not the actual law.)',seal:['WAVE','BACK'],sign:'Bill Mitchell',sig:{f:'Mrs Saint Delafield',sz:96,w:400,ink:'#8c2b20',rot:-.07,dy:-16,b:.9,fl:'rubric'},role:'GM DESIGN CHIEF, 1958–1977',leg:['IN HONOR OF','BILL MITCHELL','Champion of the Sting Ray and the Mako Shark']}},
@@ -994,7 +995,7 @@ function car(x,y,s,col,o={}){const{flip=false,cover=false,lights=false,beam=ligh
     if(z)post+=blk('M2.4 17.8 L1.4 13.2 L9 13 L21 18.6 L19 19.4 L8.4 16.6Z',1.4);
     if(zr){d+=blk('M64 14.4 L79 7.4 L88 7.8 L86 11.8 L70 16Z',1.4)+blk('M157 23.2 L177 25.4 L172.6 27.4 L158 25.6Z',1)+blk('M186 37 L196.6 39.6 L195.8 41.4 L186 39.2Z',.9);if(!race)pre+=wing(0,3.4,18.4)}}
     if(race){pre=`<path d="M10 19 V6 M17 19.6 V6" stroke="${INK}" stroke-width="2.6"/><path d="M-2 2.6 H25 L26 6.6 H-2Z" fill="${TIRE}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M-3 .4 H3 V10 H-3Z" fill="${col}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`;
-      d+=`<path d="M24 23.4 Q60 26.6 70 30.6 L138 33.6 Q170 33 197 37.6" stroke="#f6b21b" stroke-width="2" fill="none"/><circle cx="112" cy="35.6" r="8.6" fill="#fff" stroke="${INK}" stroke-width="1.8"/><text x="112" y="39.6" text-anchor="middle" font-family="Bungee, sans-serif" font-size="10.5" fill="${INK}">${num}</text><path d="M176 40 L190 37.4 L190 39.4 L177 42Z" fill="${TIRE}"/>`}
+      d+=`<path d="M24 23.4 Q60 26.6 70 30.6 L138 33.6 Q170 33 197 37.6" stroke="${TIRE}" stroke-width="2" fill="none"/><circle cx="112" cy="35.6" r="8.6" fill="#fff" stroke="${INK}" stroke-width="1.8"/><text x="112" y="39.6" text-anchor="middle" font-family="Bungee, sans-serif" font-size="10.5" fill="${INK}">${num}</text><path d="M176 40 L190 37.4 L190 39.4 L177 42Z" fill="${TIRE}"/>`}
   }else{const z=pk==='z06',zr=pk==='zr1',gs=pk==='gs',wide=z||zr||gs;
     d=(cv?'':glass('M64 15.4 Q80 11 93 11.4 Q104 12.2 118.4 23.6 L59 23.6Z')+ink('M79 11.8 L75.4 23.6',1.6,.9)+glass('M30 19.6 Q46 16.6 59 14 L56.4 17.4 Q46 19.4 37 21Z')+`<path d="M44 22 L57 20.4 L54 24.6 L45 25Z" fill="${TIRE}" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/>`)
      +ink('M120.4 24.6 Q123 36 119.6 46.4 M74 24.6 Q70 36 73.4 46.4',1.2,.4)+`<path d="M129 26.6 L141 25.6 L138.6 35.4 L131 35.4Z" fill="${TIRE}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/><path d="M57 44.4 H145 V47 H57Z M186 46.2 L196 43 L199 37 L200.4 37.6 L197.4 44.4 L187 48Z" fill="${TIRE}"/>`
@@ -1008,10 +1009,14 @@ function car(x,y,s,col,o={}){const{flip=false,cover=false,lights=false,beam=ligh
     const hr=`M${sx} ${by+1.4} Q${sx-.6} ${by-8.6} ${sx+7} ${by-8.8} Q${sx+12.6} ${by-8.6} ${sx+15.4} ${by+1.6}Z`;
     pre+=`<g transform="translate(-5.4 1.5)"><path d="${hr}" fill="${trim}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="${hr}" fill="#000" fill-opacity=".3"/></g><path d="M${sx} ${by+1.4} Q${sx-.6} ${by-8.6} ${sx+7} ${by-8.8} Q${sx+12.6} ${by-8.6} ${sx+15.4} ${by+1.6}Z" fill="${trim}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M${bx-20} ${by+1} Q${bx-22} ${by-7.6} ${bx-14.2} ${by-6.4}" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
      +`<path d="M${bx-6.4} ${by+.8} L${tx-3.6} ${ty+.9} L${tx} ${ty} L${bx} ${by}Z" fill="#cfe6f0" fill-opacity=".72" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`+(fr?`<path d="M${tx-2.2} ${ty+.5} L${tx} ${ty} L${bx} ${by} L${bx-3} ${by+.3}Z" fill="${fr>1?col:TIRE}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>`:`<path d="M${tx-1.2} ${ty+.6} L${bx-1.4} ${by}" stroke="${CHROME}" stroke-width="1.7"/>`)}
+  /* hidden headlamps come up when they are on: C2 lamps roll out of the nose, C3 lamps pop up */
+  if(lights&&e==='c3'){pre+=`<path d="M170 22 L175.4 13.4 Q183 12.6 188.4 14.6 L189.6 25Z" fill="${col}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`;d+=`<ellipse cx="188.6" cy="18.8" rx="2.4" ry="4" fill="${lamp}" stroke="${INK}" stroke-width="1.2"/>`}
+  if(lights&&e==='c2')d+=`<path d="M183.6 25.4 L194.6 28 L194 32 L184.4 30.4Z" fill="${TIRE}" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/><ellipse cx="193.4" cy="29.6" rx="2.2" ry="2.9" fill="${lamp}" stroke="${INK}" stroke-width="1"/>`;
+  const lp=e==='c3'?[188.6,18.8]:E.lamp;
   return g0+pre+`<path d="${top} ${und}Z" fill="${col}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>${low}<path d="${belt} ${und}Z" fill="${shade}"/>
    <path d="${belt}" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" fill="none"/><path d="${hi}" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/>
    <path d="${top} ${und}Z" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>${d}${post}${wheel(42,wk)}${wheel(160,wk)}
-   ${beam?`<path d="M${E.lamp[0]+4} ${E.lamp[1]} L322 ${E.lamp[1]-14} L322 ${E.lamp[1]+20}Z" fill="${race?'#ffe14a':'#fff6c8'}" opacity=".18"/>`:''}</g>`}
+   ${beam?`<path d="M${lp[0]+4} ${lp[1]} L322 ${lp[1]-14} L322 ${lp[1]+20}Z" fill="${race?'#ffe14a':'#fff6c8'}" opacity=".18"/>`:''}</g>`}
 function lamp(x,y,h,d=0){return `<circle class="tw" style="animation-delay:-${d}s" cx="${x+22}" cy="${y-h+6}" r="58" fill="url(#glow)"/><path d="M${x} ${y}V${y-h}Q${x} ${y-h-8} ${x+10} ${y-h-8}H${x+24}" stroke="#2b2a30" stroke-width="5" fill="none"/><path d="M${x+12} ${y-h-10}H${x+34}L${x+30} ${y-h-2}H${x+16}Z" fill="#3a3a40" stroke="${INK}" stroke-width="2"/><rect x="${x+17}" y="${y-h-3}" width="12" height="3" fill="#fff6c8"/>`}
 function cloud(x,y,s,op,sh='#c9b8c6'){return `<g transform="translate(${x} ${y}) scale(${s})" opacity="${op}"><g fill="#fff"><ellipse rx="46" ry="16"/><ellipse cx="-22" cy="-8" rx="22" ry="14"/><ellipse cx="14" cy="-14" rx="26" ry="18"/></g><path d="M-45 3Q0 13 45 3Q36 16 0 16T-45 3Z" fill="${sh}" opacity=".75"/></g>`}
 const pennants=(x1,y1,x2,y2,n,cols,sag=18)=>{let o=`<path d="M${x1} ${y1} Q${(x1+x2)/2} ${(y1+y2)/2+sag*2} ${x2} ${y2}" stroke="#3a3335" stroke-width="1.6" fill="none"/>`;for(let i=1;i<n;i++){const t=i/n,x=(1-t)*(1-t)*x1+2*(1-t)*t*(x1+x2)/2+t*t*x2,y=(1-t)*(1-t)*y1+2*(1-t)*t*((y1+y2)/2+sag*2)+t*t*y2;o+=`<path d="M${f0(x-7)} ${f0(y)} L${f0(x+7)} ${f0(y)} L${f0(x)} ${f0(y+16)}Z" fill="${cols[i%cols.length]}" stroke="${INK}" stroke-width="1"/>`}return o};
@@ -1038,7 +1043,7 @@ function sPL(cls){
 function sCS(cls){
   const tent=(x,y,w,c)=>`<g transform="translate(${x} ${y})"><path d="M0 0 L${w/2} -60 L${w} 0Z" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 0 L${w/4} -30 L${w/2} 0 L${w*.75} -30 L${w} 0" fill="none" stroke="${c}" stroke-width="5"/><path d="M0 0 V60 M${w} 0 V60" stroke="#9aa0a6" stroke-width="4"/><path d="M0 0 Q${w/8} 12 ${w/4} 0 Q${w*3/8} 12 ${w/2} 0 Q${w*5/8} 12 ${w*.75} 0 Q${w*7/8} 12 ${w} 0" fill="${c}" stroke="${INK}" stroke-width="2"/><path d="M${w/2} -60 V-82" stroke="#5a5a60" stroke-width="2.5"/><path class="fl" d="M${w/2} -82 L${w/2+22} -76 L${w/2} -70Z" fill="${c}"/></g>`;
   const cols=['#c8102e','#1d5fa8','#f6b21b','#f2ead2','#2b2a30','#3f8a52'];
-  let row='';[[60,'#1d5fa8','c1'],[300,'#f6b21b','c3'],[760,'#2b2a30','c7'],[990,'#f2ead2','c8']].forEach(([x,c,era],i)=>row+=car(x,300,1.05,c,{flip:i%2===1,era}));
+  let row='';[[60,'#1d5fa8','c1','#c9ccd0'],[300,'#f6b21b','c3'],[760,'#2b2a30','c7'],[990,'#f2ead2','c8']].forEach(([x,c,era,cove],i)=>row+=car(x,300,1.05,c,{flip:i%2===1,era,cove}));
   return SV(cls,`<defs>${lg('cssky',[0,'#3b86c9'],[.7,'#a9d6f2'],[1,'#e6f4fb'])}${GLOW}</defs>
   <rect width="1200" height="420" fill="url(#cssky)"/><circle cx="1040" cy="70" r="40" fill="#fff8d6"/><circle cx="1040" cy="70" r="70" fill="#fff8d6" opacity=".25"/>
   <g class="drift" style="animation-duration:70s">${cloud(150,80,1.3,.9)}${cloud(520,50,1,.85)}${cloud(860,110,1.4,.9)}${cloud(1300,70,1.2,.9)}</g>
@@ -1062,26 +1067,26 @@ function sCC(cls){
   <path d="M152 226 Q240 240 330 240 M154 232 Q240 248 332 246" stroke="#2b1d22" stroke-width="1.2" fill="none"/>
   <g transform="translate(1000 300)"><path d="M0 0 V70" stroke="#2b1d22" stroke-width="6"/><path d="M-32 -46 H32 L28 -6 Q14 4 0 8 Q-14 4 -28 -6Z" fill="#f2ead2" stroke="${INK}" stroke-width="3"/><text y="-12" text-anchor="middle" font-family="Bungee, sans-serif" font-size="26" fill="${INK}">66</text><text y="-34" text-anchor="middle" font-family="Bungee, sans-serif" font-size="9" fill="${INK}">CRUISE</text></g>
   <g class="drive"><g class="bob">${car(250,340,1.25,'#c8102e',{lights:true,era:'c3'})}</g></g>
-  <g class="drive" style="animation-delay:.15s"><g class="bob">${car(30,360,1.1,'#f6b21b',{lights:true,era:'c1'})}</g></g>
+  <g class="drive" style="animation-delay:.15s"><g class="bob">${car(30,360,1.1,'#7fae96',{lights:true,era:'c1',cove:'#d8c6a0'})}</g></g>
   <g transform="translate(560 368)">${car(0,0,1.15,'#d6dbe0',{flip:true,lights:true,era:'c2'})}</g>
   <g transform="translate(830 380)"><rect x="-10" y="-38" width="10" height="22" rx="5" fill="#fff" opacity=".001"/></g>`,'A two-lane road at sunset with a red sports car leading a cruise past mesas');
 }
 function sBG(cls){
   const r=rng(11);let stars='';for(let i=0;i<40;i++)stars+=`<circle cx="${f0(r()*1200)}" cy="${f0(r()*160)}" r="${(r()*1.6+.4).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.3).toFixed(2)}"/>`;
-  return SV(cls,`<defs>${lg('bgsky',[0,'#0f1c3d'],[.55,'#2d3f74'],[1,'#e38a5b'])}${GLOW}${lg('cone',[0,'#f6b21b'],[1,'#c8102e'])}</defs>
+  return SV(cls,`<defs>${lg('bgsky',[0,'#0f1c3d'],[.55,'#2d3f74'],[1,'#e38a5b'])}${GLOW}${lg('cone',[0,'#ffd23f'],[1,'#f0a818'])}</defs>
   <rect width="1200" height="420" fill="url(#bgsky)"/>${stars}
   <path d="M0 270 Q300 246 600 262 T1200 250 V420 H0Z" fill="#2c4a34"/>
   <g transform="translate(0 0)"><rect x="80" y="214" width="320" height="62" fill="#c9cfd5" stroke="${INK}" stroke-width="3"/><path d="M80 226 H400" stroke="#9aa0a6" stroke-width="3"/>${Array.from({length:8},(_,i)=>`<rect x="${96+i*38}" y="236" width="24" height="16" fill="#ffe7a8" opacity=".8"/>`).join('')}<text x="240" y="208" text-anchor="middle" font-family="Bungee, sans-serif" font-size="15" fill="#d6dbe0" opacity=".85">ASSEMBLY PLANT</text></g>
   <g transform="translate(700 0)"><circle cx="0" cy="250" r="160" fill="url(#glow)" class="tw"/>
    <path d="M-180 280 Q-180 210 -90 196 H90 Q180 210 180 280Z" fill="#e9e4da" stroke="${INK}" stroke-width="3"/>
    <path d="M-120 280 V236 M-60 280 V214 M0 280 V208 M60 280 V214 M120 280 V236" stroke="#b9b1a3" stroke-width="3"/>
-   <path d="M-70 200 L0 30 L70 200Z" fill="url(#cone)" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
-   <path d="M-50 150 L50 150 M-34 110 L34 110 M-18 70 L18 70" stroke="#fff" stroke-width="4" opacity=".6"/><path d="M0 30 V8" stroke="${INK}" stroke-width="3"/><circle cy="6" r="5" fill="#ff3b3b" class="tw"/>
+   <path d="M-86 200 L-14 74 H14 L86 200Z" fill="url(#cone)" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M-62 158 H62 M-38 116 H38" stroke="${INK}" stroke-width="1.6" opacity=".3"/><path d="M-9 118 L0 6 L9 118Z" fill="#d4142f" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
    <text x="0" y="252" text-anchor="middle" font-family="Bungee, sans-serif" font-size="16" fill="${INK}">THE SKYDOME</text></g>
   <path d="M0 300 H1200 V340 H0Z" fill="#3c3539"/><path d="M0 320 H1200" stroke="#f6d36a" stroke-width="3" stroke-dasharray="30 24"/>
   ${lamp(470,300,150,0)}${lamp(1000,300,150,1)}
   <rect y="340" width="1200" height="80" fill="#2c4a34"/><path d="M0 340 H1200" stroke="#1f3a28" stroke-width="4"/>
-  <g class="bob">${car(520,277,1.1,'#f2ead2',{era:'c1'})}</g>`,'A museum with a tall red and gold cone-shaped dome at dusk, across from an assembly plant');
+  <g class="bob">${car(520,277,1.1,'#f2ead2',{era:'c1',cove:'#c9ccd0'})}</g>`,'A museum with a yellow cone-shaped dome and a tall red spire at dusk, across from an assembly plant');
 }
 function sLM(cls){
   const r=rng(5);let stars='',crowd='';for(let i=0;i<60;i++)stars+=`<circle cx="${f0(r()*1200)}" cy="${f0(r()*180)}" r="${(r()*1.5+.3).toFixed(1)}" fill="#fff" opacity="${(r()*.7+.2).toFixed(2)}"/>`;
@@ -1097,7 +1102,7 @@ function sLM(cls){
   <path d="M0 404 H1200" stroke="#fff" stroke-width="2" opacity=".25"/>
   <g class="strk"><path d="M0 340 H260" stroke="#ff4040" stroke-width="5" opacity=".6"/><path d="M60 360 H300" stroke="#fff6c8" stroke-width="3" opacity=".5"/></g>
   <g class="strk" style="animation-delay:-.8s"><path d="M0 380 H220" stroke="#fff6c8" stroke-width="4" opacity=".5"/></g>
-  <g class="bob">${car(440,330,1.6,'#c8102e',{lights:true,era:'c8',race:true})}</g>
+  <g class="bob">${car(440,330,1.6,'#f6c51b',{lights:true,era:'c8',race:true,num:'33'})}</g>
   <g transform="translate(1110 280)"><rect x="-4" y="-80" width="6" height="80" fill="#d6dbe0"/><g transform="translate(2 -80)"><rect class="fl" width="56" height="38" fill="#fff" stroke="${INK}" stroke-width="2" style="fill:url(#chk)"/></g></g>
   <defs><pattern id="chk" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fff"/><rect width="7" height="7" fill="#111"/><rect x="7" y="7" width="7" height="7" fill="#111"/></pattern></defs>`,'Le Mans at night: a lit grandstand, a Ferris wheel and a race car with headlights on');
 }
@@ -1276,7 +1281,7 @@ function paneToday(rows,mine){if(!rows)return `<p class="pmsg">Couldn’t reach 
 }
 function paneStreaks(list){if(!list)return `<p class="pmsg">Couldn’t reach the scoreboard. Try again in a bit.</p>`;if(!list.length)return `<p class="pmsg">No streaks yet. Start one today.</p>`;
   const me=pkey(S.name),top=list.slice(0,innerWidth<701?(innerHeight<660?4:5):7),mi=list.findIndex(x=>pkey(x.player)===me);
-  return `<p class="bhead">Longest streaks of right answers going now</p><ol class="lb">${top.map((x,i)=>`<li class="${pkey(x.player)===me?'me':''}"><span>${i+1}</span><b>${esc(short(x.player))}</b><em>${x.streak} day${x.streak>1?'s':''}</em></li>`).join('')}</ol>
+  return `<p class="bhead">Longest streaks of days passed, going now</p><ol class="lb">${top.map((x,i)=>`<li class="${pkey(x.player)===me?'me':''}"><span>${i+1}</span><b>${esc(short(x.player))}</b><em>${x.streak} day${x.streak>1?'s':''}</em></li>`).join('')}</ol>
     ${mi>=top.length?`<p class="passed">You’re <b>#${mi+1}</b> with ${list[mi].streak} days.</p>`:''}${sampleNote()}`}
 /* tabs: My card / Today / Streaks */
 function boardTabs(el,tabs,mine){const draw=k=>{el.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const pn=el.querySelector('.pane');
@@ -1533,7 +1538,7 @@ function fork(){
     <h1>Where to, ${esc(first()||'driver')}?</h1><p class="lede">The engine’s warm. Two roads out of the lot.</p>
     <div class="forks">
       <button class="road r-day ${done?'done':''}" id="fd"><span class="rk">Daily streak game · new every day</span><span class="rt"><i class="ric flame">${flameIcon}<b>${st}</b></i>Today’s Cruise</span>
-        <span class="rb">${done?`Done today: ${{right:'nailed it',missed:'missed it',pulled:'pulled over'}[d.out]||'played'}. Come back tomorrow for new questions.`:prog?'Finish today’s cruise.':`${DQN} questions a day, ${DTIME} seconds on the clock. Get it right to grow your streak.`}
+        <span class="rb">${done?`Done today: ${{right:'nailed it',missed:'missed it',pulled:'pulled over'}[d.out]||'played'}. Come back tomorrow for new questions.`:prog?'Finish today’s cruise.':`${DQN} questions a day, ${DTIME} seconds on the clock. Get ${DNEED} right to grow your streak.`}
         <b class="stk">${st?`Your streak: ${st} day${st>1?'s':''}`:'Your streak: 0. Start one today!'}</b></span>
         <span class="rgo">${done?'See my score':prog?'Finish the cruise':'Take today’s cruise'}</span></button>
       <button class="road r-cert" id="fc"><span class="rk">Certificate program · 5 levels</span><span class="rt"><i class="ric dip"><span>DIPLOMA</span><em></em></i>Get certified</span>
@@ -1601,7 +1606,7 @@ function home(){
     <div><h1>${grad?`Graduate${S.name?', '+esc(first()):''}!`:`Welcome to the club${S.name?', '+esc(first()):''}.`}</h1>${dailyCard()}
     <p class="lede">${grad?'You passed all five levels and earned your diploma: <b>Fiberglass Fanatic, First Class</b>. Take a victory lap any time.':'You’re five stops from Le Mans. Here’s how the climb works.'}</p>
     <ol class="howto">
-      <li><b>1</b><span><strong>Start in the Parking Lot.</strong> Each level is ${total('pl')} questions. Get ${LV.pl.need} right to move up.</span></li>
+      <li><b>1</b><span><strong>Start in the Parking Lot.</strong> Levels have ${total('pl')} questions until Le Mans. Get ${LV.pl.need} to move up.</span></li>
       <li><b>2</b><span><strong>Collect a certificate</strong> in your name at every level.</span></li>
       <li><b>3</b><span><strong>Miss, and the tow truck</strong> hauls you down one level. Flunk the Parking Lot and it’s off to the drag strip.</span></li>
       <li><b>4</b><span><strong>Win at Le Mans.</strong> ${total('lm')} questions, ${LV.lm.need} right earns your diploma.</span></li>
